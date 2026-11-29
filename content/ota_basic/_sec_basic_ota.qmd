@@ -365,6 +365,10 @@ We can also simulate the effects of MOSFET mismatch on circuit performance by do
 The number of Monte Carlo simulation runs $N$ has to be large enough to approach Gaussian distributions to allow estimation of the variances. However, this comes at the cost of a large simulation time, so a balance has to be found. Often, $N = 250$ is a good compromise between simulation time and well-behaved parameter distributions.
 :::
 
+@fig-mismatch-mc runs such a Monte Carlo analysis for a single pair of transistors with the mismatch constants of @tbl-sg13cmos5l-mismatch. Its runs sample the linearized model of @eq-diffpair-offset and @eq-currentmirror-offset. They show how the sample standard deviation converges with $N$ and how it scales with the gate area, but not how accurate the model is, which takes a circuit simulation such as the one of @fig-curmir-mc. Compare the sample standard deviation with the analytic one, quadruple the gate area, and change $N$ and the seed to see how much the estimated $\sigma$ wanders.
+
+{{< include /content/ota_basic/_fig_mismatch_mc.qmd >}}
+
 As you can see in the previous discussion, running Monte Carlo simulations is a tedious process due to the large number of involved simulations and the required data processing of the heaps of simulation data. Luckily, CACE supports this type of simulation, and we will use it in @sec-basic-ota-simulation-pvt.
 
 ### Resistor Mismatch {#sec-resistor-mismatch}
