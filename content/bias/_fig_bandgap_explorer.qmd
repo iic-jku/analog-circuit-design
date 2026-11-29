@@ -1,0 +1,273 @@
+::: {.content-hidden}
+Copyright (C) 2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<style>
+#bgp-root { text-align: left; container-type: inline-size; }
+#bgp-root .bgp-grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0.5em; }
+#bgp-root .bgp-controls { display: grid; grid-template-columns: max-content minmax(8em, 16em) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#bgp-root .bgp-controls label, #bgp-root .bgp-model-l { margin: 0; }
+#bgp-root .bgp-controls input[type=number] { padding: 0.1em 0.3em; }
+#bgp-root .bgp-models { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+#bgp-root .bgp-models button { padding: 0.1em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#bgp-root .bgp-models button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; font-weight: 600; }
+#bgp-root .bgp-models button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#bgp-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#bgp-root .bgp-diagram { overflow-x: auto; }
+#bgp-root .bgp-diagram svg { min-width: 560px; }
+#bgp-root .bgp-readout { font-size: 0.9em; }
+#bgp-root .bgp-readout p { margin-bottom: 0.4em; }
+#bgp-root .bgp-table { table-layout: fixed; width: 100%; margin-bottom: 0.4em; }
+#bgp-root .bgp-table td:first-child { width: 15em; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#bgp-root .bgp-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #bgp-root .bgp-controls { grid-template-columns: 1fr 5.5em; }
+  #bgp-root .bgp-controls label, #bgp-root .bgp-model-l { grid-column: 1 / -1; margin-top: 0.3em; }
+  #bgp-root .bgp-models { grid-column: 1 / -1; }
+  #bgp-root .bgp-table td:first-child { width: 45%; }
+}
+/* Wide container (the slide): diagram left, controls and readout right */
+@container (min-width: 960px) {
+  #bgp-root .bgp-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto 1fr; column-gap: 1.2em; }
+  #bgp-root .bgp-diagram { grid-column: 1; grid-row: 1 / 3; }
+  #bgp-root .bgp-controls { grid-template-columns: max-content minmax(6em, 1fr) 5em; }
+  #bgp-root .bgp-table td:first-child { width: 55%; }
+}
+/* The legend below the caption is book-only (speaker notes in the deck) */
+.bgp-legend { font-size: 0.9em; }
+.reveal #bgp-root { font-size: 0.5em; }
+.reveal #bgp-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #bgp-root .bgp-table { font-size: 1em; }
+</style>
+```
+
+::: {#fig-bandgap-explorer}
+
+```{=html}
+<div id="bgp-root">
+<div class="bgp-grid">
+<div class="bgp-controls">
+<label for="bgp-k">Resistor ratio <i>R</i><sub>2</sub>/<i>R</i><sub>1</sub></label>
+<input type="range" class="form-range" id="bgp-k" data-k="k" min="0" max="10" step="0.01" value="6.25">
+<input type="number" class="form-control form-control-sm" data-k="k" min="0" max="10" step="0.01" value="6.25" aria-label="Resistor ratio R2/R1">
+<span class="bgp-model-l" id="bgp-model-l">Model of <i>V</i><sub>BE</sub></span>
+<div class="bgp-models" role="group" aria-labelledby="bgp-model-l">
+<button type="button" data-curv="0" aria-pressed="true">linear, as in the text</button>
+<button type="button" data-curv="1" aria-pressed="false">with curvature</button>
+</div>
+</div>
+<div class="bgp-diagram"></div>
+<div class="bgp-readout"></div>
+</div>
+<p class="bgp-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive temperature compensation of the bandgap reference of @fig-bandgap-simple from $-30\,\text{°C}$ to $125\,\text{°C}$, with the values of @fig-bandgap-schematic and, as an option, a curvature term of $\VBE$ following @Gray_Meyer_2009.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Operating point of fig-bandgap-schematic at 27 °C: 0.78 V across the PNP of 2 units, PNPs of 32 and 2 units (m = 16)
+  const KQ = 1.380649e-23 / 1.602176634e-19;   // k/q in V/K
+  const VG0 = 1.205, T0 = 300.15, M = 16, LNM = Math.log(M);
+  const DVBE0 = KQ * T0 * LNM;                  // Delta V_BE at T0
+  const VBE0 = 0.78 - DVBE0;                    // output PNP, as large as the larger PNP of the core
+  const ETA = 3.2, ALPHA = 1;                   // typical values, alpha = 1 for the PTAT bias current
+  const C2 = (ETA - ALPHA) * KQ;                // V/K, weight of the curvature term
+  const TLO = 243.15, THI = 398.15;             // -30 °C to 125 °C, the range of fig-bandgap-sim-result
+  const K0 = (VG0 - VBE0) / DVBE0;              // eq-bandgap-zero-tc with K = R2/R1, zero slope at T0 also with curvature
+  const root = document.getElementById("bgp-root");
+  let curv = false;
+
+  // One rounding per quantity, shared by the readout, the drawing, and the announcement
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", "−");
+  const U = "\u202f";                          // narrow no-break space between a number and its unit
+  const q = (x, d, u) => num(x, d) + U + u;
+  const degC = T => q(T - 273.15, 1, "°C");
+  const vH = s => `<i>V</i><sub>${s}</sub>`;
+  const ratioH = "<i>R</i><sub>2</sub>/<i>R</i><sub>1</sub>";
+  const desc = "Top: the base-emitter voltage falling with temperature, the PTAT term rising, and their sum, the reference voltage, from −30 °C to 125 °C, " +
+               "with a dashed line at the extrapolated bandgap voltage. Middle: the reference voltage minus its value at 27 °C in millivolts, " +
+               "with a dot at its maximum when the maximum lies inside the range. Bottom: a scale of the resistor ratio with a triangle at the selected ratio " +
+               "and a mark at the ratio for a zero temperature coefficient at 27 °C.";
+
+  // The curvature term and its slope vanish at T0, so the tangent of V_BE at T0 still extrapolates to V_g0 as in the text
+  const vbe = T => VG0 - (VG0 - VBE0) * T / T0 - (curv ? C2 * (T * Math.log(T / T0) - T + T0) : 0);
+  const ptat = (T, K) => K * KQ * T * LNM;
+  const vref = (T, K) => vbe(T) + ptat(T, K);
+
+  function calc(K) {
+    // dV_ref/dT = D - C2 ln(T/T0) with D = K (k/q) ln m - (V_g0 - V_BE0)/T0, so V_ref is concave with curvature and straight without
+    const D = K * KQ * LNM - (VG0 - VBE0) / T0;
+    const ends = [[TLO, vref(TLO, K)], [THI, vref(THI, K)]];
+    let max = ends[0][1] >= ends[1][1] ? ends[0] : ends[1];
+    const Tstar = curv ? T0 * Math.exp(D / C2) : NaN;
+    const inside = Tstar > TLO && Tstar < THI;
+    if (inside) max = [Tstar, vref(Tstar, K)];
+    const min = Math.min(ends[0][1], ends[1][1]);
+    const v0 = vref(T0, K);
+    return {K, v0, slope: D, Tmax: max[0], vmax: max[1], inside, spread: max[1] - min, ppm: (max[1] - min) / v0 / (THI - TLO) * 1e6};
+  }
+
+  function draw(c) {
+    const W = 760, HT = 490, X0 = 80, X1 = 684, FS = 14, FT = 13;   // FS labels, FT tick labels
+    const xs = T => X0 + (T - TLO) / (THI - TLO) * (X1 - X0);
+    const P1T = 16, P1B = 222, VMAX = 1.6;              // top panel: 0 to 1.6 V
+    const y1 = v => P1B - v / VMAX * (P1B - P1T);
+    const P2T = 250, P2B = 370, DMAX = 6;               // middle panel: -6 to 6 mV around V_ref(T0)
+    const y2 = d => (P2T + P2B) / 2 - d / DMAX * (P2B - P2T) / 2;
+    const YK = 462, xk = K => X0 + K / 10 * (X1 - X0);  // ratio scale
+    const BLUE = "#3c5f92", ORANGE = "#b35900", GRID = "#e6e6e6", GRAY = "#a6a6a6", DARK = "#595959";
+    const line = (xa, ya, xb, yb, col, dash, w) =>
+      `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+    // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+    const text = (x, y, s, anchor, col, size, halo) => {
+      const a = `x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+      return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+    };
+    // Italic letter with an upright subscript, then the rest back on the baseline (dy applies only to characters)
+    const sym = (l, s, rest) => `<tspan font-style="italic">${l}</tspan><tspan dy="4" font-size="11">${s}</tspan><tspan dy="-4">${rest || "\u200b"}</tspan>`;
+    const curve = (f, y, col, w, clip) => {
+      const p = [];
+      for (let T = TLO; T <= THI + 1e-9; T += 1) p.push(xs(T).toFixed(1) + "," + y(f(T)).toFixed(1));
+      return `<polyline points="${p.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"${clip ? ` clip-path="url(#${clip})"` : ""}/>`;
+    };
+    let s = `<defs><clipPath id="bgp-clip"><rect x="${X0}" y="${P2T}" width="${X1 - X0}" height="${P2B - P2T}"/></clipPath></defs>`;
+    s += `<rect x="0" y="0" width="${W}" height="${HT}" fill="white"/>`;
+
+    // Grids, axes and the line at T0 in both panels
+    const ticksT = [];
+    for (let tc = -25; tc <= 125; tc += 25) ticksT.push(tc + 273.15);
+    for (const T of ticksT) s += line(xs(T), P1T, xs(T), P1B, GRID) + line(xs(T), P2T, xs(T), P2B, GRID);
+    for (let v = 0.4; v <= VMAX + 1e-9; v += 0.4) s += line(X0, y1(v), X1, y1(v), GRID);
+    for (let d = -DMAX; d <= DMAX; d += 2) s += line(X0, y2(d), X1, y2(d), d === 0 ? GRAY : GRID);
+    s += line(xs(T0), P1T, xs(T0), P2B, DARK, "4 3");
+    s += text(xs(T0) + 4, P1T + 15, sym("T", "0", ` = 27${U}°C`), "start", DARK, FS, true);
+    for (const [yt, yb] of [[P1T, P1B], [P2T, P2B]]) {
+      s += `<rect x="${X0}" y="${yt}" width="${X1 - X0}" height="${yb - yt}" fill="none" stroke="black" stroke-width="1"/>`;
+    }
+    for (const T of ticksT) s += line(xs(T), P2B, xs(T), P2B + 4, "black") + text(xs(T), P2B + 19, num(T - 273.15, 0), "middle", "black", FT);
+    s += text((X0 + X1) / 2, P2B + 40, "temperature (°C)", "middle", "black", FS);
+    for (let v = 0; v <= VMAX + 1e-9; v += 0.4) s += line(X0 - 4, y1(v), X0, y1(v), "black") + text(X0 - 7, y1(v) + 4.5, num(v, 1), "end", "black", FT);
+    for (let d = -DMAX; d <= DMAX; d += 2) s += line(X0 - 4, y2(d), X0, y2(d), "black") + text(X0 - 7, y2(d) + 4.5, num(d, 0), "end", "black", FT);
+    s += `<text transform="translate(20 ${(P1T + P1B) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">voltage (V)</text>`;
+    s += `<text transform="translate(20 ${(P2T + P2B) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">Δ${sym("V", "ref", " (mV)")}</text>`;
+
+    // Top panel: V_BE, the PTAT term, V_ref and V_g0
+    s += line(X0, y1(VG0), X1, y1(VG0), DARK, "6 4");
+    s += text(X1 + 6, y1(VG0) + 5, sym("V", "g0"), "start", DARK);
+    s += curve(vbe, y1, BLUE, 2) + curve(T => ptat(T, c.K), y1, ORANGE, 2) + curve(T => vref(T, c.K), y1, "black", 2.4);
+    const TL = 246.15;                                   // labels start at -27 °C
+    // V_BE label above its line once V_ref has moved away from it, the PTAT label below its line once it clears the bottom frame
+    const pL = ptat(TL, c.K), vAbove = pL > 0.3, pBelow = pL > 0.26;
+    s += text(xs(TL), y1(vbe(TL)) + (vAbove ? -8 : 22), sym("V", "BE", " (CTAT)"), "start", BLUE, FS, true);
+    s += text(xs(TL), y1(pL) + (pBelow ? 22 : -10), `PTAT: (${sym("R", "2", "/")}${sym("R", "1", ")(")}<tspan font-style="italic">kT</tspan>/<tspan font-style="italic">q</tspan>) ln <tspan font-style="italic">m</tspan>`, "start", ORANGE, FS, true);
+    const TR = 348.15, yR = y1(vref(TR, c.K));          // V_ref label at 75 °C, below its line near the top frame
+    s += text(xs(TR), yR - 8 < P1T + 16 ? yR + 22 : yR - 8, sym("V", "ref", " = sum"), "middle", "black", FS, true);
+
+    // Middle panel: V_ref - V_ref(T0), its maximum, and the spread when it fits the panel
+    const dmv = T => (vref(T, c.K) - c.v0) * 1000;
+    s += curve(dmv, y2, "black", 2.4, "bgp-clip");
+    const dMax = (c.vmax - c.v0) * 1000, dMin = dMax - c.spread * 1000;
+    if (dMax <= DMAX && dMin >= -DMAX) {
+      s += line(X0, y2(dMax), X1, y2(dMax), DARK, "2 3") + line(X0, y2(dMin), X1, y2(dMin), DARK, "2 3");
+      s += text(X1 + 6, (y2(dMax) + y2(dMin)) / 2 + 5, q(c.spread * 1000, 1, "mV"), "start", DARK);
+    }
+    if (c.inside && Math.abs(dMax) <= DMAX) {
+      s += `<circle cx="${xs(c.Tmax).toFixed(1)}" cy="${y2(dMax).toFixed(1)}" r="4.5" fill="black" stroke="white" stroke-width="1.5"/>`;
+      s += text(xs(c.Tmax), y2(dMax) - 10, "max", "middle", "black", FS, true);
+    }
+
+    // Ratio scale: selected ratio (triangle) and the ratio for zero TC (mark)
+    s += line(X0, YK, X1, YK, "black");
+    for (let k = 0; k <= 10; k++) s += line(xk(k), YK, xk(k), YK + 4, "black") + text(xk(k), YK + 19, String(k), "middle", "black", FT);
+    s += text(X0 - 10, YK + 5, sym("R", "2", "/") + sym("R", "1"), "end", "black");
+    s += line(xk(K0), YK - 15, xk(K0), YK, DARK, "", 2) + text(xk(K0) - 4, YK - 18, `zero TC: ≈ ${num(K0, 2)}`, "end", DARK, FS, true);
+    s += `<polygon points="${(xk(c.K) - 6).toFixed(1)},${YK - 12} ${(xk(c.K) + 6).toFixed(1)},${YK - 12} ${xk(c.K).toFixed(1)},${YK}" fill="black"/>`;
+
+    const aria = `Bandgap reference at R2/R1 = ${num(c.K, 2)} with the ${curv ? "curved" : "linear"} model of VBE: ` +
+                 `Vref at 27 °C ${num(c.v0, 3)} V, slope ${num(c.slope * 1000, 3)} mV/K, spread ${num(c.spread * 1000, 1)} mV from −30 °C to 125 °C`;
+    return `<svg viewBox="0 0 ${W} ${HT}" role="img" aria-label="${aria}" style="width: 100%; height: auto; max-width: ${W}px;"><desc>${desc}</desc>${s}</svg>`;
+  }
+
+  function readout(c) {
+    const zero = curv ? `Zero slope at <i>T</i><sub>0</sub> for ${ratioH} ≈ ${num(K0, 2)} (mark), where ${vH("ref")} has its maximum ${vH("g0")} at <i>T</i><sub>0</sub>.`
+                      : `Zero TC for ${ratioH} ≈ ${num(K0, 2)} (mark), where ${vH("ref")} = ${vH("g0")} at every temperature.`;
+    return `<table class="table table-sm bgp-table">
+      <tbody>
+        <tr><td>${vH("ref")} at <i>T</i><sub>0</sub> = 27${U}°C</td><td><b>${q(c.v0, 3, "V")}</b></td></tr>
+        <tr><td>Slope d${vH("ref")}/d<i>T</i> at <i>T</i><sub>0</sub></td><td><b>${q(c.slope * 1000, 3, "mV/K")}</b></td></tr>
+        <tr><td>Spread from −30${U}°C to 125${U}°C</td><td>${q(c.spread * 1000, 1, "mV")}, on average ${q(c.ppm, 0, "ppm/K")}</td></tr>
+        <tr><td>Maximum of ${vH("ref")}</td><td>${q(c.vmax, 3, "V")} at ${degC(c.Tmax)}</td></tr>
+      </tbody>
+    </table><p>${zero}</p>` +
+      `<p>Fixed: ${vH("g0")} = ${q(VG0, 3, "V")}, ${vH("BE0")} ≈ ${q(VBE0, 3, "V")}, <i>m</i> = ${M}, <i>T</i><sub>0</sub> = ${q(T0, 2, "K")}` +
+      (curv ? `, <i>η</i> = ${num(ETA, 1)}, <i>α</i> = ${ALPHA}` : "") + `.</p>`;
+  }
+
+  // The range input holds the value, the number input mirrors it.
+  const box = root.querySelector(".bgp-controls");
+  const range = root.querySelector("#bgp-k");
+  function update(ev) {
+    const src = ev && ev.target;
+    if (src && src.dataset.k) {
+      if (!Number.isFinite(parseFloat(src.value))) return;
+      for (const el of box.querySelectorAll("input[data-k]")) if (el !== src) el.value = src.value;
+    }
+    const c = calc(Math.round(parseFloat(range.value) * 100) / 100);
+    root.querySelector(".bgp-diagram").innerHTML = draw(c);
+    root.querySelector(".bgp-readout").innerHTML = readout(c);
+    root.querySelector(".bgp-live").textContent =
+      `R2/R1 = ${num(c.K, 2)}: Vref at 27 °C ${num(c.v0, 3)} V, slope ${num(c.slope * 1000, 3)} mV/K, spread ${num(c.spread * 1000, 1)} mV.`;
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = range.value; });
+  box.addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-curv]");
+    if (!b) return;
+    curv = b.dataset.curv === "1";
+    for (const x of box.querySelectorAll("button[data-curv]")) x.setAttribute("aria-pressed", String(x === b));
+    update();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+::: {.bgp-legend}
+The top panel shows $\VBE$ of @eq-vbe-vs-temp (blue, CTAT), the PTAT term $(R_2/R_1)(kT/q)\ln m$ (orange), their sum $V_\mathrm{ref}$ (black), and $V_\mathrm{g0} = 1.205\,\text{V}$ (dashed), from $-30\,\text{°C}$ to $125\,\text{°C}$ as in @fig-bandgap-sim-result. The middle panel zooms into $\Delta V_\mathrm{ref} = V_\mathrm{ref}(T) - V_\mathrm{ref}(T_0)$ with $T_0 = 27\,\text{°C}$ (dashed vertical line). When the highest and the lowest $V_\mathrm{ref}$ of the range both fit this panel, dotted lines mark them and the spread between them, and a dot marks a maximum inside the range. The scale at the bottom shows the selected $R_2/R_1$ (triangle) and the ratio that meets @eq-bandgap-zero-tc with $K = R_2/R_1$ (mark). The average temperature coefficient in the readout is the spread divided by $V_\mathrm{ref}(T_0)$ and by the $155\,\text{K}$ of the range, as the text does for that simulation.
+
+The values come from the operating point of @fig-bandgap-schematic at $27\,\text{°C}$: $m = 16$ (PNPs of 32 and 2 units), and $\VBE[0] = 0.78\,\text{V} - (kT_0/q)\ln 16$, about $0.708\,\text{V}$ for the output PNP: it is as large as the larger PNP, so its $\VBE$ is the $0.78\,\text{V}$ across the smaller one minus $\Delta \VBE$ of @eq-delta-vbe-vs-temp. The slider starts at the ratio of that circuit, $R_2/R_1 = 37.5\,\text{k}\Omega/6\,\text{k}\Omega = 6.25$. With the linear $\VBE$ of the text, $V_\mathrm{ref}$ is a straight line that turns flat at $R_2/R_1 \approx 6.93$, where $V_\mathrm{ref} = V_\mathrm{g0}$ as in @eq-bandgap-voltage.
+
+The switch "with curvature" adds the second-order term $-(\eta - \alpha)(k/q)\,[T\ln(T/T_0) - T + T_0]$ to $\VBE$, following @Gray_Meyer_2009, where $\eta$ describes the temperature dependence of the saturation current and $\alpha$ that of the collector current, $I_\mathrm{C} \propto T^\alpha$. The figure uses the typical values $\eta = 3.2$ and $\alpha = 1$, the latter for the PTAT bias current of @eq-bandgap-bias-current. The term and its slope vanish at $T_0$, so the tangent of $\VBE$ at $T_0$ still extrapolates to $V_\mathrm{g0}$ as in the text. $V_\mathrm{ref}$ then bends into a curve. At the same $R_2/R_1 \approx 6.93$, its maximum sits at $T_0$ and equals $V_\mathrm{g0}$, and a spread of a few millivolts remains at every ratio. The simulated circuit of @fig-bandgap-schematic is already flat at its $R_2/R_1 = 6.25$, at about $1.16\,\text{V}$ (@fig-bandgap-sim-result), which this simple model does not reproduce.
+:::
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-bandgap-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/analog-circuit-design/aicd.html#fig-bandgap-explorer>.
+
+Interactive temperature compensation of the bandgap reference of @fig-bandgap-simple, with a slider for $R_2/R_1$, a switch that adds the curvature of a real $\VBE$, and the resulting $V_\mathrm{ref}$ from $-30\,\text{°C}$ to $125\,\text{°C}$.
+:::
+:::

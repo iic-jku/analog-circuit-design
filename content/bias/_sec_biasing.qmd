@@ -102,6 +102,10 @@ $$
 
 Comparing with @eq-bandgap-voltage-with-temp we see that the scaling factor $K$ is realized here as the resistor ratio $R_2 / R_1$. By proper selection of $R_1$, $R_2$ and $m$ we can thus satisfy @eq-bandgap-zero-tc and arrive at @eq-bandgap-voltage.
 
+In @fig-bandgap-explorer we can set $R_2/R_1$ and watch how the falling $\VBE$ and the rising PTAT term add up to $V_\mathrm{ref}$ over temperature. A switch adds the curvature of a real $\VBE$, which no choice of $R_2/R_1$ can remove.
+
+{{< include /content/bias/_fig_bandgap_explorer.qmd >}}
+
 ::: {.callout-note title="Improved Bandgap Reference"}
 For an improved implementation of @fig-bandgap-simple, the current mirrors should be cascoded, and a startup circuit should be included to guarantee proper operation after enabling it. Further, @eq-vbe-vs-temp and @eq-delta-vbe-vs-temp build on the relationship $I_\mathrm{C} = f(\VBE)$, while we control $I_\mathrm{E}$ in this circuit. If $\beta$ is large then $I_\mathrm{C} \approx I_\mathrm{E}$, but this is not the case for the used PNPs.
 
