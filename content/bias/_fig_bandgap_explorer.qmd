@@ -38,9 +38,10 @@ limitations under the License.
 #bgp-root .bgp-table { table-layout: fixed; width: 100%; margin-bottom: 0.4em; }
 #bgp-root .bgp-table td:first-child { width: 15em; }
 /* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
-#bgp-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 1; }
-#bgp-root i + sub, #bgp-root i + sup, #bgp-root .bgp-tm { font-family: "Fig TeX Main", serif; }
-#bgp-root .bgp-tm { font-weight: normal; font-size: 1.1em; line-height: 1; }
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#bgp-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#bgp-root i + sub, #bgp-root i + sup, #bgp-root .bgp-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#bgp-root .bgp-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
 /* Bootstrap's visually-hidden is missing in the reveal.js deck */
 #bgp-root .bgp-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @container (max-width: 575.98px) {
