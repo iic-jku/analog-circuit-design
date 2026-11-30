@@ -1844,13 +1844,443 @@ headroom M5 = 0.333 V</code></pre>
           display:block!important;
       }</style></aside>
 </section>
+<section class="slide level3 unnumbered">
+<h3>MOSFET Mismatch</h3>
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-mismatch-mc { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-mismatch-mc { padding: 0; background: none; }
+#mmc-root { text-align: left; container-type: inline-size; }
+#mmc-root .mmc-grid { display: grid; grid-template-areas: "c" "d" "r"; gap: 0.5em; }
+#mmc-root .mmc-controls { grid-area: c; display: grid; grid-template-columns: max-content minmax(8em, 16em) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#mmc-root .mmc-controls label, #mmc-root .mmc-lab { margin: 0; }
+#mmc-root .mmc-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; }
+#mmc-root .mmc-btns { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; align-items: center; }
+#mmc-root .mmc-btns button { min-width: 4.5em; padding: 0.1em 0.7em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#mmc-root .mmc-btns button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; font-weight: 600; }
+#mmc-root .mmc-btns button.mmc-act { border-width: 2px; font-weight: 600; }
+#mmc-root .mmc-btns button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#mmc-root .mmc-btns code { background: transparent; color: inherit; padding: 0; }
+#mmc-root .mmc-diagram { grid-area: d; overflow-x: auto; }
+#mmc-root .mmc-diagram svg { display: block; min-width: 560px; }
+#mmc-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#mmc-root .mmc-readout { grid-area: r; font-size: 0.9em; }
+#mmc-root .mmc-table { table-layout: fixed; width: 100%; margin-bottom: 0.3em; }
+#mmc-root .mmc-table td:first-child { width: 10.5em; }
+#mmc-root .mmc-note { color: #b85450; }
+body.quarto-dark #mmc-root .mmc-note { color: #f08a80; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript. Superscripts keep the
+   text font, since every one that follows an italic symbol in the readout squares a value. The TeX fonts declare an ascent and a
+   descent of only 0.03 em, so any line height above 0 centers a box on the baseline that pushes the line down. */
+#mmc-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#mmc-root i + sub, #mmc-root .mmc-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#mmc-root .mmc-tm { font-weight: normal; font-size: 1.1em; }
+#mmc-root .mmc-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #mmc-root .mmc-controls { grid-template-columns: 1fr 5.5em; }
+  #mmc-root .mmc-controls label, #mmc-root .mmc-lab { grid-column: 1 / -1; margin-top: 0.3em; }
+  #mmc-root .mmc-btns { grid-column: 1 / -1; }
+  #mmc-root .mmc-table td:first-child { width: 38%; }
+}
+/* side by side on a wide slide, stacked in the book column, with room for the wider TeX symbols of the readout */
+@container (min-width: 1000px) {
+  #mmc-root .mmc-grid { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1.36fr); grid-template-areas: "c d" "r d"; align-items: start; gap: 0.6em 1.2em; }
+}
+/* The legend below the caption is book-only (speaker notes in the deck) */
+.mmc-legend { font-size: 0.9em; }
+.reveal #mmc-root { font-size: 0.5em; }
+.reveal #mmc-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #mmc-root .mmc-table { font-size: 1em; }
+.reveal #mmc-root .mmc-table td { padding: 0.12em 0.4em; }
+.reveal #mmc-root .mmc-table td:first-child { width: 8em; }
+</style>
+<div id="fig-mismatch-mc" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-mismatch-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="mmc-root">
+<div class="mmc-grid">
+<div class="mmc-controls"></div>
+<div class="mmc-diagram"></div>
+<div class="mmc-readout"></div>
+</div>
+<p class="mmc-live visually-hidden" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mismatch-mc-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;42: Interactive Monte Carlo analysis of the input offset voltage of a differential pair or the drain current mismatch of a current mirror, with the mismatch constants of <a href="../aicd.html#tbl-sg13cmos5l-mismatch">Table&nbsp;4</a>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // tbl-sg13cmos5l-mismatch: A_vth (mV·µm), sigma{ΔW} and sigma{ΔL} (nm), A_mu (%·µm)
+  const DEV = {nmos: {avt: 3.9, sw: 4, sl: 2, amu: 0.5}, pmos: {avt: 2.2, sw: 4, sl: 2, amu: 0.33}};
+  const root = document.getElementById("mmc-root");
+  const TS = "\u202f", minus = s => String(s).replace("-", "−");   // narrow no-break space between number and unit
+  // Round half up as by hand: 0.4875 is stored a little below and would print as 0.487 without the nudge
+  const r2 = v => Number((v * (1 + 1e-12)).toPrecision(2)), r3 = v => Number((v * (1 + 1e-12)).toPrecision(3));
+  const r4 = v => Number((v * (1 + 1e-12)).toPrecision(4));
+  // 3 or 4 significant digits without exponent
+  const f3 = v => { const r = r3(v); return r >= 100 ? r.toFixed(0) : r.toPrecision(3); };
+  const f4 = v => { const r = r4(v); return r >= 1000 ? r.toFixed(0) : r.toPrecision(4); };
+  const num = v => minus(String(Number(v.toPrecision(4))));
+  const niceUp = x => { const e = Math.floor(Math.log10(x)), f = x / 10 ** e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * 10 ** e; };
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const cent = v => Math.round(v * 100) / 100;
+  // A range input steps through its list, its number input takes any value in steps of 0.01, rounded and clamped by the same function.
+  // The overdrive starts at 0.15 V, since the equations hold for small gm/ID only.
+  const controls = [
+    ["W", "Width <i>W</i> (µm)", [0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30, 40, 50, 60, 80, 100], 4, cent, "µm", String, 0.01],
+    ["L", "Length <i>L</i> (µm)", [0.13, 0.15, 0.2, 0.25, 0.3, 0.4, 0.5, 0.6, 0.8, 1, 1.2, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10], 1, cent, "µm", String, 0.01],
+    ["vov", "Overdrive <i>V</i><sub>GS</sub> − <i>V</i><sub>th</sub> (V)", Array.from({length: 46}, (_, i) => (15 + i) / 100), 0.25, cent, "V", v => v.toFixed(2), 0.01],
+    ["N", "Monte Carlo runs <i>N</i>", [10, 20, 50, 100, 250, 500, 1000, 2000, 5000], 250, Math.round, "runs", String, 1]
+  ];
+  const FS = root.closest(".reveal") ? 1.3 : 1;   // larger diagram text on a slide, where the diagram is narrower
+  const p = {dev: "nmos", mode: "dp", seed: 2};
+  for (const [k, , , v] of controls) p[k] = v;
+  let m, x, s, old = [], seen = [], axis = null, ymax = 0, anim = 0;
+
+  // Seeded generator (mulberry32) and Box-Muller, so that a seed always gives the same runs
+  function mulberry32(a) {
+    return () => {
+      a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  const gauss2 = rnd => { const a = Math.sqrt(-2 * Math.log(1 - rnd())), t = 2 * Math.PI * rnd(); return [a * Math.cos(t), a * Math.sin(t)]; };
+
+  // Hand calculation of the table: each value from the printed digits of the values before it, 4 digits in the steps, 3 in the result
+  function model() {
+    const d = DEV[p.dev], area = r4(p.W * p.L), sq = r4(Math.sqrt(area));
+    const svt = r4(d.avt / sq), tw = r4(0.1 * d.sw / p.W), tl = r4(0.1 * d.sl / p.L), tmu = r4(d.amu / sq);
+    const sk = r4(Math.hypot(tw, tl, tmu));
+    const sig = p.mode === "dp" ? r3(Math.hypot(p.vov / 2 * sk * 10, svt)) : r3(Math.hypot(sk, 0.2 * svt / p.vov));
+    return {d, area, sq, svt, tw, tl, tmu, sk, sig, ...exact()};
+  }
+  // Unrounded sigmas (mV and %), used by the runs, the curve, the ratio and the comparison
+  function exact() {
+    const d = DEV[p.dev], a = Math.sqrt(p.W * p.L);
+    const e = {svtE: d.avt / a, twE: 0.1 * d.sw / p.W, tlE: 0.1 * d.sl / p.L, tmuE: d.amu / a};
+    const skE = Math.hypot(e.twE, e.tlE, e.tmuE);
+    return {...e, sigE: p.mode === "dp" ? Math.hypot(p.vov / 2 * skE * 10, e.svtE) : Math.hypot(skE, 0.2 * e.svtE / p.vov)};
+  }
+
+  // N runs of one seed: offset in mV, or current mismatch in %, from unrounded sigmas
+  function runs(seed) {
+    const {svtE: svt, twE: tw, tlE: tl, tmuE: tmu} = exact();
+    const rnd = mulberry32(seed), out = new Float64Array(p.N);
+    for (let i = 0; i < p.N; i++) {
+      const [zv, zw] = gauss2(rnd), [zl, zm] = gauss2(rnd);
+      const dk = tw * zw - tl * zl + tmu * zm, dv = svt * zv;   // ΔK/K in %, ΔVth in mV
+      out[i] = p.mode === "dp" ? dv - p.vov / 2 * dk * 10 : dk - 0.2 * dv / p.vov;
+    }
+    return out;
+  }
+
+  // Sample standard deviation of the first n runs (Welford), at index n - 1
+  function running(v) {
+    const out = new Float64Array(v.length);
+    let mean = 0, q = 0;
+    for (let i = 0; i < v.length; i++) {
+      const d = v[i] - mean;
+      mean += d / (i + 1);
+      q += d * (v[i] - mean);
+      out[i] = i ? Math.sqrt(q / i) : NaN;
+    }
+    return out;
+  }
+
+  function counts(n) {
+    const H = axis.H, b = H / 20, c = new Array(40).fill(0);
+    let out = 0;
+    for (let i = 0; i < n; i++) {
+      const k = Math.floor((x[i] + H) / b);
+      if (k >= 0 && k < 40) c[k]++; else out++;
+    }
+    return {c, out};
+  }
+
+  function recompute() {
+    m = model();
+    x = runs(p.seed);
+    s = running(x);
+    old = seen.map(k => running(runs(k)));
+    // The axis keeps its range while the curve fits, so that a change of sigma shows as a change of width
+    const w = 4 * m.sigE;
+    if (!axis || axis.mode !== p.mode || w > axis.H || w < axis.H / 3) axis = {mode: p.mode, H: niceUp(w)};
+    const peak = p.N * axis.H / 20 / (m.sigE * Math.sqrt(2 * Math.PI));
+    const top = Math.max(Math.max(...counts(p.N).c), 1.15 * peak, 4), step = niceUp(top / 5);
+    ymax = Math.ceil(top / step) * step;
+  }
+
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (Δ, the slash of a ratio), sv: a symbol with an upright subscript,
+  // back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sv = (s, sub) => `${mi(s)}<tspan ${TM} dy="${3 * FS}" font-size="85%">${sub}</tspan><tspan dy="${-3 * FS}">\u200b</tspan>`;
+  const desc = "Top: histogram of the Monte Carlo runs with the analytic Gaussian curve. Bottom: the sample standard deviation of the first n runs divided by the analytic one, " +
+               "against the number of runs on a logarithmic axis, for the current seed and earlier seeds, inside bands of one and two standard errors.";
+
+  function svg(n, live) {
+    const W = 760, HT = 444, X0 = 66, X1 = 744, YT = 30, YB = 200, Y2T = 272, Y2B = 402;
+    const H = axis.H, b = H / 20, unit = p.mode === "dp" ? "mV" : "%", sig = m.sigE;
+    const BLUE = "#6c8ebf", BLUE_L = "#dae8fc", INK = "#3c5f92", GRAY = "#a6a6a6", DARK = "#595959", ORANGE = "#d6772a";
+    const xs = v => X0 + (v + H) / (2 * H) * (X1 - X0), ys = c => YB - c / ymax * (YB - YT);
+    const line = (xa, ya, xb, yb, col, w, dash) => `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+    const text = (xt, yt, str, anchor, col, size, extra) => `<text x="${xt.toFixed(1)}" y="${yt.toFixed(1)}" text-anchor="${anchor || "middle"}" fill="${col || "black"}" font-size="${((size || 12) * FS).toFixed(1)}"${extra || ""}>${str}</text>`;
+    const halo = ` stroke="white" stroke-width="4" paint-order="stroke"`;
+    const poly = (pts, col, w) => `<polyline points="${pts.map(q => q[0].toFixed(1) + "," + q[1].toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+    // Legend entries side by side, spaced by an estimated text width (0.56 em per character)
+    const wide = str => str.replace(/<[^>]+>/g, "").length * 0.56 * 12 * FS;
+    const legend = (y, items) => items.reduce((a, [mw, mark, label]) => {
+      a.s += mark(a.x, y) + text(a.x + mw + 6, y, label, "start");
+      a.x += mw + 28 + wide(label);
+      return a;
+    }, {x: X0 + 6, s: ""}).s;
+    const swatch = (fill, stroke) => (xl, y) => `<rect x="${xl.toFixed(1)}" y="${y - 10}" width="14" height="11" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="${stroke === GRAY ? 0.5 : 1}"` : ""}/>`;
+    const stroke = (col, w) => (xl, y) => line(xl, y - 4, xl + 24, y - 4, col, w);
+    let g = `<rect x="0" y="0" width="${W}" height="${HT}" fill="white"/>`;
+
+    // Histogram of the first n runs and the analytic Gaussian scaled to n runs and the bin width
+    const {c, out} = counts(n), bw = (X1 - X0) / 40;
+    c.forEach((k, i) => {
+      if (!k) return;
+      // edges as whole multiples of b, so that the edge at 0 prints as 0
+      g += `<rect x="${(X0 + i * bw).toFixed(1)}" y="${ys(k).toFixed(1)}" width="${bw.toFixed(1)}" height="${(YB - ys(k)).toFixed(1)}" fill="${BLUE_L}" stroke="${BLUE}">` +
+           `<title>${num((i - 20) * b)} to ${num((i - 19) * b)}${TS}${unit}: ${k} ${k === 1 ? "run" : "runs"}</title></rect>`;
+    });
+    const curve = [];
+    for (let i = 0; i <= 200; i++) {
+      const v = -H + 2 * H * i / 200;
+      curve.push([xs(v), ys(n * b * Math.exp(-v * v / (2 * sig * sig)) / (sig * Math.sqrt(2 * Math.PI)))]);
+    }
+    g += poly(curve, "black", 1.6);
+    g += line(X0, YB, X1, YB, "black") + line(X0, YT, X0, YB, "black");
+    const xstep = niceUp(H / 5);
+    for (let k = -Math.round(H / xstep); k <= Math.round(H / xstep); k++) g += line(xs(k * xstep), YB, xs(k * xstep), YB + 4, "black") + text(xs(k * xstep), YB + 6 + 10 * FS, num(k * xstep), "middle", "black", 11);
+    const ystep = niceUp(ymax / 5);
+    for (let k = 0; k * ystep <= ymax + 1e-9; k++) g += line(X0 - 4, ys(k * ystep), X0, ys(k * ystep), "black") + text(X0 - 7, ys(k * ystep) + 4, String(k * ystep), "end", "black", 11);
+    const what = p.mode === "dp" ? `input offset voltage ${sv("V", "offs")} (mV)` : `current mismatch ${mr("Δ")}${sv("I", "D")}${mr("/")}${sv("I", "D")} (%)`;
+    g += text((X0 + X1) / 2, YB + 16 + 18 * FS, `${what}, bins of ${num(b)}${TS}${unit}`, "middle", "black", 12);
+    g += text(18, (YT + YB) / 2, "runs per bin", "middle", "black", 12, ` transform="rotate(-90 18 ${(YT + YB) / 2})"`);
+    g += legend(19, [[14, swatch(BLUE_L, BLUE), `${n} ${n === 1 ? "run" : "runs"} of seed ${p.seed}`], [24, stroke("black", 1.6), `analytic Gaussian, ${mi("σ")} = ${f3(sig)}${TS}${unit}`]]);
+    if (live) {
+      const v = x[n - 1], k = Math.floor((v + H) / b), xv = xs(v), yv = k >= 0 && k < 40 ? ys(c[k]) - 3 : YB - 3;
+      g += `<polygon points="${(xv - 5).toFixed(1)},${(yv - 8).toFixed(1)} ${(xv + 5).toFixed(1)},${(yv - 8).toFixed(1)} ${xv.toFixed(1)},${yv.toFixed(1)}" fill="${ORANGE}"/>`;
+      g += text(X1 - 4, YT + 2 + 10 * FS, `run ${n}: ${minus(v.toFixed(Math.max(0, Math.ceil(-Math.log10(b)) + 1)))}${TS}${unit}`, "end", DARK, 12, halo);
+    } else if (out) g += text(X1 - 4, YT + 2 + 10 * FS, `${out} ${out === 1 ? "run" : "runs"} beyond the axis`, "end", DARK, 12, halo);
+
+    // Sample sigma of the first n runs over the analytic sigma, with bands of 1 and 2 standard errors
+    const NL = Math.log10(2), NH = Math.log10(5000);
+    const xn = k => X0 + (Math.log10(k) - NL) / (NH - NL) * (X1 - X0), yr = r => Y2B - (r - 0.4) / 1.2 * (Y2B - Y2T);
+    g += `<defs><clipPath id="mmc-clip"><rect x="${X0}" y="${Y2T}" width="${X1 - X0}" height="${Y2B - Y2T}"/></clipPath></defs><g clip-path="url(#mmc-clip)">`;
+    for (const [z, fill] of [[2, "#f0f0f0"], [1, "#d9d9d9"]]) {
+      const up = [], dn = [];
+      for (let i = 0; i <= 120; i++) {
+        const k = 10 ** (NL + (NH - NL) * i / 120), e = z / Math.sqrt(2 * (k - 1));
+        up.push(`${xn(k).toFixed(1)},${yr(1 + e).toFixed(1)}`);
+        dn.unshift(`${xn(k).toFixed(1)},${yr(1 - e).toFixed(1)}`);
+      }
+      g += `<polygon points="${up.concat(dn).join(" ")}" fill="${fill}"/>`;
+    }
+    g += line(X0, yr(1), X1, yr(1), "black");
+    const trace = (tr, upto) => {
+      const pts = [];
+      for (let k = 2; k <= upto; k++) {
+        const xk = xn(k);
+        if (k === upto || !pts.length || xk - pts[pts.length - 1][0] >= 1) pts.push([xk, yr(tr[k - 1] / sig)]);
+      }
+      return pts;
+    };
+    for (const tr of old) g += poly(trace(tr, p.N), GRAY, 1);
+    if (n >= 2) g += poly(trace(s, n), INK, 1.6);
+    g += `</g>` + line(X0, Y2B, X1, Y2B, "black") + line(X0, Y2T, X0, Y2B, "black");
+    g += line(xn(p.N), Y2T, xn(p.N), Y2B, INK, 1, "4 3");
+    const nRight = xn(p.N) > X1 - 70 * FS;
+    g += text(xn(p.N) + (nRight ? -5 : 5), Y2T + 4 + 10 * FS, `${mi("N")} = ${p.N}`, nRight ? "end" : "start", INK, 12, halo);
+    for (let e = 0; e <= 3; e++) {
+      for (let d = 1; d < 10; d++) {
+        const k = d * 10 ** e;
+        if (k < 2 || k > 5000) continue;
+        g += line(xn(k), Y2B, xn(k), Y2B + (d === 1 || k === 2 ? 5 : 3), "black");
+        if (d === 1 || k === 2) g += text(xn(k), Y2B + 7 + 10 * FS, String(k), "middle", "black", 11);
+      }
+    }
+    for (const r of [0.6, 0.8, 1, 1.2, 1.4]) g += line(X0 - 4, yr(r), X0, yr(r), "black") + text(X0 - 7, yr(r) + 4, r.toFixed(1), "end", "black", 11);
+    g += text((X0 + X1) / 2, Y2B + 17 + 18 * FS, `number of runs ${mi("n")}`, "middle", "black", 12);
+    g += text(18, (Y2T + Y2B) / 2, `sample ${mi("σ")} / analytic ${mi("σ")}`, "middle", "black", 12, ` transform="rotate(-90 18 ${(Y2T + Y2B) / 2})"`);
+    g += legend(260, [[24, stroke(INK, 1.6), `seed ${p.seed}`], [24, stroke(GRAY, 1), "earlier seeds"],
+                      [14, swatch("#d9d9d9"), "±1 standard error"], [14, swatch("#f0f0f0", GRAY), "±2 standard errors"]]);
+    const quantity = p.mode === "dp" ? "input offset voltage" : "current mismatch";
+    const aria = `Histogram of ${n} Monte Carlo runs of the ${quantity} with the analytic Gaussian of sigma ${f3(sig)} ${unit}` +
+                 (n >= 2 ? `, sample sigma ${stats(n).sn} ${unit}` : "");
+    return `<svg viewBox="0 0 ${W} ${HT}" role="img" aria-label="${aria}" style="width: 100%; height: auto; max-width: ${W}px;"><desc>${desc}</desc>${g}</svg>`;
+  }
+
+  // Sample sigma of the first n runs against the unrounded analytic sigma, printed to the last digit of the standard error
+  function stats(n) {
+    const rel = 1 / Math.sqrt(2 * (n - 1)), se = r2(m.sigE * rel);
+    const dec = Math.max(0, 1 - Math.floor(Math.log10(se) + 1e-9));
+    const sn = s[n - 1].toFixed(dec), ref = m.sigE.toFixed(dec), sd = se.toFixed(dec);
+    return {sn, se: sd, ref, pct: r2(100 * rel).toPrecision(2), dev: (parseFloat(sn) - parseFloat(ref)) / parseFloat(sd)};
+  }
+
+  function readout(n) {
+    const u = p.mode === "dp" ? "mV" : "%", d = m.d, vth = "<i>V</i><sub>th</sub>", ov = `<i>V</i><sub>GS</sub> − ${vth}`, pow2 = term => `${term}<sup>2</sup>`;
+    const area = `<i>W</i>${TS}<i>L</i>`;
+    // Upright math in the TeX font: Δ, the slash of a ratio and the braces of σ{}
+    const tm = t => `<span class="mmc-tm">${t}</span>`, sdev = t => `<i>σ</i>${tm("{")}${t}${tm("}")}`;
+    const note = p.mode === "cm" && m.sigE > 10 ? `<br><span class="mmc-note">Above about 10${TS}%, the first-order model no longer holds.</span>` : "";
+    const res = p.mode === "dp"
+      ? ["Analytic offset", `${sdev("<i>V</i><sub>offs</sub>")} = √(${pow2(`(${p.vov.toFixed(2)}${TS}V/2)`)} · ${pow2(`(${f4(m.sk)}${TS}%)`)} + ${pow2(`(${f4(m.svt)}${TS}mV)`)}) = <b>${f3(m.sig)}${TS}mV</b>`]
+      : ["Analytic mismatch", `${sdev(`${tm("Δ")}<i>I</i><sub>D</sub>${tm("/")}<i>I</i><sub>D</sub>`)} = √(${pow2(`(${f4(m.sk)}${TS}%)`)} + ${pow2(`(2 · ${f4(m.svt)}${TS}mV / ${p.vov.toFixed(2)}${TS}V)`)}) = <b>${f3(m.sig)}${TS}%</b>${note}`];
+    let mc = "needs at least 2 runs";
+    if (n >= 2) {
+      const t = stats(n), dev = Math.abs(t.dev), side = t.dev < 0 ? "below" : "above";
+      mc = `sample <i>σ</i> of ${n} runs = <b>${t.sn}${TS}${u}</b> ± ${t.se}${TS}${u} (standard error ${t.pct}${TS}%), ` +
+           (t.sn === t.ref ? "equal within rounding to " : dev < 0.05 ? `less than 0.1 standard errors ${side} ` : `${dev.toFixed(1)} standard errors ${side} `) +
+           `${t.ref}${TS}${u}, the analytic <i>σ</i> without rounding`;
+    }
+    const rows = [
+      ["Gate area", `<i>W</i> · <i>L</i> = ${p.W}${TS}µm · ${p.L}${TS}µm = ${f4(m.area)}${TS}µm<sup>2</sup>`],
+      ["Overdrive", `${ov} = ${p.vov.toFixed(2)}${TS}V, so <i>g</i><sub>m</sub>${tm("/")}<i>I</i><sub>D</sub> = 2/(${ov}) = ${(2 / p.vov).toPrecision(2)}${TS}V<sup>−1</sup>`],
+      ["Threshold voltage", `${sdev(tm("Δ") + vth)} = <i>A</i><sub>vth</sub>/√(${area}) = ${d.avt}${TS}mV·µm / ${f4(m.sq)}${TS}µm = ${f4(m.svt)}${TS}mV`],
+      ["Transconductance parameter", `${sdev(`${tm("Δ")}<i>K</i>${tm("/")}<i>K</i>`)} = √(${pow2(`(${d.sw}${TS}nm/<i>W</i>)`)} + ${pow2(`(${d.sl}${TS}nm/<i>L</i>)`)} + ${pow2(`(${d.amu}${TS}%·µm)`)}/(${area})) = ` +
+                                     `√(${pow2(f4(m.tw))} + ${pow2(f4(m.tl))} + ${pow2(f4(m.tmu))})${TS}% = ${f4(m.sk)}${TS}%`],
+      res,
+      [`Monte Carlo, seed&nbsp;${p.seed}`, mc]
+    ];
+    return `<table class="table table-sm mmc-table"><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("")}</tbody></table>`;
+  }
+
+  const diagram = root.querySelector(".mmc-diagram"), table = root.querySelector(".mmc-readout");
+  function show(n, live) {
+    diagram.innerHTML = svg(n, live);
+    table.innerHTML = readout(n);
+  }
+  function announce() {
+    const u = p.mode === "dp" ? "mV" : "%", t = stats(p.N);
+    root.querySelector(".mmc-live").textContent = `Analytic sigma ${t.ref} ${u}. Monte Carlo with ${p.N} runs, seed ${p.seed}: sample sigma ${t.sn} ${u}, standard error ${t.pct} %.`;
+  }
+
+  // Controls: two toggle groups, the sliders, Run and New seed
+  const box = root.querySelector(".mmc-controls");
+  const group = (k, label, opts) => `<span class="mmc-lab" id="mmc-${k}-l">${label}</span><div class="mmc-btns" role="group" aria-labelledby="mmc-${k}-l">` +
+    opts.map(([v, txt]) => `<button type="button" data-${k}="${v}" aria-pressed="${p[k] === v}">${txt}</button>`).join("") + `</div>`;
+  box.innerHTML = group("dev", "Transistor pair", [["nmos", "<code>sg13_lv_nmos</code>"], ["pmos", "<code>sg13_lv_pmos</code>"]]) +
+    group("mode", "Circuit", [["dp", "differential pair"], ["cm", "current mirror"]]) +
+    controls.map(([k, label, list, v, , unit, fmt, step]) =>
+      `<label for="mmc-${k}">${label}</label>` +
+      `<input type="range" class="form-range" id="mmc-${k}" data-k="${k}" min="0" max="${list.length - 1}" step="1" value="${list.indexOf(v)}" aria-valuetext="${fmt(v)} ${unit}">` +
+      `<input type="number" class="form-control form-control-sm" data-k="${k}" min="${list[0]}" max="${list[list.length - 1]}" step="${step}" value="${fmt(v)}" aria-label="${label.replace(/<[^>]+>/g, "")}">`).join("") +
+    `<span class="mmc-lab" id="mmc-run-l">Monte Carlo</span><div class="mmc-btns" role="group" aria-labelledby="mmc-run-l">` +
+    `<button type="button" class="mmc-act mmc-run">Run</button><button type="button" class="mmc-act mmc-new">New seed</button></div>`;
+  const runBtn = box.querySelector(".mmc-run");
+  const control = k => controls.find(c => c[0] === k);
+
+  function stop() {
+    if (anim) cancelAnimationFrame(anim);
+    anim = 0;
+    runBtn.textContent = "Run";
+  }
+  // Run draws the runs of the current seed one by one, about 12 ms each, between 1.5 s and 4 s in total
+  function play() {
+    stop();
+    if (still.matches) { show(p.N); announce(); return; }
+    const D = Math.min(4000, Math.max(1500, 12 * p.N)), t0 = performance.now();
+    runBtn.textContent = "Finish";
+    const step = t => {
+      const n = Math.min(p.N, Math.max(1, Math.ceil((t - t0) / D * p.N)));
+      if (n < p.N) { show(n, true); anim = requestAnimationFrame(step); } else { stop(); show(p.N); announce(); }
+    };
+    anim = requestAnimationFrame(step);
+  }
+  function changed() {
+    stop();
+    recompute();
+    show(p.N);
+    announce();
+  }
+
+  box.addEventListener("input", ev => {
+    const el = ev.target, k = el.dataset.k;
+    if (!k) return;
+    const [, , list, , round, unit, fmt] = control(k), range = box.querySelector(`#mmc-${k}`);
+    if (el.type === "range") p[k] = list[+el.value];
+    else {
+      const v = round(parseFloat(el.value));
+      if (!Number.isFinite(v)) return;
+      p[k] = Math.min(Math.max(v, list[0]), list[list.length - 1]);
+      // nearest list entry, on a logarithmic scale except for the linear overdrive
+      const dist = e => k === "vov" ? Math.abs(e - p[k]) : Math.abs(Math.log(e / p[k]));
+      range.value = list.reduce((bi, e, i) => dist(e) < dist(list[bi]) ? i : bi, 0);
+    }
+    range.setAttribute("aria-valuetext", `${fmt(p[k])} ${unit}`);
+    if (el.type === "range") box.querySelector(`input[type=number][data-k="${k}"]`).value = fmt(p[k]);
+    changed();
+  });
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = control(ev.target.dataset.k)[6](p[ev.target.dataset.k]); });
+  box.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b === runBtn) { if (anim) { stop(); show(p.N); announce(); } else play(); return; }
+    if (b.classList.contains("mmc-new")) {
+      seen = seen.filter(k => k !== p.seed).concat(p.seed).slice(-9);
+      p.seed += 1;
+      stop();
+      recompute();
+      play();
+      return;
+    }
+    const k = b.dataset.dev ? "dev" : "mode";
+    p[k] = b.dataset[k];
+    for (const o of box.querySelectorAll(`button[data-${k}]`)) o.setAttribute("aria-pressed", String(o === b));
+    changed();
+  });
+  // Space and Enter on a button act on the figure only: in the reveal.js deck they would also change the slide
+  root.addEventListener("keydown", ev => {
+    if (!ev.altKey && !ev.ctrlKey && !ev.metaKey && (ev.key === " " || ev.key === "Enter") && ev.target.closest("button")) ev.stopPropagation();
+  });
+  recompute();
+  show(p.N);
+})();
+</script>
+<aside class="notes">
+<p><a href="#/fig-mismatch-mc" class="quarto-xref">Figure&nbsp;42</a> runs such a Monte Carlo analysis for a single pair of transistors with the mismatch constants of <a href="../aicd.html#tbl-sg13cmos5l-mismatch">Table&nbsp;4</a>. Its runs sample the linearized model of <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;30</a> and <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;31</a>. They show how the sample standard deviation converges with <span class="math inline">\(N\)</span> and how it scales with the gate area, but not how accurate the model is, which takes a circuit simulation such as the one of <a href="../aicd.html#fig-curmir-mc">Figure&nbsp;58</a>. Compare the sample standard deviation with the analytic one, quadruple the gate area, and change <span class="math inline">\(N\)</span> and the seed to see how much the estimated <span class="math inline">\(\sigma\)</span> wanders.</p>
+<div class="mmc-legend">
+<p>The pair consists of two nominally identical <code>sg13_lv_nmos</code> or <code>sg13_lv_pmos</code> transistors. Each run draws a Gaussian <span class="math inline">\(\Delta V_\mathrm{th}\)</span> after <a href="#/eq-mosfet-mismatch-vth" class="quarto-xref">Equation&nbsp;28</a> and Gaussian relative differences of <span class="math inline">\(W\)</span>, <span class="math inline">\(L\)</span>, and mobility after <a href="../aicd.html#eq-mosfet-mismatch-kp-alt">Equation&nbsp;42</a>, which add up to <span class="math inline">\(\Delta K / K\)</span>, and evaluates <span class="math inline">\(V_\mathrm{offs} = \Delta V_\mathrm{th}- (V_\mathrm{GS}- V_\mathrm{th}) / 2 \cdot \Delta K / K\)</span> or <span class="math inline">\(\Delta I_\mathrm{D}/ I_\mathrm{D}= \Delta K / K - 2 \Delta V_\mathrm{th}/ (V_\mathrm{GS}- V_\mathrm{th})\)</span>. The analytic standard deviations are <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;30</a> and <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;31</a> with <span class="math inline">\(\sigma\left\{\Delta K / K\right\}\)</span> in place of <span class="math inline">\(\sigma\left\{\Delta (W/L) / (W/L)\right\}\)</span>, as in <a href="../aicd.html#sec-current-mirror-matching">Section&nbsp;10.3</a>, since <a href="../aicd.html#tbl-sg13cmos5l-mismatch">Table&nbsp;4</a> gives no <span class="math inline">\(A_\mathrm{k}\)</span>. These square-law results hold in strong inversion, and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 2 / (V_\mathrm{GS}- V_\mathrm{th})\)</span> (<a href="../aicd.html#eq-mosfet-gmid-stronginversion">Equation&nbsp;4</a>) is printed for orientation only. The <span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> terms of <a href="../aicd.html#eq-mosfet-mismatch-kp-alt">Equation&nbsp;42</a> scale with <span class="math inline">\(1/W\)</span> and <span class="math inline">\(1/L\)</span>, not with <span class="math inline">\(1/\sqrt{WL}\)</span>, so four times the gate area halves <span class="math inline">\(\sigma\)</span> exactly only when both <span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> double.</p>
+<p>The top panel shows the histogram of the runs drawn so far (blue, hover for the count) and the analytic Gaussian scaled to their number and the bin width (black). Its axis keeps its range while the curve fits, so that a smaller <span class="math inline">\(\sigma\)</span> shows as a narrower curve. The bottom panel shows the sample <span class="math inline">\(\sigma\)</span> of the first <span class="math inline">\(n\)</span> runs divided by the analytic <span class="math inline">\(\sigma\)</span>, for this seed (blue) and for up to nine earlier seeds at the current settings (gray), with bands of about <span class="math inline">\(\pm 1\)</span> and <span class="math inline">\(\pm 2\)</span> standard errors <span class="math inline">\(1/\sqrt{2(n-1)}\)</span> (dark and light gray) and the selected <span class="math inline">\(N\)</span> (dashed).</p>
+<p>Run draws the runs one by one (orange triangle: latest run), New seed advances the seed by one and runs again, and any other change redraws all runs at once. The same seed always gives the same runs, and a larger <span class="math inline">\(N\)</span> adds runs at the end. The table computes each value from the printed digits above it, with four digits in the steps and three in the result, while the curve, the ratio, and the last row use the unrounded analytic <span class="math inline">\(\sigma\)</span>. The last row prints the sample <span class="math inline">\(\sigma\)</span> to the last digit of its standard error, the analytic <span class="math inline">\(\sigma\)</span> times <span class="math inline">\(1/\sqrt{2(N-1)}\)</span>, and counts the standard errors from these printed digits. Above a current mismatch of about <span class="math inline">\(10\,\%\)</span>, a note marks that the first-order model no longer holds.</p>
+</div>
+<p>As you can see in the previous discussion, running Monte Carlo simulations is a tedious process due to the large number of involved simulations and the required data processing of the heaps of simulation data. Luckily, CACE supports this type of simulation, and we will use it in <a href="#/sec-basic-ota-simulation-pvt" class="quarto-xref">Section&nbsp;8.7</a>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
 <section id="sec-resistor-mismatch" class="slide level3" data-number="8.6.2">
 <h3><span class="header-section-number">8.6.2</span> Resistor Mismatch</h3>
 <p><span id="eq-resistor-mismatch"><span class="math display">\[
 \sigma\left\{\frac{\Delta R}{R}\right\} = \frac{A_\mathrm{res}}{\sqrt{W L}}
 \tag{32}\]</span></span></p>
 <aside class="notes">
-<p>As you can see in the previous discussion, running Monte Carlo simulations is a tedious process due to the large number of involved simulations and the required data processing of the heaps of simulation data. Luckily, CACE supports this type of simulation, and we will use it in <a href="#/sec-basic-ota-simulation-pvt" class="quarto-xref">Section&nbsp;8.7</a>.</p>
 <p>Similar to the MOSFET mismatch discussed in <a href="#/sec-mosfet-mismatch" class="quarto-xref">Section&nbsp;8.6.1</a>, resistors will also show mismatch. Equivalently to <a href="#/eq-mosfet-mismatch" class="quarto-xref">Equation&nbsp;27</a> the standard deviation of the resistor mismatch <span class="math inline">\(\sigma\left\{\Delta R / R\right\}\)</span> can be characterized by</p>
 <p>with <span class="math inline">\(A_\mathrm{res}\)</span> being a mismatch parameter for a given CMOS technology.</p>
 <p>With <a href="#/eq-resistor-mismatch" class="quarto-xref">Equation&nbsp;32</a> we now have two criteria for how to select the width <span class="math inline">\(W\)</span> of a specific resistor (the length <span class="math inline">\(L\)</span> is then derived from the required resistance value with <span class="math inline">\(R = R_\square \cdot L / W\)</span>):</p>
@@ -2585,9 +3015,9 @@ headroom M5 = 0.333 V</code></pre>
 <h3>OTA Variants</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-ota-se-rail-to-rail-output-1.svg" class="r-stretch quarto-figure-center" id="fig-ota-se-rail-to-rail"><p class="caption">
-Figure&nbsp;42: Single-ended OTA with rail-to-rail output stage.
+Figure&nbsp;43: Single-ended OTA with rail-to-rail output stage.
 </p><aside class="notes">
-<p>Following, we are going to discuss two popular variants of the simple 5T-OTA. The first version provides an almost rail-to-rail single-ended output and can thus be used for a variety of applications requiring this range. The arrangement is shown in <a href="#/fig-ota-se-rail-to-rail" class="quarto-xref">Figure&nbsp;42</a>. It is a single-stage amplifier, as the only high-impedance point is at the output where significant voltage-gain is produced. The current mirrors can be used to scale up the current generated in the input differential pair to some extent in the output stage (or can be used to lower the current compared to the bias current in the diffpair); i.e., the bias currents of the input stage and the output stage can be set independently.</p>
+<p>Following, we are going to discuss two popular variants of the simple 5T-OTA. The first version provides an almost rail-to-rail single-ended output and can thus be used for a variety of applications requiring this range. The arrangement is shown in <a href="#/fig-ota-se-rail-to-rail" class="quarto-xref">Figure&nbsp;43</a>. It is a single-stage amplifier, as the only high-impedance point is at the output where significant voltage-gain is produced. The current mirrors can be used to scale up the current generated in the input differential pair to some extent in the output stage (or can be used to lower the current compared to the bias current in the diffpair); i.e., the bias currents of the input stage and the output stage can be set independently.</p>
 <p>Being a single-stage amplifier stability is usually not an issue, as only the output node is high-ohmic; all other nodes feature a MOSFET diode so the node impedance is <span class="math inline">\(\approx g_\mathrm{m}^{-1}\)</span> and thus the according poles are located at high frequencies.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -2605,9 +3035,9 @@ Figure&nbsp;42: Single-ended OTA with rail-to-rail output stage.
 <h3>OTA Variants</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-ota-se-twostage-output-1.svg" class="r-stretch quarto-figure-center" id="fig-ota-se-twostage"><p class="caption">
-Figure&nbsp;43: Single-ended two-stage OTA with rail-to-rail output.
+Figure&nbsp;44: Single-ended two-stage OTA with rail-to-rail output.
 </p><aside class="notes">
-<p>Another popular version is shown in <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;43</a>. Here, we have a two-stage amplifier able to provide higher voltage gain. The first stage (the diffpair loaded by a current mirror) is followed by a single-stage common-source amplifier with current-source load. Being a two-stage amplifier with two high-ohmic nodes, stability is a concern, so usually we need some form of compensation. <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;43</a> shows a very simplistic Miller-compensation (see <a href="../aicd.html#sec-miller-compensation">Section&nbsp;13.1</a>) using <span class="math inline">\(C_\mathrm{M}\)</span>. Often, we would want to implement a more advanced scheme. Some examples can be found in <span class="citation" data-cites="Baker_compensating_OPAMP">(<a href="#/references" role="doc-biblioref" onclick="">Baker, n.d.</a>)</span>. An interesting technique is the indirect compensation with cascoded input differential pairs (see <a href="../aicd.html#fig-improved-ota">Figure&nbsp;61</a>) for higher power supply rejection. An advantage of this two-stage amplifier (compared with the simple 5T-OTA) is that both output nodes of the input stage are dc-balanced: each of them sits one <span class="math inline">\(V_\mathrm{GS}\)</span> below <span class="math inline">\(V_\mathrm{DD}\)</span> — on the left set by the diode-connected <span class="math inline">\(V_\mathrm{GS3}\)</span>, on the right set by the gate of the second-stage device <span class="math inline">\(M_5\)</span>, i.e.&nbsp;by <span class="math inline">\(V_\mathrm{GS5}\)</span>. In the plain 5T-OTA the right-hand node is instead the output node, whose dc level is imposed by the external feedback, so the two sides of the differential pair are generally <em>not</em> balanced.</p>
+<p>Another popular version is shown in <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;44</a>. Here, we have a two-stage amplifier able to provide higher voltage gain. The first stage (the diffpair loaded by a current mirror) is followed by a single-stage common-source amplifier with current-source load. Being a two-stage amplifier with two high-ohmic nodes, stability is a concern, so usually we need some form of compensation. <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;44</a> shows a very simplistic Miller-compensation (see <a href="../aicd.html#sec-miller-compensation">Section&nbsp;13.1</a>) using <span class="math inline">\(C_\mathrm{M}\)</span>. Often, we would want to implement a more advanced scheme. Some examples can be found in <span class="citation" data-cites="Baker_compensating_OPAMP">(<a href="#/references" role="doc-biblioref" onclick="">Baker, n.d.</a>)</span>. An interesting technique is the indirect compensation with cascoded input differential pairs (see <a href="../aicd.html#fig-improved-ota">Figure&nbsp;62</a>) for higher power supply rejection. An advantage of this two-stage amplifier (compared with the simple 5T-OTA) is that both output nodes of the input stage are dc-balanced: each of them sits one <span class="math inline">\(V_\mathrm{GS}\)</span> below <span class="math inline">\(V_\mathrm{DD}\)</span> — on the left set by the diode-connected <span class="math inline">\(V_\mathrm{GS3}\)</span>, on the right set by the gate of the second-stage device <span class="math inline">\(M_5\)</span>, i.e.&nbsp;by <span class="math inline">\(V_\mathrm{GS5}\)</span>. In the plain 5T-OTA the right-hand node is instead the output node, whose dc level is imposed by the external feedback, so the two sides of the differential pair are generally <em>not</em> balanced.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2624,9 +3054,9 @@ Figure&nbsp;43: Single-ended two-stage OTA with rail-to-rail output.
 <h3>OTA Variants</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-simple-ldo-output-1.svg" class="r-stretch quarto-figure-center" id="fig-simple-ldo"><p class="caption">
-Figure&nbsp;44: A basic low-dropout voltage regulator (LDO) with Miller compensation.
+Figure&nbsp;45: A basic low-dropout voltage regulator (LDO) with Miller compensation.
 </p><aside class="notes">
-<p>Note that the circuit of <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;43</a> can be easily modified into a low-dropout voltage regulator (LDO). This simple yet often effective circuit is shown in <a href="#/fig-simple-ldo" class="quarto-xref">Figure&nbsp;44</a>. The pass transistor <span class="math inline">\(M_\mathrm{pass}\)</span> has to be sized according to the load current and the dropout voltage.</p>
+<p>Note that the circuit of <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;44</a> can be easily modified into a low-dropout voltage regulator (LDO). This simple yet often effective circuit is shown in <a href="#/fig-simple-ldo" class="quarto-xref">Figure&nbsp;45</a>. The pass transistor <span class="math inline">\(M_\mathrm{pass}\)</span> has to be sized according to the load current and the dropout voltage.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
