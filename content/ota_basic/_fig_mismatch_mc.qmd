@@ -17,6 +17,10 @@ limitations under the License.
 ::: {.content-visible when-format="html"}
 ```{=html}
 <style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
 #mmc-root { text-align: left; container-type: inline-size; }
 #mmc-root .mmc-grid { display: grid; grid-template-areas: "c" "d" "r"; gap: 0.5em; }
 #mmc-root .mmc-controls { grid-area: c; display: grid; grid-template-columns: max-content minmax(8em, 16em) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
@@ -36,6 +40,12 @@ limitations under the License.
 #mmc-root .mmc-table td:first-child { width: 10.5em; }
 #mmc-root .mmc-note { color: #b85450; }
 body.quarto-dark #mmc-root .mmc-note { color: #f08a80; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript. Superscripts keep the
+   text font, since every one that follows an italic symbol in the readout squares a value. The TeX fonts declare an ascent and a
+   descent of only 0.03 em, so any line height above 0 centers a box on the baseline that pushes the line down. */
+#mmc-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#mmc-root i + sub, #mmc-root .mmc-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#mmc-root .mmc-tm { font-weight: normal; font-size: 1.1em; }
 #mmc-root .mmc-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @container (max-width: 575.98px) {
   #mmc-root .mmc-controls { grid-template-columns: 1fr 5.5em; }
@@ -43,9 +53,9 @@ body.quarto-dark #mmc-root .mmc-note { color: #f08a80; }
   #mmc-root .mmc-btns { grid-column: 1 / -1; }
   #mmc-root .mmc-table td:first-child { width: 38%; }
 }
-/* side by side on a wide slide, stacked in the book column */
+/* side by side on a wide slide, stacked in the book column, with room for the wider TeX symbols of the readout */
 @container (min-width: 1000px) {
-  #mmc-root .mmc-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr); grid-template-areas: "c d" "r d"; align-items: start; gap: 0.6em 1.2em; }
+  #mmc-root .mmc-grid { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1.36fr); grid-template-areas: "c d" "r d"; align-items: start; gap: 0.6em 1.2em; }
 }
 /* The legend below the caption is book-only (speaker notes in the deck) */
 .mmc-legend { font-size: 0.9em; }
@@ -180,7 +190,12 @@ Interactive Monte Carlo analysis of the input offset voltage of a differential p
     ymax = Math.ceil(top / step) * step;
   }
 
-  const sv = (b, sub) => `<tspan font-style="italic">${b}</tspan><tspan dy="${3 * FS}" font-size="${9 * FS}">${sub}</tspan><tspan dy="${-3 * FS}">\u200b</tspan>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (Δ, the slash of a ratio), sv: a symbol with an upright subscript,
+  // back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sv = (s, sub) => `${mi(s)}<tspan ${TM} dy="${3 * FS}" font-size="85%">${sub}</tspan><tspan dy="${-3 * FS}">\u200b</tspan>`;
   const desc = "Top: histogram of the Monte Carlo runs with the analytic Gaussian curve. Bottom: the sample standard deviation of the first n runs divided by the analytic one, " +
                "against the number of runs on a logarithmic axis, for the current seed and earlier seeds, inside bands of one and two standard errors.";
 
@@ -223,10 +238,10 @@ Interactive Monte Carlo analysis of the input offset voltage of a differential p
     for (let k = -Math.round(H / xstep); k <= Math.round(H / xstep); k++) g += line(xs(k * xstep), YB, xs(k * xstep), YB + 4, "black") + text(xs(k * xstep), YB + 6 + 10 * FS, num(k * xstep), "middle", "black", 11);
     const ystep = niceUp(ymax / 5);
     for (let k = 0; k * ystep <= ymax + 1e-9; k++) g += line(X0 - 4, ys(k * ystep), X0, ys(k * ystep), "black") + text(X0 - 7, ys(k * ystep) + 4, String(k * ystep), "end", "black", 11);
-    const what = p.mode === "dp" ? `input offset voltage ${sv("V", "offs")} (mV)` : `current mismatch Δ${sv("I", "D")}/${sv("I", "D")} (%)`;
+    const what = p.mode === "dp" ? `input offset voltage ${sv("V", "offs")} (mV)` : `current mismatch ${mr("Δ")}${sv("I", "D")}${mr("/")}${sv("I", "D")} (%)`;
     g += text((X0 + X1) / 2, YB + 16 + 18 * FS, `${what}, bins of ${num(b)}${TS}${unit}`, "middle", "black", 12);
     g += text(18, (YT + YB) / 2, "runs per bin", "middle", "black", 12, ` transform="rotate(-90 18 ${(YT + YB) / 2})"`);
-    g += legend(19, [[14, swatch(BLUE_L, BLUE), `${n} ${n === 1 ? "run" : "runs"} of seed ${p.seed}`], [24, stroke("black", 1.6), `analytic Gaussian, σ = ${f3(sig)}${TS}${unit}`]]);
+    g += legend(19, [[14, swatch(BLUE_L, BLUE), `${n} ${n === 1 ? "run" : "runs"} of seed ${p.seed}`], [24, stroke("black", 1.6), `analytic Gaussian, ${mi("σ")} = ${f3(sig)}${TS}${unit}`]]);
     if (live) {
       const v = x[n - 1], k = Math.floor((v + H) / b), xv = xs(v), yv = k >= 0 && k < 40 ? ys(c[k]) - 3 : YB - 3;
       g += `<polygon points="${(xv - 5).toFixed(1)},${(yv - 8).toFixed(1)} ${(xv + 5).toFixed(1)},${(yv - 8).toFixed(1)} ${xv.toFixed(1)},${yv.toFixed(1)}" fill="${ORANGE}"/>`;
@@ -260,7 +275,7 @@ Interactive Monte Carlo analysis of the input offset voltage of a differential p
     g += `</g>` + line(X0, Y2B, X1, Y2B, "black") + line(X0, Y2T, X0, Y2B, "black");
     g += line(xn(p.N), Y2T, xn(p.N), Y2B, INK, 1, "4 3");
     const nRight = xn(p.N) > X1 - 70 * FS;
-    g += text(xn(p.N) + (nRight ? -5 : 5), Y2T + 4 + 10 * FS, `<tspan font-style="italic">N</tspan> = ${p.N}`, nRight ? "end" : "start", INK, 12, halo);
+    g += text(xn(p.N) + (nRight ? -5 : 5), Y2T + 4 + 10 * FS, `${mi("N")} = ${p.N}`, nRight ? "end" : "start", INK, 12, halo);
     for (let e = 0; e <= 3; e++) {
       for (let d = 1; d < 10; d++) {
         const k = d * 10 ** e;
@@ -270,8 +285,8 @@ Interactive Monte Carlo analysis of the input offset voltage of a differential p
       }
     }
     for (const r of [0.6, 0.8, 1, 1.2, 1.4]) g += line(X0 - 4, yr(r), X0, yr(r), "black") + text(X0 - 7, yr(r) + 4, r.toFixed(1), "end", "black", 11);
-    g += text((X0 + X1) / 2, Y2B + 17 + 18 * FS, `number of runs <tspan font-style="italic">n</tspan>`, "middle", "black", 12);
-    g += text(18, (Y2T + Y2B) / 2, "sample σ / analytic σ", "middle", "black", 12, ` transform="rotate(-90 18 ${(Y2T + Y2B) / 2})"`);
+    g += text((X0 + X1) / 2, Y2B + 17 + 18 * FS, `number of runs ${mi("n")}`, "middle", "black", 12);
+    g += text(18, (Y2T + Y2B) / 2, `sample ${mi("σ")} / analytic ${mi("σ")}`, "middle", "black", 12, ` transform="rotate(-90 18 ${(Y2T + Y2B) / 2})"`);
     g += legend(260, [[24, stroke(INK, 1.6), `seed ${p.seed}`], [24, stroke(GRAY, 1), "earlier seeds"],
                       [14, swatch("#d9d9d9"), "±1 standard error"], [14, swatch("#f0f0f0", GRAY), "±2 standard errors"]]);
     const quantity = p.mode === "dp" ? "input offset voltage" : "current mismatch";
@@ -291,22 +306,24 @@ Interactive Monte Carlo analysis of the input offset voltage of a differential p
   function readout(n) {
     const u = p.mode === "dp" ? "mV" : "%", d = m.d, vth = "<i>V</i><sub>th</sub>", ov = `<i>V</i><sub>GS</sub> − ${vth}`, pow2 = term => `${term}<sup>2</sup>`;
     const area = `<i>W</i>${TS}<i>L</i>`;
+    // Upright math in the TeX font: Δ, the slash of a ratio and the braces of σ{}
+    const tm = t => `<span class="mmc-tm">${t}</span>`, sdev = t => `<i>σ</i>${tm("{")}${t}${tm("}")}`;
     const note = p.mode === "cm" && m.sigE > 10 ? `<br><span class="mmc-note">Above about 10${TS}%, the first-order model no longer holds.</span>` : "";
     const res = p.mode === "dp"
-      ? ["Analytic offset", `σ{<i>V</i><sub>offs</sub>} = √(${pow2(`(${p.vov.toFixed(2)}${TS}V/2)`)} · ${pow2(`(${f4(m.sk)}${TS}%)`)} + ${pow2(`(${f4(m.svt)}${TS}mV)`)}) = <b>${f3(m.sig)}${TS}mV</b>`]
-      : ["Analytic mismatch", `σ{Δ<i>I</i><sub>D</sub>/<i>I</i><sub>D</sub>} = √(${pow2(`(${f4(m.sk)}${TS}%)`)} + ${pow2(`(2 · ${f4(m.svt)}${TS}mV / ${p.vov.toFixed(2)}${TS}V)`)}) = <b>${f3(m.sig)}${TS}%</b>${note}`];
+      ? ["Analytic offset", `${sdev("<i>V</i><sub>offs</sub>")} = √(${pow2(`(${p.vov.toFixed(2)}${TS}V/2)`)} · ${pow2(`(${f4(m.sk)}${TS}%)`)} + ${pow2(`(${f4(m.svt)}${TS}mV)`)}) = <b>${f3(m.sig)}${TS}mV</b>`]
+      : ["Analytic mismatch", `${sdev(`${tm("Δ")}<i>I</i><sub>D</sub>${tm("/")}<i>I</i><sub>D</sub>`)} = √(${pow2(`(${f4(m.sk)}${TS}%)`)} + ${pow2(`(2 · ${f4(m.svt)}${TS}mV / ${p.vov.toFixed(2)}${TS}V)`)}) = <b>${f3(m.sig)}${TS}%</b>${note}`];
     let mc = "needs at least 2 runs";
     if (n >= 2) {
       const t = stats(n), dev = Math.abs(t.dev), side = t.dev < 0 ? "below" : "above";
-      mc = `sample σ of ${n} runs = <b>${t.sn}${TS}${u}</b> ± ${t.se}${TS}${u} (standard error ${t.pct}${TS}%), ` +
+      mc = `sample <i>σ</i> of ${n} runs = <b>${t.sn}${TS}${u}</b> ± ${t.se}${TS}${u} (standard error ${t.pct}${TS}%), ` +
            (t.sn === t.ref ? "equal within rounding to " : dev < 0.05 ? `less than 0.1 standard errors ${side} ` : `${dev.toFixed(1)} standard errors ${side} `) +
-           `${t.ref}${TS}${u}, the analytic σ without rounding`;
+           `${t.ref}${TS}${u}, the analytic <i>σ</i> without rounding`;
     }
     const rows = [
       ["Gate area", `<i>W</i> · <i>L</i> = ${p.W}${TS}µm · ${p.L}${TS}µm = ${f4(m.area)}${TS}µm<sup>2</sup>`],
-      ["Overdrive", `${ov} = ${p.vov.toFixed(2)}${TS}V, so <i>g</i><sub>m</sub>/<i>I</i><sub>D</sub> = 2/(${ov}) = ${(2 / p.vov).toPrecision(2)}${TS}V<sup>−1</sup>`],
-      ["Threshold voltage", `σ{Δ${vth}} = <i>A</i><sub>vth</sub>/√(${area}) = ${d.avt}${TS}mV·µm / ${f4(m.sq)}${TS}µm = ${f4(m.svt)}${TS}mV`],
-      ["Transconductance parameter", `σ{Δ<i>K</i>/<i>K</i>} = √(${pow2(`(${d.sw}${TS}nm/<i>W</i>)`)} + ${pow2(`(${d.sl}${TS}nm/<i>L</i>)`)} + ${pow2(`(${d.amu}${TS}%·µm)`)}/(${area})) = ` +
+      ["Overdrive", `${ov} = ${p.vov.toFixed(2)}${TS}V, so <i>g</i><sub>m</sub>${tm("/")}<i>I</i><sub>D</sub> = 2/(${ov}) = ${(2 / p.vov).toPrecision(2)}${TS}V<sup>−1</sup>`],
+      ["Threshold voltage", `${sdev(tm("Δ") + vth)} = <i>A</i><sub>vth</sub>/√(${area}) = ${d.avt}${TS}mV·µm / ${f4(m.sq)}${TS}µm = ${f4(m.svt)}${TS}mV`],
+      ["Transconductance parameter", `${sdev(`${tm("Δ")}<i>K</i>${tm("/")}<i>K</i>`)} = √(${pow2(`(${d.sw}${TS}nm/<i>W</i>)`)} + ${pow2(`(${d.sl}${TS}nm/<i>L</i>)`)} + ${pow2(`(${d.amu}${TS}%·µm)`)}/(${area})) = ` +
                                      `√(${pow2(f4(m.tw))} + ${pow2(f4(m.tl))} + ${pow2(f4(m.tmu))})${TS}% = ${f4(m.sk)}${TS}%`],
       res,
       [`Monte Carlo, seed&nbsp;${p.seed}`, mc]
