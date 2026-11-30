@@ -1,0 +1,531 @@
+::: {.content-hidden}
+Copyright (C) 2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
+#mlr-root { text-align: left; container-type: inline-size; }
+#mlr-root .mlr-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "splane" "bode" "step" "readout"; }
+#mlr-root .mlr-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
+#mlr-root .mlr-controls label { margin: 0; }
+#mlr-root .mlr-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#mlr-root .mlr-splane { grid-area: splane; overflow-x: auto; max-width: 640px; }
+#mlr-root .mlr-splane svg { min-width: 480px; }
+#mlr-root .mlr-bode { grid-area: bode; overflow-x: auto; }
+#mlr-root .mlr-bode svg { min-width: 560px; }
+#mlr-root .mlr-step { grid-area: step; max-width: 460px; }
+#mlr-root .mlr-readout { grid-area: readout; font-size: 0.9em; }
+#mlr-root .mlr-readout p { margin: 0.3em 0 0; }
+#mlr-root .mlr-table { width: 100%; margin: 0; border-collapse: collapse; font-size: 1em; }
+#mlr-root .mlr-table th, #mlr-root .mlr-table td { padding: 0.15em 0.5em; border-bottom: 1px solid rgba(128, 128, 128, 0.35); text-align: left; }
+#mlr-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#mlr-root .mlr-met { color: #4a7a2c; }
+#mlr-root .mlr-viol { color: #b85450; }
+#mlr-root .mlr-na { color: #6b6b6b; }
+body.quarto-dark #mlr-root .mlr-met { color: #93c572; }
+body.quarto-dark #mlr-root .mlr-viol { color: #f08a80; }
+body.quarto-dark #mlr-root .mlr-na { color: #a3b3b8; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#mlr-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#mlr-root i + sub, #mlr-root .mlr-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#mlr-root .mlr-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+#mlr-root .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (min-width: 640px) {
+  #mlr-root .mlr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "controls controls" "splane splane" "bode bode" "step readout"; }
+}
+@container (min-width: 1000px) {
+  #mlr-root .mlr-grid { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-areas: "bode controls" "bode splane" "readout step"; align-items: start; }
+  #mlr-root .mlr-splane { max-width: none; }
+}
+@container (max-width: 575.98px) {
+  #mlr-root .mlr-controls { grid-template-columns: 1fr 5.5em; }
+  #mlr-root .mlr-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+}
+/* The legend under the figure is book-only (speaker notes in the deck) */
+.mlr-legend { font-size: 0.9em; }
+.reveal #mlr-root { font-size: 17px; }
+.reveal #mlr-root i { font-style: italic; }
+.reveal #mlr-root .mlr-grid { row-gap: 0.3em; }
+.reveal #mlr-root .mlr-step { max-width: 360px; }
+.reveal #mlr-root .mlr-readout p { margin-top: 0.15em; }
+.reveal #mlr-root .mlr-table th, .reveal #mlr-root .mlr-table td { padding: 0.05em 0.5em; }
+</style>
+```
+
+::: {#fig-miller-comp-explorer}
+
+```{=html}
+<div id="mlr-root">
+<div class="mlr-grid">
+<div class="mlr-controls"></div>
+<div class="mlr-splane"></div>
+<div class="mlr-bode"></div>
+<div class="mlr-step"></div>
+<div class="mlr-readout"></div>
+</div>
+<p class="mlr-live visually-hidden" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+Interactive Miller compensation of the stage of @fig-miller-comp-model in a unity-gain buffer with illustrative values: (a) poles and zero in the $s$-plane, (b) Bode plot of the loop gain, and (c) step response of the closed loop.
+:::
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Illustrative values with gm >> gin, gout as the derivation of eq-miller-comp-pz assumes (S, F)
+  const gm1 = 1e-3, gin = 20e-6, Cin = 100e-15, gm = 5e-3, gout = 50e-6;
+  const LF0 = 3, LF1 = 11;               // frequency axis from 1 kHz to 100 GHz, log10 of Hz
+  const NG = 400, NT = 600;              // points of the Bode curves and of the step response
+  const root = document.getElementById("mlr-root");
+  const TH = "\u2009", MINUS = "\u2212";
+  const E12 = [1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, 8.2];
+  const e12 = (e0, n) => Array.from({length: n}, (_, i) => Number((E12[i % 12] * Math.pow(10, e0 + Math.floor(i / 12))).toPrecision(2)));
+  const controls = [
+    {k: "Cm", label: "Miller capacitor <i>C</i><sub>m</sub> (fF)", unit: "fF", vals: e12(0, 49), v: 330},
+    {k: "Rm", label: "Series resistor <i>R</i><sub>m</sub> (Ω)", unit: "Ω", lo: 0, hi: 800, step: 10, v: 0},
+    {k: "CL", label: "Load capacitor <i>C</i><sub>L</sub> (pF)", unit: "pF", vals: e12(-1, 25), v: 1}
+  ];
+  for (const c of controls) if (c.vals) { c.lo = c.vals[0]; c.hi = c.vals[c.vals.length - 1]; }
+  // One rounding for slider values, typed values and every value the figure prints
+  const snap = (c, v) => { v = Math.min(Math.max(v, c.lo), c.hi); return c.vals ? Number(v.toPrecision(3)) : Math.round(v / c.step) * c.step; };
+  const pos = (c, v) => c.vals ? c.vals.reduce((b, x, i) => Math.abs(Math.log(x / v)) < Math.abs(Math.log(c.vals[b] / v)) ? i : b, 0) : v;
+  const state = Object.fromEntries(controls.map(c => [c.k, c.v]));
+
+  // Complex numbers {re, im}
+  const cx = (re, im = 0) => ({re, im});
+  const cadd = (a, b) => cx(a.re + b.re, a.im + b.im), csub = (a, b) => cx(a.re - b.re, a.im - b.im);
+  const cmul = (a, b) => cx(a.re * b.re - a.im * b.im, a.re * b.im + a.im * b.re);
+  const cdiv = (a, b) => { const d = b.re * b.re + b.im * b.im; return cx((a.re * b.re + a.im * b.im) / d, (a.im * b.re - a.re * b.im) / d); };
+  const cabs = a => Math.hypot(a.re, a.im);
+  const csqrt = a => { const r = cabs(a), im = Math.sqrt(Math.max(r - a.re, 0) / 2); return cx(Math.sqrt((r + a.re) / 2), a.im < 0 ? -im : im); };
+  // Value and derivative of the real polynomial c (ascending powers) at x
+  function horner(c, x) {
+    let p = cx(c[c.length - 1]), d = cx(0);
+    for (let k = c.length - 2; k >= 0; k--) { d = cadd(cmul(d, x), p); p = cadd(cmul(p, x), cx(c[k])); }
+    return [p, d];
+  }
+  // Roots of a real polynomial: Laguerre's method from 0 finds the smallest root first, which keeps the deflation
+  // stable for roots that span eight decades. Real roots come out real, complex ones as conjugate pairs.
+  function roots(c0) {
+    let c = c0.map(v => v / c0[c0.length - 1]);
+    const out = [];
+    while (c.length > 1) {
+      const n = c.length - 1;
+      let x = cx(0);
+      for (let it = 0; it < 100; it++) {
+        let p = cx(c[n]), d = cx(0), f = cx(0);
+        for (let k = n - 1; k >= 0; k--) { f = cadd(cmul(f, x), d); d = cadd(cmul(d, x), p); p = cadd(cmul(p, x), cx(c[k])); }
+        if (cabs(p) === 0) break;
+        const g = cdiv(d, p), g2 = cmul(g, g), h = csub(g2, cdiv(cmul(cx(2), f), p));
+        const sq = csqrt(cmul(cx(n - 1), csub(cmul(cx(n), h), g2)));
+        const a = cadd(g, sq), b = csub(g, sq), dx = cdiv(cx(n), cabs(a) > cabs(b) ? a : b);
+        x = csub(x, dx);
+        if (cabs(dx) <= 1e-15 * cabs(x)) break;
+      }
+      if (n === 1 || Math.abs(x.im) <= 1e-9 * cabs(x)) {
+        out.push(cx(x.re));
+        const q = new Array(n);
+        let carry = c[n];
+        for (let k = n - 1; k >= 0; k--) { q[k] = carry; carry = c[k] + x.re * carry; }
+        c = q;
+      } else {
+        out.push(x, cx(x.re, -x.im));
+        const b1 = -2 * x.re, b0 = x.re * x.re + x.im * x.im, q = new Array(n - 1);
+        for (let k = n - 2; k >= 0; k--) q[k] = c[k + 2] - b1 * (q[k + 1] || 0) - b0 * (q[k + 2] || 0);
+        c = q;
+      }
+    }
+    // A few Newton steps on the undeflated polynomial remove the rounding of the deflation
+    return out.map(r => {
+      for (let i = 0; i < 3; i++) {
+        const [p, d] = horner(c0, r), nr = csub(r, cdiv(p, d));
+        if (cabs(d) === 0 || !(cabs(horner(c0, nr)[0]) < cabs(p))) break;
+        r = r.im === 0 ? cx(nr.re) : nr;
+      }
+      return r;
+    }).sort((a, b) => cabs(a) - cabs(b) || b.im - a.im);
+  }
+
+  // Nodal analysis of fig-miller-comp-model with Rm (sign convention: Iin flows into the gate node):
+  //   Z(s) = Vout/Iin = (s Cm (1 - gm Rm) - gm) / D(s), so Z(0) = -gm/(gin gout) < 0.
+  // The first stage drives Iin = gm1 (Vout - Vin), which makes the loop gain T(s) = -gm1 Z(s) positive at dc,
+  // i.e., negative feedback, and the unity-gain buffer Vout/Vin = T/(1 + T).
+  // Polynomials in ascending powers of s, with s in rad/ns so that the coefficients stay near 1.
+  function model(p) {
+    const Cm = p.Cm * 1e-15, Rm = p.Rm, CL = p.CL * 1e-12;
+    const gmRm = Math.round(gm * Rm * 1e9) / 1e9;         // exactly 1 at Rm = 1/gm
+    const ns = c => c.map((v, k) => v * Math.pow(1e9, k));
+    const N = ns([gm1 * gm, -gm1 * Cm * (1 - gmRm)]);
+    const D = ns([gin * gout, Cin * gout + CL * gin + Rm * Cm * gin * gout + Cm * (gin + gout + gm),
+                  Cin * CL + Rm * Cm * (Cin * gout + CL * gin) + Cm * (Cin + CL), Rm * Cm * Cin * CL]);
+    if (D[3] === 0) D.pop();                              // Rm = 0: second order
+    if (N[1] === 0) N.pop();                              // gm Rm = 1: no finite zero
+    const Dcl = D.map((v, k) => v + (N[k] || 0));
+    const hz = s => s * 1e9 / (2 * Math.PI), poles = roots(D);   // rad/ns to Hz
+    const book = {p1: -gin * gout / (Cm * gm) / (2 * Math.PI), p2: -gm / (CL + Cin + Cin * CL / Cm) / (2 * Math.PI),
+                  z: gmRm === 1 ? Infinity : gm / (Cm * (1 - gmRm)) / (2 * Math.PI)};
+    const cl = roots(Dcl);
+    return {gmRm, N, Dcl, poles, cl, T0: N[0] / D[0],
+      polesHz: poles.map(r => cx(hz(r.re), hz(r.im))), clHz: cl.map(r => cx(hz(r.re), hz(r.im))),
+      zero: N.length > 1 ? hz(-N[0] / N[1]) : Infinity,  // Hz, positive in the right half-plane
+      // eq-miller-comp-pz drops gout Cin + gin CL against gm Cm. Below a factor of 3 it is not valid, which includes every
+      // setting where the two approximations trade places. Rounded, so that 15 fF at 1 pF counts as valid on every platform.
+      book, bookValid: Number((gm * Cm / (3 * (gout * Cin + gin * CL))).toPrecision(6)) >= 1,
+      ghost: [-gin / Cin / (2 * Math.PI), -gout / CL / (2 * Math.PI)]};
+  }
+
+  // |T| and phase in degrees at f (Hz). Every root r gives a factor 1 - jw/r whose imaginary part keeps its sign
+  // for w > 0, so the sum of the angles is the continuous phase without unwrapping.
+  function tf(m, f) {
+    const w = 2 * Math.PI * f / 1e9;
+    let mag = m.T0, ph = 0;
+    const fac = (r, e) => {
+      const q = r.re * r.re + r.im * r.im, re = 1 - w * r.im / q, im = -w * r.re / q;
+      mag *= Math.pow(Math.hypot(re, im), e);
+      ph += e * Math.atan2(im, re);
+    };
+    if (isFinite(m.zero)) fac(cx(m.zero * 2 * Math.PI / 1e9), 1);
+    for (const p of m.poles) fac(p, -1);
+    return [mag, ph * 180 / Math.PI];
+  }
+
+  function analyze(m) {
+    const lf = i => LF0 + (LF1 - LF0) * i / NG;
+    const pts = Array.from({length: NG + 1}, (_, i) => [lf(i), ...tf(m, Math.pow(10, lf(i)))]);
+    // Unity-gain frequency, refined by bisection on log f. With Rm <= 4/gm, |T| crosses 1 once in every setting
+    // and stays at least 3.4 dB below 1 above fu (closest at Cm = 10 pF, CL = 0.1 pF, Rm = 800 Ω).
+    let i = NG - 1;
+    while (i > 0 && !(pts[i][1] >= 1 && pts[i + 1][1] < 1)) i--;
+    let a = pts[i][0], b = pts[i + 1][0];
+    for (let k = 0; k < 50; k++) { const c = (a + b) / 2; if (tf(m, Math.pow(10, c))[0] >= 1) a = c; else b = c; }
+    const fu = Math.pow(10, (a + b) / 2), pm = 180 + tf(m, fu)[1];
+    // Step response from the poles and residues of Vout/Vin = N/Dcl: y(t) = H(0) + sum r_k exp(p_k t), t in ns.
+    // About 3/fu shows the rise and, even at a phase margin of 2°, three periods of ringing.
+    const time = nice(3e9 / fu), H0 = m.N[0] / m.Dcl[0];
+    const res = m.cl.map(p => cdiv(horner(m.N, p)[0], cmul(p, horner(m.Dcl, p)[1])));
+    const y = Array.from({length: NT + 1}, (_, j) => {
+      const t = time.span * j / NT;
+      return m.cl.reduce((s, p, k) => s + cmul(res[k], cx(Math.exp(p.re * t) * Math.cos(p.im * t), Math.exp(p.re * t) * Math.sin(p.im * t))).re, H0);
+    });
+    const j = y.indexOf(Math.max(...y)), c2 = j > 0 && j < NT ? y[j + 1] - 2 * y[j] + y[j - 1] : 0;
+    const peak = c2 < 0 ? y[j] - (y[j + 1] - y[j - 1]) ** 2 / (8 * c2) : y[j];
+    return {pts, fu, pm: Math.round(pm * 10) / 10, time, y, os: Math.round(Math.max(peak / H0 - 1, 0) * 1000) / 10};
+  }
+  // Span of the time axis: 1, 2, 3 or 5 times a power of ten, with its tick spacing
+  function nice(x) {
+    const e = Math.floor(Math.log10(x)), m = x / Math.pow(10, e);
+    const c = [1, 2, 3, 5, 10].find(c => m <= c + 1e-9);
+    return {span: c * Math.pow(10, e), tick: {1: 0.2, 2: 0.5, 3: 0.5, 5: 1, 10: 2}[c] * Math.pow(10, e)};
+  }
+
+  // Numbers with three significant digits and an SI prefix, a thin space before the unit, a real minus sign
+  const PFX = [[1e12, "T"], [1e9, "G"], [1e6, "M"], [1e3, "k"], [1, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"]];
+  const pfx = v => PFX.find(([m]) => Number(Math.abs(v).toPrecision(3)) >= m) || PFX[PFX.length - 1];
+  const si = (v, unit) => { const [m, p] = pfx(v); return `${(Math.abs(v) / m).toPrecision(3)}${TH}${p}${unit}`; };
+  const sgn = v => v < 0 ? MINUS : "+";
+  // A pole or zero as s/2π: real, or one of a complex pair
+  function sHz(r) {
+    if (r.im === 0) return sgn(r.re) + si(r.re, "Hz");
+    const [m, p] = pfx(Math.max(Math.abs(r.re), Math.abs(r.im)));
+    return `${sgn(r.re)}${(Math.abs(r.re) / m).toPrecision(3)} ${r.im < 0 ? MINUS : "+"} j${(Math.abs(r.im) / m).toPrecision(3)}${TH}${p}Hz`;
+  }
+  const deg = v => `${v < 0 ? MINUS : ""}${Math.abs(v).toFixed(1)}°`;
+  const met = pm => pm >= 60;
+
+  // SVG helpers
+  const BLUE = "#3c5f92", NV = "#6b6b6b", GRAY = "#a6a6a6", GRID = "#e6e6e6", REF = "#808080", DARK = "#595959", GREEN = "#4a7a2c", RED = "#b85450";
+  const f1 = v => v.toFixed(1);
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${f1(xa)}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, size, halo) =>
+    `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" fill="${col || "black"}" font-size="${size || 13}"` +
+    (halo ? ` stroke="white" stroke-width="4" paint-order="stroke"` : "") + `>${s}</text>`;
+  const poly = (p, col, w) => `<polyline points="${p.map(q => f1(q[0]) + "," + f1(q[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, Re, braces), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  const svg = (w, h, aria, desc, body) =>
+    `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
+    `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
+
+  const DESC_SPLANE = "The s-plane with the real part of s/2π to the right, the imaginary part upward, and the stable left half-plane hatched, " +
+    "on a linear scale that follows the unity-gain frequency, which the dashed circle marks: the poles of the loop gain as crosses and its zero as a circle, " +
+    "blue for the book's equations and black for the exact result, the poles of the closed loop as black dots, and triangles at the edge for roots outside the plot.";
+  const DESC_BODE = "Top: the exact poles as crosses and the zero as a circle at their magnitude on a logarithmic frequency axis, " +
+    "with gray crosses for the poles without Miller capacitor. Below: magnitude and phase of the loop gain on the same axis, " +
+    "with a dashed line at the unity-gain frequency and an arrow for the phase margin.";
+  const DESC_STEP = "Output voltage of the unity-gain buffer over time after an input step of 1, with the input step as a gray dashed line.";
+
+  // Symbols of a pole, a zero and a closed-loop pole, shared by (a) and (b)
+  const cross = (x, y, col, r) => line(x - r, y - r, x + r, y + r, col, 2) + line(x - r, y + r, x + r, y - r, col, 2);
+  const circ = (x, y, col, r = 4.5) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="white" stroke="${col}" stroke-width="2"/>`;
+  const dot = (x, y, col) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.5" fill="${col}"/>`;
+  // Names in one row: close marks share one label, and labels keep 6 px apart, pushed right from lo first, then back left from hi.
+  // The boxes of the labels go into boxes, if given.
+  function labelRow(pl, yLab, lo, hi, boxes) {
+    pl.sort((p, q) => p.x - q.x);
+    const groups = [];
+    for (const p of pl) {
+      const g = groups[groups.length - 1];
+      if (g && p.x - g.x1 < 12) { g.names.push(p.name); g.x1 = p.x; g.len += p.len + 2; } else groups.push({x0: p.x, x1: p.x, names: [p.name], len: p.len, col: p.col});
+    }
+    const ws = groups.map(g => g.len * 7.5), xc = [];
+    groups.forEach((g, i) => { xc[i] = Math.max((g.x0 + g.x1) / 2, i ? xc[i - 1] + (ws[i - 1] + ws[i]) / 2 + 6 : lo + ws[i] / 2); });
+    for (let i = groups.length - 1, lim = hi; i >= 0; i--) { xc[i] = Math.min(xc[i], lim - ws[i] / 2); lim = xc[i] - ws[i] / 2 - 6; }
+    if (boxes) groups.forEach((g, i) => boxes.push([xc[i] - ws[i] / 2, yLab - 13, xc[i] + ws[i] / 2, yLab + 6]));
+    return groups.map((g, i) => text(xc[i], yLab, g.names.join(", "), "middle", g.col, 13, true)).join("");
+  }
+
+  function drawSplane(m, a) {
+    // The band between the legend and Y0 holds the title of the imaginary axis, where no mark can go
+    const W = 600, H = 216, X0 = 4, X1 = 596, Y0 = 36, Y1 = 212, y0 = (Y0 + Y1) / 2;
+    // Linear and equal on both axes: f_u sits at two thirds of the half height. The origin at 33 % of the width keeps the RHP zero of
+    // the default state (6.1 f_u) inside.
+    const k = (y0 - Y0) / (1.5 * a.fu), x0 = X0 + 0.33 * (X1 - X0);
+    const XL = X0 + 6, XR = X1 - 22, YT = Y0 + 6, YB = Y1 - 6;    // a root beyond these edges becomes a triangle on them
+    const place = (re, im) => {
+      const x = x0 + re * k, y = y0 - im * k;
+      const [ex, out] = [[XL - x, "l"], [x - XR, "r"], [YT - y, "u"], [y - YB, "d"]].reduce((p, q) => q[0] > p[0] ? q : p);
+      return {x: Math.min(Math.max(x, XL), XR), y: Math.min(Math.max(y, YT), YB), out: ex > 0 ? out : null};
+    };
+    const tri = (p, col, open) => {
+      const [dx, dy] = {l: [-1, 0], r: [1, 0], u: [0, -1], d: [0, 1]}[p.out], bx = p.x - 2 * dx, by = p.y - 2 * dy;
+      return `<polygon points="${f1(p.x + 6 * dx)},${f1(p.y + 6 * dy)} ${f1(bx - 5 * dy)},${f1(by - 5 * dx)} ${f1(bx + 5 * dy)},${f1(by + 5 * dx)}" ` +
+             (open ? `fill="white" stroke="${col}" stroke-width="1.5"/>` : `fill="${col}"/>`);
+    };
+    const mark = (p, kind, col, r) => p.out ? tri(p, col, kind === "zero") : kind === "zero" ? circ(p.x, p.y, col, r) : kind === "cl" ? dot(p.x, p.y, col) : cross(p.x, p.y, col, r);
+    let s = `<defs><pattern id="mlr-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+            `<line x1="0" y1="0" x2="0" y2="6" stroke="#b3b3b3" stroke-width="1.2"/></pattern></defs>`;
+    s += text(4, 14, "(a)", "start", "black", 13) + cross(34, 10, "black", 4) + text(43, 14, "pole", "start", "black", 13) +
+         circ(84, 10, "black") + text(93, 14, "zero", "start", "black", 13) + dot(134, 10, "black") + text(143, 14, "closed-loop pole", "start", "black", 13) +
+         text(262, 14, "blue: book's equations", "start", BLUE, 13) + text(416, 14, "black: exact", "start", "black", 13);
+    // The stable left half-plane hatched as in the literature, the circle |s|/2π = f_u dashed
+    const r = a.fu * k;
+    s += `<rect x="${X0}" y="${Y0}" width="${f1(x0 - X0)}" height="${Y1 - Y0}" fill="url(#mlr-hatch)"/>` +
+         `<circle cx="${f1(x0)}" cy="${f1(y0)}" r="${f1(r)}" fill="none" stroke="${DARK}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    // Ticks 1, 2 or 5 times a power of ten and at least 40 px apart. The imaginary axis takes half that step if a full one does not fit,
+    // which is then at least 32 px, so that its label stays clear of the names above the real axis.
+    const want = 40 / k, e = Math.floor(Math.log10(want));
+    const step = [1, 2, 5, 10].map(c => c * Math.pow(10, e)).find(v => v >= want * (1 - 1e-9));
+    const stepIm = step * k <= y0 - YT ? step : step / 2, reT = [], imT = [];
+    for (let i = Math.ceil((XL + 10 - x0) / k / step); x0 + i * step * k <= XR - 10; i++) if (i) reT.push(i * step);
+    for (let i = 1; i * stepIm * k <= y0 - YT; i++) imT.push(i * stepIm, -i * stepIm);
+    const [um, up] = pfx(Math.max(step, ...reT.map(Math.abs)));
+    const tl = v => (v < 0 ? MINUS : "") + Number((Math.abs(v) / um).toPrecision(3));
+    // Boxes of the texts so far, estimated at 7.5 px per character, for the names of complex roots placed last. The legend row is one box.
+    const boxes = [[0, 0, W, 18]];
+    const box = (x, base, w, anchor) => { const x1 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x; return [x1, base - 13, x1 + w, base + 6]; };
+    const free = b => b[0] >= 0 && b[2] <= W && b[3] <= H && boxes.every(o => b[0] > o[2] + 2 || o[0] > b[2] + 2 || b[1] > o[3] + 2 || o[1] > b[3] + 2);
+    const put = (x, base, str, len, anchor, col) => { boxes.push(box(x, base, len * 7.5, anchor)); return text(x, base, str, anchor, col, 13, true); };
+    // Open arrowheads, so that they differ from the triangles of roots outside the plot
+    s += line(X0, y0, X1, y0, "black", 1.2) + poly([[X1 - 8, y0 - 4.5], [X1, y0], [X1 - 8, y0 + 4.5]], "black", 1.2) +
+         line(x0, Y1, x0, Y0 - 12, "black", 1.2) + poly([[x0 - 4.5, Y0 - 4], [x0, Y0 - 12], [x0 + 4.5, Y0 - 4]], "black", 1.2);
+    for (const v of reT) s += line(x0 + v * k, y0 - 3, x0 + v * k, y0 + 3, "black") + put(x0 + v * k, y0 + 19, tl(v), tl(v).length, "middle", "black");
+    for (const v of imT) s += line(x0 - 3, y0 - v * k, x0 + 3, y0 - v * k, "black") + put(x0 + 6, y0 - v * k + 4, tl(v), tl(v).length, "start", "black");
+    const ax = part => `${mr(part + "{")}${mi("s")}${mr("}/2")}${mi("π")} (${up}Hz)`;
+    s += put(X1, y0 + 38, ax("Re"), 14, "end", "black") + put(x0 - 8, Y0 - 4, ax("Im"), 14, "end", "black") +
+         put(x0 + 0.71 * r + 4, y0 - 0.71 * r - 4, sym("f", "u"), 2, "start", DARK);
+    // Book poles and zero (larger, below), exact poles and zero, closed-loop poles
+    const bcol = m.bookValid ? BLUE : NV;
+    for (const v of [m.book.p1, m.book.p2]) s += mark(place(v, 0), "pole", bcol, 7);
+    if (isFinite(m.book.z)) s += mark(place(m.book.z, 0), "zero", BLUE, 7);
+    const ex = m.polesHz.map((p, i) => ({p: place(p.re, p.im), im: p.im, name: sym("s", "p" + (i + 1)), len: 4}));
+    if (isFinite(m.zero)) ex.push({p: place(m.zero, 0), im: 0, zero: true, name: sym("s", "z"), len: 3});
+    for (const q of ex) s += mark(q.p, q.zero ? "zero" : "pole", "black", 4.5);
+    for (const c of m.clHz) s += mark(place(c.re, c.im), "cl", "black");
+    // Names of the exact roots: real ones in a row above the axis, then each complex one at the first free place around its mark,
+    // above or below it first (beside it first for a triangle at the edge), then on rings 12, 24 and 36 px further out
+    s += labelRow(ex.filter(q => q.im === 0).map(q => ({x: q.p.x, name: q.name, len: q.len, col: "black"})), y0 - 10, X0 + 2, X1 - 2, boxes);
+    if (!isFinite(m.zero)) s += put(XR, y0 - 10, `${sym("s", "z")} at ∞`, 6, "end", DARK);
+    if (!m.bookValid) s += put(X1 - 4, Y1 - 4, "book: approximation not valid", 29, "end", NV);
+    for (const q of ex.filter(q => q.im !== 0)) {
+      const {x, y, out} = q.p, order = [];
+      for (const d of [0, 12, 24, 36]) {
+        const above = [x, y - 9 - d, "middle"], below = [x, y + 18 + d, "middle"], right = [x + 9 + d, y + 4, "start"], left = [x - 9 - d, y + 4, "end"];
+        const diag = [[x + 9 + d, y - 9 - d, "start"], [x + 9 + d, y + 18 + d, "start"], [x - 9 - d, y - 9 - d, "end"], [x - 9 - d, y + 18 + d, "end"]];
+        order.push(...(out === "r" ? [left, above, below, right] : out ? [right, above, below, left] : q.im > 0 ? [above, right, left, below] : [below, right, left, above]), ...diag);
+      }
+      const c = order.find(c => free(box(c[0], c[1], q.len * 7.5, c[2]))) || order[0];
+      s += put(c[0], c[1], q.name, q.len, c[2], "black");
+    }
+    const zs = isFinite(m.zero) ? `zero at ${sHz(cx(m.zero))}` : "zero at infinity";
+    return svg(W, H, `s-plane: poles of the loop gain at ${m.polesHz.map(sHz).join(", ")}, ${zs}, closed-loop poles at ${m.clHz.map(sHz).join(", ")}`, DESC_SPLANE, s);
+  }
+
+  function drawBode(m, a) {
+    const W = 760, X0 = 104, X1 = 736, H = 324;
+    const xf = f => X0 + (Math.log10(f) - LF0) / (LF1 - LF0) * (X1 - X0);
+    const yR = 30;                                        // row of the magnitudes of the exact poles and zero
+    const YM0 = 56, YM1 = 176, YP0 = 192, YP1 = 300;      // magnitude 80 to -40 dB, phase 0 to -360°
+    const ym = db => YM0 + (80 - db) / 120 * (YM1 - YM0), yp = d => YP0 - d / 360 * (YP1 - YP0);
+    let s = `<defs><clipPath id="mlr-clip-m"><rect x="${X0}" y="${YM0}" width="${X1 - X0}" height="${YM1 - YM0}"/></clipPath>` +
+            `<clipPath id="mlr-clip-p"><rect x="${X0}" y="${YP0}" width="${X1 - X0}" height="${YP1 - YP0}"/></clipPath></defs>`;
+    // Legend, the row with the decade grid, the unity-gain frequency
+    s += text(4, 14, "(b)", "start", "black", 13) +
+         cross(X0 + 4, 10, GRAY, 4) + text(X0 + 13, 14, `poles at ${sym("C", "m")} = 0`, "start", DARK, 13) +
+         line(X0 + 136, 10, X0 + 154, 10, DARK, 1.2, "4 3") + text(X0 + 160, 14, `unity gain ${sym("f", "u")}`, "start", DARK, 13);
+    s += `<rect x="${X0}" y="${yR - 8}" width="${X1 - X0 + 16}" height="16" fill="#f0f0f0"/>`;
+    for (let e = LF0; e <= LF1; e++) {
+      s += line(xf(Math.pow(10, e)), yR - 8, xf(Math.pow(10, e)), YP1, GRID);
+      s += text(xf(Math.pow(10, e)), YP1 + 17, ["1k", "10k", "100k", "1M", "10M", "100M", "1G", "10G", "100G"][e - LF0], "middle", "black", 13);
+    }
+    s += text(X0 - 8, yR + 4, `${mr("|")}${mi("s")}${mr("|/2")}${mi("π")}`, "end", "black", 13);
+    // Marks at the magnitude: a value above the axis end becomes a triangle at the end
+    const marks = (list, col) => list.map(q => {
+      const x = xf(Math.abs(q.f));
+      return x > X1 ? `<polygon points="${X1 + 4},${yR - 5} ${X1 + 12},${yR} ${X1 + 4},${yR + 5}" ` + (q.zero ? `fill="white" stroke="${col}" stroke-width="1.5"/>` : `fill="${col}"/>`)
+        : q.zero ? circ(x, yR, col) : cross(x, yR, col, 5);
+    }).join("");
+    const ex = m.polesHz.map((p, i) => ({f: cabs(p), name: sym("s", "p" + (i + 1)), len: 4}));
+    if (isFinite(m.zero)) ex.push({f: m.zero, zero: true, name: sym("s", "z"), len: 3});
+    s += marks(m.ghost.map(f => ({f})), GRAY);
+    s += line(xf(a.fu), yR - 8, xf(a.fu), YP1, DARK, 1.2, "4 3");
+    s += marks(ex, "black") + labelRow(ex.map(q => ({x: Math.min(xf(Math.abs(q.f)), X1 + 8), name: q.name, len: q.len, col: "black"})), yR + 18, 4, W - 4);
+    // Magnitude and phase of T
+    s += text(4, (YM0 + YM1) / 2 + 4, `${mr("|")}${mi("T")}${mr("|")} (dB)`, "start", "black", 13) +
+         text(4, (YP0 + YP1) / 2 + 4, "phase (°)", "start", "black", 13);
+    for (let db = -40; db <= 80; db += 20) {
+      s += line(X0, ym(db), X1, ym(db), db === 0 ? REF : GRID, db === 0 ? 1.2 : 1);
+      s += text(X0 - 6, ym(db) + 4, (db < 0 ? MINUS : "") + Math.abs(db), "end", "black", 13);
+    }
+    for (let d = 0; d >= -360; d -= 90) {
+      s += line(X0, yp(d), X1, yp(d), d === -180 ? REF : GRID, d === -180 ? 1.2 : 1);
+      s += text(X0 - 6, yp(d) + 4, (d < 0 ? MINUS : "") + Math.abs(d), "end", "black", 13);
+    }
+    s += `<rect x="${X0}" y="${YM0}" width="${X1 - X0}" height="${YM1 - YM0}" fill="none" stroke="black"/>` +
+         `<rect x="${X0}" y="${YP0}" width="${X1 - X0}" height="${YP1 - YP0}" fill="none" stroke="black"/>`;
+    const xs = q => X0 + (q[0] - LF0) / (LF1 - LF0) * (X1 - X0);
+    s += `<g clip-path="url(#mlr-clip-m)">${poly(a.pts.map(q => [xs(q), ym(20 * Math.log10(q[1]))]), "black", 1.6)}</g>`;
+    s += `<g clip-path="url(#mlr-clip-p)">${poly(a.pts.map(q => [xs(q), yp(q[2])]), "black", 1.6)}</g>`;
+    // |T| falls and the phase stays above -180° before fu in every setting, so the labels go below left of fu
+    const xu = xf(a.fu), col = met(a.pm) ? GREEN : RED, yA = yp(-180), yB = yp(a.pm - 180);
+    s += `<circle cx="${f1(xu)}" cy="${f1(ym(0))}" r="3.5" fill="black"/>` + text(xu - 6, ym(0) + 15, sym("f", "u"), "end", "black", 13, true);
+    if (yA - yB > 8) s += line(xu, yA, xu, yB + 6, col, 2);
+    s += `<polygon points="${f1(xu - 4)},${f1(yB + 7)} ${f1(xu + 4)},${f1(yB + 7)} ${f1(xu)},${f1(yB)}" fill="${col}"/>`;
+    s += text(xu - 8, yA + 16, `PM = ${deg(a.pm)}`, "end", col, 13, true);
+    s += text(4, YP1 + 17, `${mi("f")} (Hz)`, "start", "black", 13);
+    const zs = isFinite(m.zero) ? `zero in the ${m.zero > 0 ? "right" : "left"} half-plane at ${si(m.zero, "Hz")}` : "zero at infinity";
+    return svg(W, H, `Poles, zero and Bode plot of the loop gain: ${zs}, unity-gain frequency ${si(a.fu, "Hz")}, phase margin ${deg(a.pm)}`, DESC_BODE, s);
+  }
+
+  function drawStep(a) {
+    const W = 400, H = 220, X0 = 40, X1 = 388, Y0 = 30, Y1 = 180;   // output from -0.25 to 2
+    const xt = t => X0 + t / a.time.span * (X1 - X0), yv = v => Y0 + (2 - v) / 2.25 * (Y1 - Y0);
+    let s = `<defs><clipPath id="mlr-clip-s"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    s += text(4, 16, `(c) ${sym("V", "out")} for a unit step of ${sym("V", "in")}`, "start", "black", 13);
+    for (let v = 0; v <= 2; v += 0.5) {
+      s += line(X0, yv(v), X1, yv(v), v === 0 ? REF : GRID, v === 0 ? 1.2 : 1);
+      s += text(X0 - 6, yv(v) + 4, String(v), "end", "black", 13);
+    }
+    for (let k = 0; k * a.time.tick <= a.time.span * (1 + 1e-9); k++) {
+      const t = k * a.time.tick;
+      s += line(xt(t), Y1, xt(t), Y1 + 4, "black") + text(xt(t), Y1 + 16, String(Number(t.toPrecision(3))), "middle", "black", 13);
+    }
+    s += text((X0 + X1) / 2, Y1 + 32, "time (ns)", "middle", "black", 13);
+    s += line(X0, yv(1), X1, yv(1), REF, 1.5, "5 4");
+    s += `<g clip-path="url(#mlr-clip-s)">${poly(a.y.map((v, j) => [xt(a.time.span * j / NT), yv(v)]), "black", 1.6)}</g>`;
+    s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="black"/>`;
+    s += text(X1, 16, `overshoot ${a.os.toFixed(1)}${TH}%`, "end", "black", 13);
+    return svg(W, H, `Closed-loop step response with ${a.os.toFixed(1)} percent overshoot`, DESC_STEP, s);
+  }
+
+  function readout(m, a) {
+    const pc = m.polesHz.map(sHz), pb = [m.book.p1, m.book.p2].map(v => sgn(v) + si(v, "Hz"))
+      .map(v => m.bookValid ? v : `<span class="mlr-na">${v}, approximation not valid</span>`);
+    const zs = isFinite(m.zero) ? sgn(m.zero) + si(m.zero, "Hz") : "∞";
+    const sub = (s, t) => `<i>${s}</i><sub>${t}</sub>`;
+    const row = (name, e, b) => `<tr><td>${name}</td><td>${e}</td><td>${b}</td></tr>`;
+    const half = m.gmRm < 1 ? "&lt; 1, so the zero lies in the right half-plane" : m.gmRm > 1 ? "&gt; 1, so the zero lies in the left half-plane" : "= 1, so the zero is at infinity";
+    return `<table class="table table-sm mlr-table">
+      <thead><tr><th><i>s</i><span class="mlr-tm">/2</span><i>π</i></th><th>exact</th><th>book</th></tr></thead>
+      <tbody>${row(sub("s", "p1"), pc[0], pb[0])}${row(sub("s", "p2"), pc[1], pb[1])}` +
+      row(sub("s", "p3"), pc[2] || `none (${sub("R", "m")} = 0)`, "not given") + row(sub("s", "z"), zs, zs) +
+      `</tbody></table><p>Unity-gain frequency ${sub("f", "u")} = ${si(a.fu, "Hz")}, phase margin ` +
+      `<span class="${met(a.pm) ? "mlr-met" : "mlr-viol"}"><b>${deg(a.pm)}</b>, ${met(a.pm) ? "at least" : "below"} 60°</span>, ` +
+      `overshoot ${a.os.toFixed(1)}${TH}%. ${sub("g", "m")}${sub("R", "m")} = ${m.gmRm.toFixed(2)} ${half}.</p>`;
+  }
+
+  // The state holds the values, the range inputs show their position (an E12 index for the capacitors)
+  const box = root.querySelector(".mlr-controls");
+  box.innerHTML = controls.map(c => {
+    const plain = c.label.replace(/<[^>]+>/g, "");
+    return `<label for="mlr-${c.k}">${c.label}</label>` +
+      `<input type="range" class="form-range" id="mlr-${c.k}" data-k="${c.k}" min="${c.vals ? 0 : c.lo}" max="${c.vals ? c.vals.length - 1 : c.hi}" step="${c.vals ? 1 : c.step}" value="${pos(c, c.v)}">` +
+      `<input type="number" class="form-control form-control-sm" data-k="${c.k}" min="${c.lo}" max="${c.hi}" step="${c.vals ? "any" : c.step}" value="${c.v}" aria-label="${plain}">`;
+  }).join("");
+  const ctl = k => controls.find(c => c.k === k);
+  const input = (k, type) => box.querySelector(`input[type=${type}][data-k="${k}"]`);
+  function update(ev) {
+    const src = ev && ev.target, c = src && src.dataset.k && ctl(src.dataset.k);
+    if (c) {
+      if (src.type === "range") state[c.k] = c.vals ? c.vals[+src.value] : snap(c, +src.value);
+      else if (Number.isFinite(parseFloat(src.value))) state[c.k] = snap(c, parseFloat(src.value));
+      else return;
+      if (src.type === "range") input(c.k, "number").value = state[c.k];
+      else input(c.k, "range").value = pos(c, state[c.k]);
+    }
+    for (const c of controls) input(c.k, "range").setAttribute("aria-valuetext", `${state[c.k]} ${c.unit}`);
+    const m = model(state), a = analyze(m);
+    root.querySelector(".mlr-splane").innerHTML = drawSplane(m, a);
+    root.querySelector(".mlr-bode").innerHTML = drawBode(m, a);
+    root.querySelector(".mlr-step").innerHTML = drawStep(a);
+    root.querySelector(".mlr-readout").innerHTML = readout(m, a);
+    const zs = isFinite(m.zero) ? `zero in the ${m.zero > 0 ? "right" : "left"} half-plane` : "zero at infinity";
+    root.querySelector(".mlr-live").textContent =
+      `Phase margin ${deg(a.pm)} at a unity-gain frequency of ${si(a.fu, "Hz")}, overshoot ${a.os.toFixed(1)} percent, ${zs}.`;
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = state[ev.target.dataset.k]; });
+  // The inputs handle their keys themselves, but in the reveal.js deck the arrow keys must not reach the slide navigation
+  root.addEventListener("keydown", ev => {
+    if (!ev.altKey && !ev.ctrlKey && !ev.metaKey && ev.target.tagName === "INPUT" &&
+        ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(ev.key)) ev.stopPropagation();
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+::: {.mlr-legend}
+The first stage is a transconductance $\gm[1]$ that drives $I_\mathrm{in} = \gm[1] (V_\mathrm{out} - V_\mathrm{in})$ into the gate node, so the loop gain $T(s) = -\gm[1] V_\mathrm{out}/I_\mathrm{in}$ is positive at dc, since the stage inverts, and the feedback is negative. The figure solves the nodal equations of the model including $R_\mathrm{m}$ exactly, finds the roots numerically, and computes the step response from the poles and residues of $T/(1+T)$. The values $\gm[1] = 1\,\text{mS}$, $g_\mathrm{in} = 20\,\mu\text{S}$, $C_\mathrm{in} = 100\,\text{fF}$, $\gm = 5\,\text{mS}$, and $g_\mathrm{out} = 50\,\mu\text{S}$ keep $\gm \gg g_\mathrm{in}, g_\mathrm{out}$ as the derivation of @eq-miller-comp-pz assumes and give $T(0) = 74.0\,\text{dB}$. The sliders for $C_\mathrm{m}$ and $C_\mathrm{L}$ step through E12 values.
+
+In (a), the $s$-plane shows $s/2\pi$ with the real part to the right, the imaginary part upward, and the stable left half-plane hatched. Its linear scale follows the unity-gain frequency $f_\mathrm{u}$, which the dashed circle marks, so $s_\mathrm{p1}$ sits at the origin. Crosses mark the poles and circles the zero of the loop gain, blue for $s_\mathrm{p1}$ and $s_\mathrm{p2}$ of @eq-miller-comp-pz and $s_\mathrm{z}$ of @eq-miller-zero-comp, black for the exact result, and the black dots mark the poles of the closed loop, from which the step response in (c) follows. A triangle at the edge stands for a root outside the plot, an open one for the zero, and "at ∞" marks the zero for $\gm R_\mathrm{m} = 1$. The zero of @eq-miller-zero-comp is exact. The exact poles are numbered by magnitude. The poles of @eq-miller-comp-pz need $\gm C_\mathrm{m}$ well above $g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L}$. They drift away from the exact poles as $C_\mathrm{m}$ gets smaller, turn gray as not valid below $\gm C_\mathrm{m} = 3 (g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L})$, and for $C_\mathrm{m}$ of a few fF even trade places. They also leave out $R_\mathrm{m}$, which adds a third pole $s_\mathrm{p3}$, moves $s_\mathrm{p2}$, and can turn both into a complex pair.
+
+In (b), the row on top holds the exact poles and the zero at their magnitude $|s|/2\pi$, where the Bode plot bends, a complex pair with both names, and a triangle at its right end, open for the zero, stands for a value above 100 GHz. The gray crosses in the row mark the poles $-g_\mathrm{in}/C_\mathrm{in}$ and $-g_\mathrm{out}/C_\mathrm{L}$ of @eq-miller-comp-kcl5 without $C_\mathrm{m}$. The darker lines mark 0 dB and $-180^\circ$, the dashed line and the dot mark the unity-gain frequency $f_\mathrm{u}$ with $|T| = 1$, and the arrow shows the phase margin (PM), green when it reaches the $60^\circ$ the section strives for and red below. In (c), the dashed line is the input step and the black curve the output, on a time axis that scales with $f_\mathrm{u}$, with the overshoot above the plot. The table lists the poles and the zero as $s/2\pi$.
+:::
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-miller-comp-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/analog-circuit-design/aicd.html#fig-miller-comp-explorer>.
+
+Interactive Miller compensation of the stage of @fig-miller-comp-model in a unity-gain buffer with illustrative values, with sliders for $C_\mathrm{m}$, $R_\mathrm{m}$, and $C_\mathrm{L}$, the exact poles and zero in the $s$-plane next to those of @eq-miller-comp-pz and @eq-miller-zero-comp together with the poles of the closed loop, the Bode plot of the loop gain with its phase margin, and the step response of the closed loop.
+:::
+:::
