@@ -17,6 +17,10 @@ limitations under the License.
 ::: {.content-visible when-format="html"}
 ```{=html}
 <style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
 #slw-root { text-align: left; container-type: inline-size; }
 #slw-root .slw-controls { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em 5em; gap: 0.3em 0.8em; align-items: center; margin-bottom: 0.5em; font-size: 0.9em; }
 #slw-root .slw-controls label { margin: 0; }
@@ -34,6 +38,12 @@ limitations under the License.
 #slw-root .slw-readout th, #slw-root .slw-readout td { padding: 0.15em 0.6em; }
 #slw-root .slw-readout p { margin: 0; }
 #slw-root .slw-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+#slw-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 1; }
+#slw-root i + sub, #slw-root i + sup, #slw-root .slw-tm { font-family: "Fig TeX Main", serif; }
+#slw-root .slw-tm { font-weight: normal; font-size: 1.1em; line-height: 1; }
+/* The row heads of the readout are bold, the symbols in them are not */
+#slw-root th i + sub { font-weight: normal; }
 .reveal #slw-root { font-size: 18px; }
 .reveal #slw-root i { font-style: italic; }
 .reveal #slw-root .slw-diagram svg { min-width: 0; }
@@ -108,7 +118,7 @@ Interactive step response of the voltage buffer of @fig-voltage-buffer-ota with 
   const BLUE = "#2f5f9e", ORANGE = "#a35400", GREEN = "#3d7a2b", RED = "#b85450", REDTEXT = "#9e3a36", GRAY = "#5f5f5f", SAND = "#f4e8cf";
 
   const controls = {
-    dv: {label: "Input step Δ<i>V</i> (V)", lo: 0.01, hi: 0.9, step: 0.01, d: 2, v: 0.9},
+    dv: {label: `Input step <span class="slw-tm">Δ</span><i>V</i> (V)`, lo: 0.01, hi: 0.9, step: 0.01, d: 2, v: 0.9},
     t: {label: "Time <i>t</i> after the step (ns)", lo: 0, hi: TMAX, step: TSTEP, d: 2, v: 1.5}
   };
   const snap = (c, x) => +(Math.round(Math.min(Math.max(x, c.lo), c.hi) / c.step) * c.step).toFixed(c.d);
@@ -125,12 +135,16 @@ Interactive step response of the voltage buffer of @fig-voltage-buffer-ota with 
   const text = (x, y, s, anchor, col, size, extra) =>
     `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || "start"}" fill="${col || "black"}" font-size="${((size || 12) * FS).toFixed(1)}"${extra || ""}>${s}</text>`;
   const dot = (x, y, r, fill, stroke) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="1.5"` : ""}/>`;
-  // label from strings and [letter, subscript] pairs: italic letter, upright lowered subscript
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mr: upright math inside a label, such as the / of a ratio. lab: a label from strings and
+  // [letter, subscript] pairs, an italic letter with an upright lowered subscript, and a string after it back on the baseline.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
   function lab(...parts) {
     let s = "", down = false;
     for (const p of parts) {
       if (typeof p === "string") s += down ? `<tspan dy="-3">${p}</tspan>` : p;
-      else s += `<tspan font-style="italic"${down ? ` dy="-3"` : ""}>${p[0]}</tspan>` + (p[1] ? `<tspan dy="3" font-size="0.75em">${p[1]}</tspan>` : "");
+      else s += `<tspan ${TI} font-size="117%"${down ? ` dy="-3"` : ""}>${p[0]}</tspan>` + (p[1] ? `<tspan ${TM} dy="3" font-size="85%">${p[1]}</tspan>` : "");
       down = typeof p !== "string" && !!p[1];
     }
     return s;
@@ -242,7 +256,7 @@ Interactive step response of the voltage buffer of @fig-voltage-buffer-ota with 
     o += tri(cx(TLIN * 1e9), C.Y1, "#4d4d4d") + tri(cx(s.tSet * 1e9), C.Y1, "black");
     // legend in the lower right, where every curve has settled close to V_in, drawn over the time cursor
     const items = [["#8c8c8c", 1.6, "", lab(["V", "in"])], ["black", 2.2, "", lab(["V", "out"])], ["#4d4d4d", 1.5, "6 4", "linear settling"]];
-    if (s.tSlew > 0) items.push([GREEN, 1.6, "2 3", lab("slope ", ["I", "tail"], "/", ["C", "load"])], [SAND, 0, "", "slewing"]);
+    if (s.tSlew > 0) items.push([GREEN, 1.6, "2 3", lab("slope ", ["I", "tail"], mr("/"), ["C", "load"])], [SAND, 0, "", "slewing"]);
     items.push([RED, 1.5, "", "time cursor"], ["tri", 0, "", `settled within 1${U}%`]);
     const rh = 16 * FS, lw = 170 * FS, lx = C.X1 - lw - 6, ly = C.Y1 - 12 - rh * items.length;
     let lg = `<rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${lw.toFixed(1)}" height="${(rh * items.length + 4).toFixed(1)}" fill="white" stroke="#c8c8c8"/>`;
@@ -292,16 +306,17 @@ Interactive step response of the voltage buffer of @fig-voltage-buffer-ota with 
 
   function readout(s) {
     const row = (h, a, b) => `<tr><th scope="row">${h}</th><td>${a}</td><td>${b}</td></tr>`;
-    const sub = (l, x) => `<i>${l}</i><sub>${x}</sub>`;
+    // tm: upright math (Δ, digits, operators and parentheses inside a symbol)
+    const sub = (l, x) => `<i>${l}</i><sub>${x}</sub>`, tm = s => `<span class="slw-tm">${s}</span>`, dV = `${tm("Δ")}<i>V</i>`;
     return `<table class="table table-sm"><thead><tr><th></th><th>This step</th><th>Linear settling</th></tr></thead><tbody>` +
-      row(`Slewing, ${sub("V", "id")} &gt; √2&thinsp;${sub("V", "od")} = ${fmV(XS)}${U}mV`, `${fT(s.tSlew)}${U}ns`, "none") +
+      row(`Slewing, ${sub("V", "id")} &gt; ${tm("√2")}&thinsp;${sub("V", "od")} = ${fmV(XS)}${U}mV`, `${fT(s.tSlew)}${U}ns`, "none") +
       row(`Settled within 1${U}% of the step`, `${fT(s.tSet)}${U}ns`, `${fT(TLIN)}${U}ns`) +
-      row("Output current right after the step", `${fI(iout(s.dv))}${U}µA`, `${sub("g", "m")}&thinsp;Δ<i>V</i> = ${fI(GM * s.dv)}${U}µA`) +
+      row("Output current right after the step", `${fI(iout(s.dv))}${U}µA`, `${sub("g", "m")}&thinsp;${dV} = ${fI(GM * s.dv)}${U}µA`) +
       `</tbody></table><p>` +
-      (s.tSlew > 0 ? `The estimate ${sub("C", "load")}&thinsp;Δ<i>V</i>/${sub("I", "tail")} of the text gives ${fT(CL * s.dv / IT)}${U}ns. ` : "") +
-      `Fixed values: ${sub("I", "tail")} = ${num(IT * 1e6, 0)}${U}µA, ${sub("C", "load")} = ${num(CL * 1e15, 0)}${U}fF, ${sub("g", "m")}/${sub("I", "D")} = ${GMID}${U}V<sup>−1</sup>, ` +
-      `so ${sub("g", "m")} = ${num(GM * 1e6, 0)}${U}µS, ${sub("V", "od")} = ${num(VOD, 1)}${U}V, <i>τ</i> = ${sub("C", "load")}/${sub("g", "m")} = ${fT(TAU)}${U}ns, ` +
-      `${sub("f", "c")} = ${sub("g", "m")}/(2π&thinsp;${sub("C", "load")}) = ${num(GM / (2 * Math.PI * CL) / 1e6, 0)}${U}MHz, and the slew rate ${sub("I", "tail")}/${sub("C", "load")} = ${num(IT / CL / 1e9, 2)}${U}V/ns. ` +
+      (s.tSlew > 0 ? `The estimate ${sub("C", "load")}&thinsp;${dV}${tm("/")}${sub("I", "tail")} of the text gives ${fT(CL * s.dv / IT)}${U}ns. ` : "") +
+      `Fixed values: ${sub("I", "tail")} = ${num(IT * 1e6, 0)}${U}µA, ${sub("C", "load")} = ${num(CL * 1e15, 0)}${U}fF, ${sub("g", "m")}${tm("/")}${sub("I", "D")} = ${GMID}${U}V<sup>−1</sup>, ` +
+      `so ${sub("g", "m")} = ${num(GM * 1e6, 0)}${U}µS, ${sub("V", "od")} = ${num(VOD, 1)}${U}V, <i>τ</i> = ${sub("C", "load")}${tm("/")}${sub("g", "m")} = ${fT(TAU)}${U}ns, ` +
+      `${sub("f", "c")} = ${sub("g", "m")}${tm("/(2")}<i>π</i>&thinsp;${sub("C", "load")}${tm(")")} = ${num(GM / (2 * Math.PI * CL) / 1e6, 0)}${U}MHz, and the slew rate ${sub("I", "tail")}${tm("/")}${sub("C", "load")} = ${num(IT / CL / 1e9, 2)}${U}V/ns. ` +
       `This ${sub("f", "c")} lies far above the 10${U}MHz minimum bandwidth that ${sub("T", "settle")} = 0.08${U}µs in the text assumes, so the exponential settling here is much shorter` +
       (s.tSlew > 0 ? `, while the slewing time is that of the text.</p>` : `.</p>`);
   }
