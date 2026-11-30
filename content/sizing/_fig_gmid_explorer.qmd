@@ -17,6 +17,10 @@ limitations under the License.
 ::: {.content-visible when-format="html"}
 ```{=html}
 <style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
 #gmx-root { text-align: left; container-type: inline-size; }
 #gmx-root p { margin: 0 0 0.3em; }
 #gmx-root .gmx-controls { font-size: 0.9em; }
@@ -44,7 +48,10 @@ limitations under the License.
 #gmx-root .gmx-tiles { display: flex; flex-wrap: wrap; gap: 0.3em 1.6em; margin: 0; font-size: 0.9em; }
 #gmx-root .gmx-tiles dt { font-weight: normal; font-size: 0.9em; white-space: nowrap; }
 #gmx-root .gmx-tiles dd { margin: 0; font-weight: bold; font-variant-numeric: tabular-nums; }
-#gmx-root i { font-style: italic; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+#gmx-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 1; }
+#gmx-root i + sub, #gmx-root .gmx-tm { font-family: "Fig TeX Main", serif; }
+#gmx-root .gmx-tm { font-weight: normal; font-size: 1.1em; line-height: 1; }
 body.quarto-dark #gmx-root .gmx-note { color: #f08a80; }
 body.quarto-dark #gmx-root .gmx-group button[aria-pressed="true"] { background: #93b8e6; border-color: #93b8e6; color: #002b36; }
 body.quarto-dark #gmx-root .gmx-group button:focus-visible { outline-color: #93b8e6; }
@@ -147,16 +154,21 @@ del gmx_data, fence
   const fmtF = m => m >= 1000 ? p3(m / 1000) + "\u2009GHz" : m >= 1 ? p3(m) + "\u2009MHz" : p3(m * 1000) + "\u2009kHz";
   const fmtJ = v => p3(v) + "\u2009µA/µm";
   const fmtV = mv => (mv / 1000).toFixed(3) + "\u2009V";
-  const q = (l, s) => `<tspan font-style="italic">${l}</tspan><tspan baseline-shift="sub" font-size="75%">${s}</tspan>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (the slash of a composite symbol), q: a symbol with an upright
+  // subscript. The shift of the subscript is given in em, because the TeX font gives baseline-shift="sub" no offset.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const q = (l, s) => `${mi(l)}<tspan ${TM} baseline-shift="-0.3em" font-size="85%">${s}</tspan>`;
   const BLUE = "#2a5d9f", GRAY = "#b4b4b4";
-  const GMID = "<i>g</i><sub>m</sub>/<i>I</i><sub>D</sub>";
+  const GMID = `<i>g</i><sub>m</sub><span class="gmx-tm">/</span><i>I</i><sub>D</sub>`;
   const PANELS = [
     {k: "ft", name: "Transit frequency fT", title: `Transit frequency ${q("f", "T")}`, log: true, lim: () => [5, 11, 1],
      val: v => v * 1e6, fmt: fmtF, tick: e => ["100 kHz", "1 MHz", "10 MHz", "100 MHz", "1 GHz", "10 GHz", "100 GHz"][e - 5].replace(" ", "\u2009")},
     // the PMOS self-gain spans 5 to about 2900 over the lengths of the table, so its axis is logarithmic
-    {k: "gg", name: "Self-gain gm/gds", title: `Self-gain ${q("g", "m")}/${q("g", "ds")}`, log: d => d === "p", lim: d => d === "p" ? [0, 4, 1] : [0, 100, 20],
+    {k: "gg", name: "Self-gain gm/gds", title: `Self-gain ${q("g", "m")}${mr("/")}${q("g", "ds")}`, log: d => d === "p", lim: d => d === "p" ? [0, 4, 1] : [0, 100, 20],
      val: v => v, fmt: p3, tick: (t, d) => d === "p" ? String(10 ** t) : String(t)},
-    {k: "jd", name: "Current density ID/W", title: `Current density ${q("I", "D")}/<tspan font-style="italic">W</tspan> (µA/µm)`, log: true, lim: () => [-3, 3, 1],
+    {k: "jd", name: "Current density ID/W", title: `Current density ${q("I", "D")}${mr("/")}${mi("W")} (µA/µm)`, log: true, lim: () => [-3, 3, 1],
      val: v => v, fmt: fmtJ, tick: e => String(10 ** e)},
     {k: "vds", name: "Saturation voltage Vds,sat", title: `Saturation voltage ${q("V", "ds,sat")} (V)`, log: false, lim: () => [0, 0.8, 0.2],
      val: v => v / 1000, fmt: fmtV, tick: t => String(Math.round(t * 10) / 10)}
@@ -185,7 +197,7 @@ del gmx_data, fence
       s += line(X0, y, X1, y, "#e3e3e3") + text(X0 - 5, y + 4 * FS, p.tick(t, st.dev), "end", "#333", 11);
     }
     for (let t = 5; t < G1; t += 5) s += line(xs(t), Y0, xs(t), Y1, "#e3e3e3") + text(xs(t), Y1 + 4 + 11 * FS, String(t), "middle", "#333", 11);
-    s += text((X0 + X1) / 2, H - 9 * FS, `${q("g", "m")}/${q("I", "D")} (S/A)`, "middle", "#222", 11.5);
+    s += text((X0 + X1) / 2, H - 9 * FS, `${q("g", "m")}${mr("/")}${q("I", "D")} (S/A)`, "middle", "#222", 11.5);
     // every length of the table, the selected one last so it stays on top
     const curve = (li, col, w) => `<polyline points="${rows[li].map((v, i) => xs(gAt(i)).toFixed(1) + "," + ys(v).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
     s += `<g clip-path="url(#gmx-clip-${p.k})">` + rows.map((r, li) => li === st.li ? "" : curve(li, GRAY, 1.2)).join("") + curve(st.li, BLUE, 2.6) + "</g>";
@@ -231,8 +243,8 @@ del gmx_data, fence
     const d = D[st.dev], v = k => d[k][st.li][st.gi], g = gAt(st.gi);
     const tiles = [
       ["Transit frequency <i>f</i><sub>T</sub>", fmtF(v("ft"))],
-      ["Self-gain <i>g</i><sub>m</sub>/<i>g</i><sub>ds</sub>", p3(v("gg"))],
-      ["Current density <i>I</i><sub>D</sub>/<i>W</i>", fmtJ(v("jd"))],
+      [`Self-gain <i>g</i><sub>m</sub><span class="gmx-tm">/</span><i>g</i><sub>ds</sub>`, p3(v("gg"))],
+      [`Current density <i>I</i><sub>D</sub><span class="gmx-tm">/</span><i>W</i>`, fmtJ(v("jd"))],
       ["Gate-source voltage <i>V</i><sub>GS</sub>", fmtV(v("vgs"))],
       ["Saturation voltage <i>V</i><sub>ds,sat</sub>", fmtV(v("vds"))]];
     return `<p class="gmx-at">${DEV[st.dev]}, <i>L</i> = ${D.L[st.li]}&thinsp;µm, ${GMID} = ${g}&thinsp;S/A, ` +
