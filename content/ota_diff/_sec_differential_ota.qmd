@@ -129,6 +129,10 @@ $$
 R_\mathrm{m} > \frac{2}{\gm}.
 $$
 
+In @fig-miller-comp-explorer we close a unity-gain feedback loop around the stage of @fig-miller-comp-model and vary $C_\mathrm{m}$, $R_\mathrm{m}$, and $C_\mathrm{L}$: a growing $C_\mathrm{m}$ splits the poles, the zero moves from the right half-plane through infinity into the left half-plane as $\gm R_\mathrm{m}$ crosses 1, and both change the phase margin and the ringing of the step response.
+
+{{< include /content/ota_diff/_fig_miller_explorer.qmd >}}
+
 ## Common-Mode Regulation
 
 In fully-differential (i.e., differential inputs and outputs) OTAs, we have a new issue concerning common-mode voltage control: Depending on the feedback network around the OTA, we might or might not have a defined dc operating point (common-mode wise). Think of the following scenario: If we implement an integrator with an OTA, then the feedback network from output to input consists of a capacitor. This means that the output of the OTA is loaded very high ohmic, and any small current mismatch between $M_4$/$M_7$ or $M_6$/$M_8$ (see @fig-diff-ota-resload-miller) will cause a strong deviation of the dc operating point at the output!

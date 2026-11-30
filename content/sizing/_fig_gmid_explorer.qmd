@@ -1,0 +1,336 @@
+::: {.content-hidden}
+Copyright (C) 2026 Harald Pretl and co-authors (harald.pretl@jku.at)
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+:::
+
+::: {.content-visible when-format="html"}
+```{=html}
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+/* a tint behind figure and caption sets the interactive figure apart from the text of the book; a translucent grey suits the light and the dark theme */
+#fig-gmid-explorer { padding: 0.8em 1em 0.2em; border-radius: 0.4em; background: rgba(128, 128, 128, 0.08); }
+/* a slide shows the figure alone, and has no room to spare */
+.reveal #fig-gmid-explorer { padding: 0; background: none; }
+#gmx-root { text-align: left; container-type: inline-size; }
+#gmx-root p { margin: 0 0 0.3em; }
+#gmx-root .gmx-controls { font-size: 0.9em; }
+#gmx-root .gmx-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25em 0.6em; margin-bottom: 0.35em; }
+#gmx-root .gmx-lab { flex: 0 0 10em; margin: 0; }
+@container (max-width: 480px) { #gmx-root .gmx-lab { flex-basis: 100%; } }
+#gmx-root .gmx-group { display: flex; flex-wrap: wrap; gap: 0.25em; }
+#gmx-root .gmx-group button { font: inherit; line-height: 1.3; min-width: 2.7em; padding: 0.1em 0.45em; border: 1px solid #6c757d; border-radius: 0.25em; background: transparent; color: inherit; }
+#gmx-root .gmx-group button[aria-pressed="true"] { background: #2a5d9f; border-color: #2a5d9f; color: #fff; }
+#gmx-root .gmx-group button:focus-visible { outline: 2px solid #2a5d9f; outline-offset: 2px; }
+#gmx-root .gmx-row input[type=range] { flex: 1 1 10em; min-width: 8em; width: auto; }
+#gmx-root .gmx-row input[type=number] { flex: 0 0 5.5em; width: 5.5em; padding: 0.1em 0.3em; }
+/* a fixed height, so the note never moves the panels, whatever the font of book or deck */
+#gmx-root .gmx-note { height: 1.5em; line-height: 1.5; font-size: 0.85em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#gmx-root .gmx-note { color: #b85450; }
+#gmx-root .gmx-legend { display: inline-block; padding: 0.1em 0.5em; border-radius: 0.25em; background: white; color: #222; font-size: 0.85em; }
+#gmx-root .gmx-legend svg { vertical-align: middle; margin: 0 0.2em 0 0.6em; }
+#gmx-root .gmx-panels { display: grid; grid-template-columns: 1fr; gap: 0.4em; }
+@container (min-width: 520px) { #gmx-root .gmx-panels { grid-template-columns: 1fr 1fr; } }
+@container (min-width: 1000px) { #gmx-root .gmx-panels { grid-template-columns: repeat(4, 1fr); } }
+#gmx-root .gmx-panels svg { display: block; box-sizing: border-box; width: 100%; height: auto; border: 1px solid #d9d9d9; border-radius: 3px; }
+#gmx-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#gmx-root .gmx-at { margin-top: 0.4em; font-size: 0.9em; }
+/* each tile is as wide as its label, which keeps the symbol next to the name and every value in one row */
+#gmx-root .gmx-tiles { display: flex; flex-wrap: wrap; gap: 0.3em 1.6em; margin: 0; font-size: 0.9em; }
+#gmx-root .gmx-tiles dt { font-weight: normal; font-size: 0.9em; white-space: nowrap; }
+#gmx-root .gmx-tiles dd { margin: 0; font-weight: bold; font-variant-numeric: tabular-nums; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#gmx-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#gmx-root i + sub, #gmx-root .gmx-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#gmx-root .gmx-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+body.quarto-dark #gmx-root .gmx-note { color: #f08a80; }
+body.quarto-dark #gmx-root .gmx-group button[aria-pressed="true"] { background: #93b8e6; border-color: #93b8e6; color: #002b36; }
+body.quarto-dark #gmx-root .gmx-group button:focus-visible { outline-color: #93b8e6; }
+.gmx-explain { font-size: 0.9em; }
+/* the deck's root font of 36 px would push the figure off the slide */
+.reveal #gmx-root { font-size: 19px; }
+.reveal #gmx-root input[type=number] { font: inherit; }
+</style>
+```
+
+::: {#fig-gmid-explorer}
+
+```{=html}
+<div id="gmx-root">
+<div class="gmx-controls"></div>
+<p class="gmx-note"></p>
+<p class="gmx-legend"></p>
+<div class="gmx-panels"></div>
+<div class="gmx-readout"></div>
+<p class="gmx-live visually-hidden" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+```
+
+$f_\mathrm{T}$, $\gmgds$, $\ID/W$ and $V_\mathrm{ds,sat}$ of the LV NMOS and the LV PMOS against $\gmid$ for every $L$ of the tables, at $\VDS = 0.75\,\text{V}$ and $\VSB = 0\,\text{V}$ as in @sec-techsweep-nmos and @sec-techsweep-pmos. The values are looked up with `pygmid` in the tables of @sec-techsweep-testbench when the book is rendered.
+:::
+
+```{python}
+#| echo: false
+#| output: asis
+def gmx_data():
+    # curves of the explorer at the bias of the plots in this chapter (VDS = 0.75 V, VSB = 0 V)
+    import numpy as np
+    import pandas as pd
+    from pygmid import Lookup
+    from scipy.interpolate import PchipInterpolator
+
+    g0, g1, gs = 2, 26, 0.5   # the gm/ID range of the plots and the slider step
+    gmid = np.arange(g0, g1 + gs / 2, gs)   # the slider positions, so the page never interpolates
+
+    def num(v):   # 3 significant digits, as the figure prints them
+        s = f"{v:.3g}"
+        return str(round(float(s))) if "e+" in s else s
+
+    def mv(v):
+        return f"{v:.0f}"
+
+    def rows(r, fmt):
+        return "[" + ",".join("[" + ",".join(fmt(v) for v in row) + "]" for row in r) + "]"
+
+    devs = []
+    for key, dev in (("n", "sg13_lv_nmos"), ("p", "sg13_lv_pmos")):
+        t = Lookup(f"gmid/{dev}.mat")
+        iv = int(np.argmin(abs(t["VDS"] - 0.75)))
+        gm_id = t["GM"][:, :, iv, 0] / t["ID"][:, :, iv, 0]
+        # Vds,sat is not in the .mat file but in the raw sweep, whose rows run over L, VGS, VDS, VSB
+        # as techsweep_sg13_txt_to_mat.ipynb reshapes them, so its gm/ID must equal the one of the .mat file
+        raw = pd.read_csv(f"gmid/techsweep_{dev}.txt.gz", sep=r"\s+", usecols=lambda c: c.endswith(("[gm]", "[ids]", "[vdss]")))
+        col = lambda name: raw.filter(like=f"[{name}]").to_numpy()[:, 0].reshape(t["ID"].shape)[:, :, iv, 0]
+        if not np.allclose(col("gm") / col("ids"), gm_id):
+            raise ValueError(f"gm/ID of techsweep_{dev}.txt.gz and {dev}.mat differ, regenerate both")
+        vdss = abs(col("vdss"))
+        q = {k: [] for k in ("ft", "gg", "jd", "vgs", "vds")}
+        for il, L in enumerate(t["L"]):
+            # pygmid interpolates along the branch from the gm/ID peak to the second-last VGS and extrapolates
+            # beyond it without an error, so this branch has to span the whole slider
+            k = int(np.argmax(gm_id[il]))
+            x = gm_id[il, k:-1]
+            if x.min() > g0 or x.max() < g1:
+                raise ValueError(f"{dev}, L = {L} um: gm/ID spans {x.min():.2f} to {x.max():.2f} S/A only, not {g0} to {g1} S/A")
+            kw = dict(GM_ID=gmid, L=L, VDS=0.75, VSB=0)
+            q["ft"].append(t.lookup("GM_CGG", **kw) / (2 * np.pi) / 1e6)   # MHz
+            q["gg"].append(t.lookup("GM_GDS", **kw))
+            q["jd"].append(t.lookup("ID_W", **kw) * 1e6)   # uA/um, W is in um
+            q["vgs"].append(t.look_upVGS(**kw) * 1e3)   # mV
+            o = np.argsort(x)   # the same branch and PCHIP for Vds,sat
+            q["vds"].append(PchipInterpolator(x[o], vdss[il, k:-1][o])(gmid) * 1e3)   # mV
+        devs.append(f'"{key}":{{' + ",".join(f'"{k}":{rows(r, mv if k in ("vgs", "vds") else num)}' for k, r in q.items()) + "}")
+    lengths = ",".join(num(L) for L in t["L"])
+    return f'{{"g":[{g0},{g1},{gs}],"L":[{lengths}],' + ",".join(devs) + "}"
+
+fence = "`" * 3
+print(fence + "{=html}")
+print(f'<script type="application/json" id="gmx-data">{gmx_data()}</script>')
+print(fence)
+del gmx_data, fence
+```
+
+```{=html}
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  const root = document.getElementById("gmx-root");
+  const D = JSON.parse(document.getElementById("gmx-data").textContent);
+  const [G0, G1, GS] = D.g, DEV = {n: "LV NMOS", p: "LV PMOS"};
+  const gAt = i => G0 + i * GS;
+  // one rounding for the slider, the number box and the readout: the grid of the data
+  const snap = v => Math.min(Math.max(Math.round(v / GS) * GS, G0), G1);
+  const p3 = v => v >= 100 ? String(Math.round(v)) : v.toPrecision(3);   // the data hold 3 significant digits
+  const fmtF = m => m >= 1000 ? p3(m / 1000) + "\u2009GHz" : m >= 1 ? p3(m) + "\u2009MHz" : p3(m * 1000) + "\u2009kHz";
+  const fmtJ = v => p3(v) + "\u2009µA/µm";
+  const fmtV = mv => (mv / 1000).toFixed(3) + "\u2009V";
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (the slash of a composite symbol), q: a symbol with an upright
+  // subscript. The shift of the subscript is given in em, because the TeX font gives baseline-shift="sub" no offset.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const q = (l, s) => `${mi(l)}<tspan ${TM} baseline-shift="-0.3em" font-size="85%">${s}</tspan>`;
+  const BLUE = "#2a5d9f", GRAY = "#b4b4b4";
+  const GMID = `<i>g</i><sub>m</sub><span class="gmx-tm">/</span><i>I</i><sub>D</sub>`;
+  const PANELS = [
+    {k: "ft", name: "Transit frequency fT", title: `Transit frequency ${q("f", "T")}`, log: true, lim: () => [5, 11, 1],
+     val: v => v * 1e6, fmt: fmtF, tick: e => ["100 kHz", "1 MHz", "10 MHz", "100 MHz", "1 GHz", "10 GHz", "100 GHz"][e - 5].replace(" ", "\u2009")},
+    // the PMOS self-gain spans 5 to about 2900 over the lengths of the table, so its axis is logarithmic
+    {k: "gg", name: "Self-gain gm/gds", title: `Self-gain ${q("g", "m")}${mr("/")}${q("g", "ds")}`, log: d => d === "p", lim: d => d === "p" ? [0, 4, 1] : [0, 100, 20],
+     val: v => v, fmt: p3, tick: (t, d) => d === "p" ? String(10 ** t) : String(t)},
+    {k: "jd", name: "Current density ID/W", title: `Current density ${q("I", "D")}${mr("/")}${mi("W")} (µA/µm)`, log: true, lim: () => [-3, 3, 1],
+     val: v => v, fmt: fmtJ, tick: e => String(10 ** e)},
+    {k: "vds", name: "Saturation voltage Vds,sat", title: `Saturation voltage ${q("V", "ds,sat")} (V)`, log: false, lim: () => [0, 0.8, 0.2],
+     val: v => v / 1000, fmt: fmtV, tick: t => String(Math.round(t * 10) / 10)}
+  ];
+  const st = {dev: "n", li: Math.max(D.L.indexOf(0.4), 0), gi: Math.round((12 - G0) / GS)};
+  let note = "";
+
+  // the deck draws the panels smaller, so its text is larger and the plot starts further right
+  const FS = root.closest(".reveal") ? 1.25 : 1;
+  const W = 320, H = FS > 1 ? 222 : 214, X0 = FS > 1 ? 66 : 58, X1 = 308, Y0 = 26, Y1 = 170;
+  const xs = g => X0 + (g - G0) / (G1 - G0) * (X1 - X0);
+  const line = (xa, ya, xb, yb, col, dash, w) =>
+    `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const text = (x, y, s, anchor, col, size, extra) =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor}" fill="${col}" font-size="${+(size * FS).toFixed(2)}"${extra || ""}>${s}</text>`;
+  const halo = ` stroke="white" stroke-width="4" paint-order="stroke"`;
+
+  function panel(p) {
+    const rows = D[st.dev][p.k], [lo, hi, step] = p.lim(st.dev), g = gAt(st.gi), L = D.L[st.li];
+    const lg = typeof p.log === "function" ? p.log(st.dev) : p.log;
+    const ys = v => Y1 - ((lg ? Math.log10(p.val(v)) : p.val(v)) - lo) / (hi - lo) * (Y1 - Y0);
+    let s = `<defs><clipPath id="gmx-clip-${p.k}"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
+    s += `<rect width="${W}" height="${H}" fill="white"/>` + text(4, 16, p.title, "start", "#222", 12.5);
+    for (let t = lo; t <= hi + 1e-9; t += step) {
+      const y = Y1 - (t - lo) / (hi - lo) * (Y1 - Y0);
+      s += line(X0, y, X1, y, "#e3e3e3") + text(X0 - 5, y + 4 * FS, p.tick(t, st.dev), "end", "#333", 11);
+    }
+    for (let t = 5; t < G1; t += 5) s += line(xs(t), Y0, xs(t), Y1, "#e3e3e3") + text(xs(t), Y1 + 4 + 11 * FS, String(t), "middle", "#333", 11);
+    s += text((X0 + X1) / 2, H - 9 * FS, `${q("g", "m")}${mr("/")}${q("I", "D")} (S/A)`, "middle", "#222", 11.5);
+    // every length of the table, the selected one last so it stays on top
+    const curve = (li, col, w) => `<polyline points="${rows[li].map((v, i) => xs(gAt(i)).toFixed(1) + "," + ys(v).toFixed(1)).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"/>`;
+    s += `<g clip-path="url(#gmx-clip-${p.k})">` + rows.map((r, li) => li === st.li ? "" : curve(li, GRAY, 1.2)).join("") + curve(st.li, BLUE, 2.6) + "</g>";
+    s += `<rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}" fill="none" stroke="#333"/>`;
+    // cursor, the dot on the selected curve (a triangle at the edge for a value outside the axis), and its value
+    // beside it, on the side that the curve leaves free
+    const r = rows[st.li], v = r[st.gi], x = xs(g), y = ys(v), yc = Math.min(Math.max(y, Y0), Y1), val = p.fmt(v);
+    const dy = ys(r[Math.min(st.gi + 1, r.length - 1)]) - ys(r[Math.max(st.gi - 1, 0)]);
+    const right = x < X1 - 90 * FS, xl = right ? x + 8 : x - 8;
+    const w = 7.5 * FS * val.length, xa = right ? xl : xl - w, valRight = xa + w;   // a bold 12 px character is about 7 px wide
+    const curveY = xx => {   // the selected curve at screen x, straight between its points
+      const f = (xx - X0) / (X1 - X0) * (r.length - 1), i = Math.min(Math.max(Math.floor(f), 0), r.length - 2);
+      return ys(r[i]) + (f - i) * (ys(r[i + 1]) - ys(r[i]));
+    };
+    const span = [];
+    for (let xx = xa; xx <= xa + w; xx += 3) span.push(curveY(xx));
+    // baselines that keep the label clear of the curve over its whole width, above or below it
+    const ya = Math.min(yc - 9 * FS, Math.min(...span) - 4), yb = Math.max(yc + 19 * FS, Math.max(...span) + 12 * FS);
+    const fits = up => up ? ya - 11 * FS > Y0 : yb < Y1 - 3;
+    let above = right ? dy > 0 : dy < 0;   // the side the slope leaves free, else the other one
+    if (!fits(above)) above = !above;
+    const yl = fits(above) ? (above ? ya : yb) : (yc - 19 * FS > Y0 ? yc - 9 * FS : yc + 19 * FS);   // no clear side: next to the dot
+    // the shortest and the longest of the other lengths named at their right end, unless a label would collide
+    const ends = [0, D.L.length - 1].map(li => [li, ys(rows[li][rows[li].length - 1])]);
+    if (Math.abs(ends[0][1] - ends[1][1]) > 12 * FS) {
+      for (const [li, ye] of ends) {
+        const yt = ye < Y0 + 14 * FS ? ye + 13 * FS : ye - 5, name = `${D.L[li]}\u2009µm`;
+        const hitsValue = Math.abs(yt - yl) < 13 * FS && valRight > X1 - 3 - 6 * FS * name.length;
+        if (li !== st.li && ye >= Y0 && ye <= Y1 && !hitsValue) s += text(X1 - 3, yt, name, "end", "#6b6b6b", 10, halo);
+      }
+    }
+    const tri = (tip, d) => `<polygon points="${x.toFixed(1)},${tip} ${(x - 5).toFixed(1)},${tip + 9 * d} ${(x + 5).toFixed(1)},${tip + 9 * d}" fill="${BLUE}" stroke="white"/>`;
+    s += line(x, Y0, x, Y1, "#555", "4 3", 1.2);
+    s += y < Y0 ? tri(Y0 + 1, 1) : y > Y1 ? tri(Y1 - 1, -1)
+      : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${BLUE}" stroke="white" stroke-width="1.5"/>`;
+    s += text(xl, yl, val, right ? "start" : "end", BLUE, 12, halo + ` font-weight="bold"`);
+    const label = `${p.name} against gm/ID of the ${DEV[st.dev]}, one curve per channel length of the table, L = ${L} µm highlighted: ${val} at gm/ID = ${g} S/A`;
+    const desc = `${p.name} against gm/ID from ${G0} to ${G1} S/A, a gray curve for each channel length of the table, the selected length in blue, a dashed vertical cursor at the chosen gm/ID, and a dot with its value on the blue curve at the cursor, or a triangle at the top or bottom edge for a value outside the axis.`;
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><desc>${desc}</desc>${s}</svg>`;
+  }
+
+  function readout() {
+    const d = D[st.dev], v = k => d[k][st.li][st.gi], g = gAt(st.gi);
+    const tiles = [
+      ["Transit frequency <i>f</i><sub>T</sub>", fmtF(v("ft"))],
+      [`Self-gain <i>g</i><sub>m</sub><span class="gmx-tm">/</span><i>g</i><sub>ds</sub>`, p3(v("gg"))],
+      [`Current density <i>I</i><sub>D</sub><span class="gmx-tm">/</span><i>W</i>`, fmtJ(v("jd"))],
+      ["Gate-source voltage <i>V</i><sub>GS</sub>", fmtV(v("vgs"))],
+      ["Saturation voltage <i>V</i><sub>ds,sat</sub>", fmtV(v("vds"))]];
+    return `<p class="gmx-at">${DEV[st.dev]}, <i>L</i> = ${D.L[st.li]}&thinsp;µm, ${GMID} = ${g}&thinsp;S/A, ` +
+      `at <i>V</i><sub>DS</sub> = 0.75&thinsp;V and <i>V</i><sub>SB</sub> = 0&thinsp;V:</p>` +
+      `<dl class="gmx-tiles">${tiles.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
+  }
+
+  const box = root.querySelector(".gmx-controls");
+  box.innerHTML =
+    `<div class="gmx-row"><span class="gmx-lab" id="gmx-dev-lab">Device</span><div class="gmx-group" role="group" aria-labelledby="gmx-dev-lab">` +
+    Object.entries(DEV).map(([k, n]) => `<button type="button" data-dev="${k}">${n}</button>`).join("") + `</div></div>` +
+    `<div class="gmx-row"><span class="gmx-lab" id="gmx-l-lab">Channel length <i>L</i> (µm)</span><div class="gmx-group" role="group" aria-labelledby="gmx-l-lab">` +
+    D.L.map((L, i) => `<button type="button" data-li="${i}" aria-label="${L} µm">${L}</button>`).join("") + `</div></div>` +
+    `<div class="gmx-row"><label class="gmx-lab" for="gmx-g">${GMID} (S/A)</label>` +
+    `<input type="range" class="form-range" id="gmx-g" min="${G0}" max="${G1}" step="${GS}">` +
+    `<input type="number" class="form-control form-control-sm" min="${G0}" max="${G1}" step="${GS}" aria-label="gm/ID in S/A"></div>`;
+  const rng = box.querySelector("input[type=range]"), num = box.querySelector("input[type=number]");
+
+  function update(src) {
+    const d = D[st.dev], g = gAt(st.gi), v = k => d[k][st.li][st.gi];
+    for (const b of box.querySelectorAll("button"))
+      b.setAttribute("aria-pressed", String(b.dataset.dev ? b.dataset.dev === st.dev : +b.dataset.li === st.li));
+    if (src !== rng) rng.value = g;
+    if (src !== num) num.value = g;
+    root.querySelector(".gmx-note").innerHTML = note;
+    const sw = (col, dash, w) => `<svg width="24" height="10" aria-hidden="true"><line x1="1" y1="5" x2="23" y2="5" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/></svg>`;
+    root.querySelector(".gmx-legend").innerHTML = `${sw(BLUE, "", 2.6)}<i>L</i> = ${D.L[st.li]}&thinsp;µm ${sw(GRAY, "", 1.2)}the other lengths of the table ${sw("#555", "4 3", 1.2)}cursor`;
+    root.querySelector(".gmx-panels").innerHTML = PANELS.map(panel).join("");
+    root.querySelector(".gmx-readout").innerHTML = readout();
+    root.querySelector(".gmx-live").textContent = (note ? note.replace(/<[^>]+>/g, "") + " " : "") +
+      `${DEV[st.dev]}, L = ${D.L[st.li]} µm, gm/ID = ${g} S/A: fT ${fmtF(v("ft"))}, gm/gds ${p3(v("gg"))}, ID/W ${fmtJ(v("jd"))}, VGS ${fmtV(v("vgs"))}, Vds,sat ${fmtV(v("vds"))}.`;
+  }
+
+  box.addEventListener("click", ev => {
+    const b = ev.target.closest("button");
+    if (!b) return;
+    if (b.dataset.dev) st.dev = b.dataset.dev; else st.li = +b.dataset.li;
+    update();
+  });
+  // A typed value off the grid or beyond the plots is snapped at once and named in the note, the box follows on change.
+  box.addEventListener("input", ev => {
+    const v = parseFloat(ev.target.value);
+    if (!Number.isFinite(v)) return;
+    const g = snap(v), out = v < G0 || v > G1;
+    note = ev.target === num && v !== g ? `${GMID} ${out ? "limited" : "rounded"} to ${g}\u2009S/A, ${out ? "the end of the plots" : "the step of this figure"}.` : "";
+    st.gi = Math.round((g - G0) / GS);
+    update(ev.target);
+  });
+  num.addEventListener("change", () => { num.value = gAt(st.gi); if (note) { note = ""; update(); } });
+  // Arrow keys move through a button group. Arrows, Space and Enter stay inside the figure, so the deck does not change the slide.
+  root.addEventListener("keydown", ev => {
+    const b = ev.target.closest(".gmx-group button");
+    if (!b || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    const dir = {ArrowLeft: -1, ArrowUp: -1, ArrowRight: 1, ArrowDown: 1}[ev.key];
+    if (ev.key === " " || ev.key === "Enter") ev.stopPropagation();
+    if (!dir) return;
+    ev.preventDefault();
+    ev.stopPropagation();
+    const next = b.parentElement.children[[...b.parentElement.children].indexOf(b) + dir];
+    if (next) { next.focus(); next.click(); }
+  });
+  update();
+})();
+</script>
+```
+
+::: {.content-hidden when-format="revealjs"}
+::: {.gmx-explain}
+Each panel shows one curve per $L$ of the table, the selected $L$ in blue and the others in gray, with the shortest and the longest named at their right end where the names fit. The dot gives the value of the blue curve at the dashed cursor, and a triangle at the top or bottom edge marks a value outside the axis. The readout below the panels lists these values together with $\VGS$. $f_\mathrm{T}$ follows @eq-mosfet-transit-frequency, and the axes of $f_\mathrm{T}$, $\ID/W$, and the PMOS self-gain are logarithmic.
+
+$f_\mathrm{T}$, $\gmgds$, $\ID/W$ and $\VGS$ are `pygmid` lookups in `gmid/sg13_lv_nmos.mat` and `gmid/sg13_lv_pmos.mat`, which interpolate with PCHIP along the branch with $\VGS$ above the $\gmid$ peak. $V_\mathrm{ds,sat}$ is not in these files, so it comes from the raw sweeps `gmid/techsweep_sg13_lv_nmos.txt.gz` and `gmid/techsweep_sg13_lv_pmos.txt.gz` with the same interpolation. All values are rounded to three significant digits and the voltages to 1 mV, and the curves are straight lines between the steps of 0.5 S/A.
+
+As in the PMOS plots above, PMOS voltages and currents are positive. The PMOS self-gain rises from about 5 to almost 3000 over the lengths of the table, so its axis spans 1 to 10000 on a logarithmic scale, where the NMOS axis ends at 100. For $L \geq 0.5\,\mu\text{m}$ and $\gmid \geq 5\,\text{S/A}$, the model gives about twice the PMOS self-gain of IHP's measurements ([IHP-Open-PDK#1400](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1400)), so divide these values by about two.
+:::
+:::
+:::
+
+::: {.content-hidden when-format="html"}
+::: {#fig-gmid-explorer}
+The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/analog-circuit-design/aicd.html#fig-gmid-explorer>.
+
+Four plots of @sec-techsweep-nmos and @sec-techsweep-pmos in one interactive figure, with buttons for the device and $L$, a slider for $\gmid$, and the resulting $f_\mathrm{T}$, $\gmgds$, $\ID/W$, $\VGS$ and $V_\mathrm{ds,sat}$.
+:::
+:::
