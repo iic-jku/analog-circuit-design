@@ -220,14 +220,9 @@ V_\mathrm{in,p} = V_\mathrm{CM} + \frac{V_\mathrm{in}}{2}
 \]</span> and <span class="math display">\[
 V_\mathrm{in,n} = V_\mathrm{CM} - \frac{V_\mathrm{in}}{2}.
 \]</span></p>
-<p>The output current on each side is then given by (neglecting <span class="math inline">\(g_\mathrm{ds}\)</span> and <span class="math inline">\(g_\mathrm{mb}\)</span> of <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span>) <span class="math display">\[
-I_\mathrm{out,p} = g_\mathrm{m1} \left( \frac{V_\mathrm{in}}{2} \right)
-\]</span> and <span class="math display">\[
-I_\mathrm{out,n} = g_\mathrm{m2} \left( -\frac{V_\mathrm{in}}{2} \right).
-\]</span></p>
 <aside class="notes">
 <p>For a differential mode of operation we assume that the input common-mode voltage is constant, i.e., <span class="math inline">\((V_\mathrm{in,p} + V_\mathrm{in,n})/2 = V_\mathrm{CM}\)</span>.</p>
-<p>For a small-signal differential drive the potential at the tail point stays constant and we can treat it as a virtual ground.</p>
+<p>For a small-signal differential drive the potential at the tail point stays constant and we can treat it as a virtual ground. Removing all capacitors from the MOSFET small-signal model, neglecting <span class="math inline">\(g_\mathrm{ds}\)</span> and <span class="math inline">\(g_\mathrm{mb}\)</span> of <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span>, and replacing the tail current source by its output conductance <span class="math inline">\(g_\mathrm{tail}\)</span>, we arrive at the small-signal equivalent circuit shown in <a href="#/fig-differential-pair-dm" class="quarto-xref">Figure&nbsp;32</a>, where the common-mode voltage <span class="math inline">\(V_\mathrm{CM}\)</span> is constant and thus drops out.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -242,12 +237,24 @@ I_\mathrm{out,n} = g_\mathrm{m2} \left( -\frac{V_\mathrm{in}}{2} \right).
 </section>
 <section class="slide level3 unnumbered">
 <h3>Differential Operation of the Diffpair</h3>
+
+<img data-src="diffpair_files/figure-revealjs/fig-differential-pair-dm-output-1.svg" class="r-stretch quarto-figure-center" id="fig-differential-pair-dm"><p class="caption">
+Figure&nbsp;32: Small-signal model of the differential pair in differential operation.
+</p></section>
+<section class="slide level3 unnumbered">
+<h3>Differential Operation of the Diffpair</h3>
+<p>The output current on each side is then given by <span class="math display">\[
+I_\mathrm{out,p} = g_\mathrm{m1} \left( \frac{V_\mathrm{in}}{2} \right)
+\]</span> and <span class="math display">\[
+I_\mathrm{out,n} = g_\mathrm{m2} \left( -\frac{V_\mathrm{in}}{2} \right).
+\]</span></p>
 <p>The differential output current <span class="math inline">\(I_\mathrm{out}\)</span> is then given by <span id="eq-differential-pair-dm"><span class="math display">\[
 I_\mathrm{out} = I_\mathrm{out,p} - I_\mathrm{out,n} = g_\mathrm{m}V_\mathrm{in}
 \tag{12}\]</span></span></p>
 <aside class="notes">
+<p>With the tail node at virtual ground, <span class="math inline">\(V_\mathrm{gs1} = V_\mathrm{in}/2\)</span> and <span class="math inline">\(V_\mathrm{gs2} = -V_\mathrm{in}/2\)</span>, and in a symmetric pair no small-signal current flows through <span class="math inline">\(g_\mathrm{tail}\)</span>.</p>
 <p>Usually we assume symmetry in the differential pair, so <span class="math inline">\(g_\mathrm{m1} = g_\mathrm{m2} = g_\mathrm{m}\)</span>.</p>
-<p>We see in <a href="#/eq-differential-pair-dm" class="quarto-xref">Equation&nbsp;12</a> that the differential output current is simply the differential input voltage multiplied by the <span class="math inline">\(g_\mathrm{m}\)</span> of the individual transistor. We also note that the bottom conductance <span class="math inline">\(g_\mathrm{tail}\)</span> plays no role for the small-signal differential operation.</p>
+<p>We see in <a href="#/eq-differential-pair-dm" class="quarto-xref">Equation&nbsp;12</a> that the differential output current is simply the differential input voltage multiplied by the <span class="math inline">\(g_\mathrm{m}\)</span> of the individual transistor. We also note that the output conductance <span class="math inline">\(g_\mathrm{tail}\)</span> of the tail current source plays no role for the small-signal differential operation.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -271,8 +278,8 @@ I_\mathrm{out} = I_\mathrm{out,p} - I_\mathrm{out,n} = g_\mathrm{m}V_\mathrm{in}
 I_\mathrm{out,p} = I_\mathrm{out,n} = I_\mathrm{out} = \frac{I_\mathrm{tail}}{2}.
 \]</span></p>
 <aside class="notes">
-<p>Usually, the source conductance <span class="math inline">\(g_\mathrm{tail}\)</span> is realized by a current source and ideally should be <span class="math inline">\(g_\mathrm{tail} = 0\)</span>.</p>
-<p>However, if we assume a realistic tail current source then <span class="math inline">\(g_\mathrm{tail} &gt; 0\)</span>. For analysis we can simply look at a half circuit since the circuit operation is symmetric. In order to simplify the analysis a bit we remove all capacitors from the MOSFET small-signal model and set <span class="math inline">\(g_\mathrm{ds}= g_\mathrm{mb}= 0\)</span>. We then arrive at the small-signal equivalent circuit shown in <a href="#/fig-differential-pair-cm" class="quarto-xref">Figure&nbsp;32</a> (note that we set <span class="math inline">\(V_\mathrm{in,p} = V_\mathrm{in,n} = V_\mathrm{in}\)</span> and <span class="math inline">\(I_\mathrm{out,p} = I_\mathrm{out,n} = I_\mathrm{out}\)</span> under symmetry considerations). As both transistors inject their drain current into the shared tail node, the half circuit sees an effective tail conductance of <span class="math inline">\(g_\mathrm{tail}/2\)</span>.</p>
+<p>Ideally, the tail current source <span class="math inline">\(I_\mathrm{tail}\)</span> in <a href="#/fig-differential-pair" class="quarto-xref">Figure&nbsp;31</a> has an output conductance of <span class="math inline">\(g_\mathrm{tail} = 0\)</span>.</p>
+<p>However, if we assume a realistic tail current source then <span class="math inline">\(g_\mathrm{tail} &gt; 0\)</span>. For analysis we can simply look at a half circuit since the circuit operation is symmetric. In order to simplify the analysis a bit we remove all capacitors from the MOSFET small-signal model and set <span class="math inline">\(g_\mathrm{ds}= g_\mathrm{mb}= 0\)</span>. We then arrive at the small-signal equivalent circuit shown in <a href="#/fig-differential-pair-cm" class="quarto-xref">Figure&nbsp;33</a> (note that we set <span class="math inline">\(V_\mathrm{in,p} = V_\mathrm{in,n} = V_\mathrm{in}\)</span> and <span class="math inline">\(I_\mathrm{out,p} = I_\mathrm{out,n} = I_\mathrm{out}\)</span> under symmetry considerations). As both transistors inject their drain current into the shared tail node, the half circuit sees an effective tail conductance of <span class="math inline">\(g_\mathrm{tail}/2\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -289,7 +296,7 @@ I_\mathrm{out,p} = I_\mathrm{out,n} = I_\mathrm{out} = \frac{I_\mathrm{tail}}{2}
 <h3>Common-Mode Operation of the Diffpair</h3>
 
 <img data-src="diffpair_files/figure-revealjs/fig-differential-pair-cm-output-1.svg" class="r-stretch quarto-figure-center" id="fig-differential-pair-cm"><p class="caption">
-Figure&nbsp;32: Small-signal model of the differential pair half-circuit in common-mode operation.
+Figure&nbsp;33: Small-signal model of the differential pair half-circuit in common-mode operation.
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>Common-Mode Operation of the Diffpair</h3>
@@ -326,7 +333,7 @@ I_\mathrm{out} = \frac{g_\mathrm{m}\cdot g_\mathrm{tail}}{2 g_\mathrm{m}+ g_\mat
 <li>For the typical case that <span class="math inline">\(g_\mathrm{m}\gg g_\mathrm{tail}\)</span> then <span class="math inline">\(I_\mathrm{out} \approx (g_\mathrm{tail}/2) V_\mathrm{in}\)</span>.</li>
 </ol>
 <aside class="notes">
-<p>Note that <a href="#/eq-differential-pair-cm" class="quarto-xref">Equation&nbsp;13</a> is closely related to the general case of a degenerated common-source transistor stage (see <a href="#/fig-common-source-degenerated" class="quarto-xref">Figure&nbsp;33</a>). The effective transconductance <span class="math inline">\(g_\mathrm{m}'\)</span> of a degenerated CS stage is given by</p>
+<p>Note that <a href="#/eq-differential-pair-cm" class="quarto-xref">Equation&nbsp;13</a> is closely related to the general case of a degenerated common-source transistor stage (see <a href="#/fig-common-source-degenerated" class="quarto-xref">Figure&nbsp;34</a>). The effective transconductance <span class="math inline">\(g_\mathrm{m}'\)</span> of a degenerated CS stage is given by</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -363,7 +370,7 @@ g_\mathrm{m}' = \frac{I_\mathrm{out}}{V_\mathrm{in}} = \frac{1}{g_\mathrm{m}^{-1
 <h3>Common-Mode Operation of the Diffpair</h3>
 
 <img data-src="diffpair_files/figure-revealjs/fig-common-source-degenerated-output-1.svg" class="r-stretch quarto-figure-center" id="fig-common-source-degenerated"><p class="caption">
-Figure&nbsp;33: A MOSFET common-source amplifier with resistive degeneration.
+Figure&nbsp;34: A MOSFET common-source amplifier with resistive degeneration.
 </p></section>
 <section id="references" class="slide level3 unnumbered smaller scrollable">
 <h3>References</h3>
