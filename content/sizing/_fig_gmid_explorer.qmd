@@ -31,7 +31,7 @@ limitations under the License.
 #gmx-root .gmx-row input[type=number] { flex: 0 0 5.5em; width: 5.5em; padding: 0.1em 0.3em; }
 /* a fixed height, so the note never moves the panels, whatever the font of book or deck */
 #gmx-root .gmx-note { height: 1.5em; line-height: 1.5; font-size: 0.85em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-#gmx-root .gmx-note, #gmx-root .gmx-warn { color: #b85450; }
+#gmx-root .gmx-note { color: #b85450; }
 #gmx-root .gmx-legend { display: inline-block; padding: 0.1em 0.5em; border-radius: 0.25em; background: white; color: #222; font-size: 0.85em; }
 #gmx-root .gmx-legend svg { vertical-align: middle; margin: 0 0.2em 0 0.6em; }
 #gmx-root .gmx-panels { display: grid; grid-template-columns: 1fr; gap: 0.4em; }
@@ -44,10 +44,8 @@ limitations under the License.
 #gmx-root .gmx-tiles { display: flex; flex-wrap: wrap; gap: 0.3em 1.6em; margin: 0; font-size: 0.9em; }
 #gmx-root .gmx-tiles dt { font-weight: normal; font-size: 0.9em; white-space: nowrap; }
 #gmx-root .gmx-tiles dd { margin: 0; font-weight: bold; font-variant-numeric: tabular-nums; }
-#gmx-root .gmx-tiles small { display: block; font-size: 0.85em; line-height: 1.3; font-weight: normal; }
-#gmx-root .gmx-hide { visibility: hidden; }
 #gmx-root i { font-style: italic; }
-body.quarto-dark #gmx-root .gmx-note, body.quarto-dark #gmx-root .gmx-warn { color: #f08a80; }
+body.quarto-dark #gmx-root .gmx-note { color: #f08a80; }
 body.quarto-dark #gmx-root .gmx-group button[aria-pressed="true"] { background: #93b8e6; border-color: #93b8e6; color: #002b36; }
 body.quarto-dark #gmx-root .gmx-group button:focus-visible { outline-color: #93b8e6; }
 .gmx-explain { font-size: 0.9em; }
@@ -150,13 +148,14 @@ del gmx_data, fence
   const fmtJ = v => p3(v) + "\u2009µA/µm";
   const fmtV = mv => (mv / 1000).toFixed(3) + "\u2009V";
   const q = (l, s) => `<tspan font-style="italic">${l}</tspan><tspan baseline-shift="sub" font-size="75%">${s}</tspan>`;
-  const BLUE = "#2a5d9f", GRAY = "#b4b4b4", RED = "#b85450";
+  const BLUE = "#2a5d9f", GRAY = "#b4b4b4";
   const GMID = "<i>g</i><sub>m</sub>/<i>I</i><sub>D</sub>";
   const PANELS = [
     {k: "ft", name: "Transit frequency fT", title: `Transit frequency ${q("f", "T")}`, log: true, lim: () => [5, 11, 1],
      val: v => v * 1e6, fmt: fmtF, tick: e => ["100 kHz", "1 MHz", "10 MHz", "100 MHz", "1 GHz", "10 GHz", "100 GHz"][e - 5].replace(" ", "\u2009")},
-    {k: "gg", name: "Self-gain gm/gds", title: `Self-gain ${q("g", "m")}/${q("g", "ds")}`, log: false, lim: d => d === "p" ? [0, 200, 50] : [0, 100, 20],
-     val: v => v, fmt: p3, tick: String},
+    // the PMOS self-gain spans 5 to about 2900 over the lengths of the table, so its axis is logarithmic
+    {k: "gg", name: "Self-gain gm/gds", title: `Self-gain ${q("g", "m")}/${q("g", "ds")}`, log: d => d === "p", lim: d => d === "p" ? [0, 4, 1] : [0, 100, 20],
+     val: v => v, fmt: p3, tick: (t, d) => d === "p" ? String(10 ** t) : String(t)},
     {k: "jd", name: "Current density ID/W", title: `Current density ${q("I", "D")}/<tspan font-style="italic">W</tspan> (µA/µm)`, log: true, lim: () => [-3, 3, 1],
      val: v => v, fmt: fmtJ, tick: e => String(10 ** e)},
     {k: "vds", name: "Saturation voltage Vds,sat", title: `Saturation voltage ${q("V", "ds,sat")} (V)`, log: false, lim: () => [0, 0.8, 0.2],
@@ -177,13 +176,13 @@ del gmx_data, fence
 
   function panel(p) {
     const rows = D[st.dev][p.k], [lo, hi, step] = p.lim(st.dev), g = gAt(st.gi), L = D.L[st.li];
-    const ys = v => Y1 - ((p.log ? Math.log10(p.val(v)) : p.val(v)) - lo) / (hi - lo) * (Y1 - Y0);
+    const lg = typeof p.log === "function" ? p.log(st.dev) : p.log;
+    const ys = v => Y1 - ((lg ? Math.log10(p.val(v)) : p.val(v)) - lo) / (hi - lo) * (Y1 - Y0);
     let s = `<defs><clipPath id="gmx-clip-${p.k}"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
-    const bad = p.k === "gg" && st.dev === "p";   // the PMOS section calls this self-gain non-physical
-    s += `<rect width="${W}" height="${H}" fill="white"/>` + text(4, 16, p.title + (bad ? `<tspan fill="${RED}">, not reliable</tspan>` : ""), "start", "#222", 12.5);
+    s += `<rect width="${W}" height="${H}" fill="white"/>` + text(4, 16, p.title, "start", "#222", 12.5);
     for (let t = lo; t <= hi + 1e-9; t += step) {
       const y = Y1 - (t - lo) / (hi - lo) * (Y1 - Y0);
-      s += line(X0, y, X1, y, "#e3e3e3") + text(X0 - 5, y + 4 * FS, p.tick(t), "end", "#333", 11);
+      s += line(X0, y, X1, y, "#e3e3e3") + text(X0 - 5, y + 4 * FS, p.tick(t, st.dev), "end", "#333", 11);
     }
     for (let t = 5; t < G1; t += 5) s += line(xs(t), Y0, xs(t), Y1, "#e3e3e3") + text(xs(t), Y1 + 4 + 11 * FS, String(t), "middle", "#333", 11);
     s += text((X0 + X1) / 2, H - 9 * FS, `${q("g", "m")}/${q("I", "D")} (S/A)`, "middle", "#222", 11.5);
@@ -223,20 +222,16 @@ del gmx_data, fence
     s += y < Y0 ? tri(Y0 + 1, 1) : y > Y1 ? tri(Y1 - 1, -1)
       : `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="${BLUE}" stroke="white" stroke-width="1.5"/>`;
     s += text(xl, yl, val, right ? "start" : "end", BLUE, 12, halo + ` font-weight="bold"`);
-    const label = `${p.name}${bad ? ", not reliable for the PMOS," : ""} against gm/ID of the ${DEV[st.dev]}, one curve per channel length of the table, L = ${L} µm highlighted: ${val} at gm/ID = ${g} S/A`;
+    const label = `${p.name} against gm/ID of the ${DEV[st.dev]}, one curve per channel length of the table, L = ${L} µm highlighted: ${val} at gm/ID = ${g} S/A`;
     const desc = `${p.name} against gm/ID from ${G0} to ${G1} S/A, a gray curve for each channel length of the table, the selected length in blue, a dashed vertical cursor at the chosen gm/ID, and a dot with its value on the blue curve at the cursor, or a triangle at the top or bottom edge for a value outside the axis.`;
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}"><desc>${desc}</desc>${s}</svg>`;
   }
 
   function readout() {
     const d = D[st.dev], v = k => d[k][st.li][st.gi], g = gAt(st.gi);
-    // the line with the NMOS value stays, hidden, for the NMOS as well, so the readout keeps its height
-    const nm = `not reliable, NMOS: ${p3(D.n.gg[st.li][st.gi])}`;
-    const gg = st.dev === "p" ? `<span class="gmx-warn">${p3(v("gg"))}</span><small class="gmx-warn">${nm}</small>`
-      : `${p3(v("gg"))}<small class="gmx-hide" aria-hidden="true">${nm}</small>`;
     const tiles = [
       ["Transit frequency <i>f</i><sub>T</sub>", fmtF(v("ft"))],
-      ["Self-gain <i>g</i><sub>m</sub>/<i>g</i><sub>ds</sub>", gg],
+      ["Self-gain <i>g</i><sub>m</sub>/<i>g</i><sub>ds</sub>", p3(v("gg"))],
       ["Current density <i>I</i><sub>D</sub>/<i>W</i>", fmtJ(v("jd"))],
       ["Gate-source voltage <i>V</i><sub>GS</sub>", fmtV(v("vgs"))],
       ["Saturation voltage <i>V</i><sub>ds,sat</sub>", fmtV(v("vds"))]];
@@ -267,9 +262,8 @@ del gmx_data, fence
     root.querySelector(".gmx-legend").innerHTML = `${sw(BLUE, "", 2.6)}<i>L</i> = ${D.L[st.li]}&thinsp;µm ${sw(GRAY, "", 1.2)}the other lengths of the table ${sw("#555", "4 3", 1.2)}cursor`;
     root.querySelector(".gmx-panels").innerHTML = PANELS.map(panel).join("");
     root.querySelector(".gmx-readout").innerHTML = readout();
-    const gg = p3(v("gg")) + (st.dev === "p" ? ` (not reliable, NMOS ${p3(D.n.gg[st.li][st.gi])})` : "");
     root.querySelector(".gmx-live").textContent = (note ? note.replace(/<[^>]+>/g, "") + " " : "") +
-      `${DEV[st.dev]}, L = ${D.L[st.li]} µm, gm/ID = ${g} S/A: fT ${fmtF(v("ft"))}, gm/gds ${gg}, ID/W ${fmtJ(v("jd"))}, VGS ${fmtV(v("vgs"))}, Vds,sat ${fmtV(v("vds"))}.`;
+      `${DEV[st.dev]}, L = ${D.L[st.li]} µm, gm/ID = ${g} S/A: fT ${fmtF(v("ft"))}, gm/gds ${p3(v("gg"))}, ID/W ${fmtJ(v("jd"))}, VGS ${fmtV(v("vgs"))}, Vds,sat ${fmtV(v("vds"))}.`;
   }
 
   box.addEventListener("click", ev => {
@@ -307,11 +301,11 @@ del gmx_data, fence
 
 ::: {.content-hidden when-format="revealjs"}
 ::: {.gmx-explain}
-Each panel shows one curve per $L$ of the table, the selected $L$ in blue and the others in gray, with the shortest and the longest named at their right end where the names fit. The dot gives the value of the blue curve at the dashed cursor, and a triangle at the top or bottom edge marks a value outside the axis. The readout below the panels lists these values together with $\VGS$. $f_\mathrm{T}$ follows @eq-mosfet-transit-frequency, and the axes of $f_\mathrm{T}$ and $\ID/W$ are logarithmic.
+Each panel shows one curve per $L$ of the table, the selected $L$ in blue and the others in gray, with the shortest and the longest named at their right end where the names fit. The dot gives the value of the blue curve at the dashed cursor, and a triangle at the top or bottom edge marks a value outside the axis. The readout below the panels lists these values together with $\VGS$. $f_\mathrm{T}$ follows @eq-mosfet-transit-frequency, and the axes of $f_\mathrm{T}$, $\ID/W$, and the PMOS self-gain are logarithmic.
 
 $f_\mathrm{T}$, $\gmgds$, $\ID/W$ and $\VGS$ are `pygmid` lookups in `gmid/sg13_lv_nmos.mat` and `gmid/sg13_lv_pmos.mat`, which interpolate with PCHIP along the branch with $\VGS$ above the $\gmid$ peak. $V_\mathrm{ds,sat}$ is not in these files, so it comes from the raw sweeps `gmid/techsweep_sg13_lv_nmos.txt.gz` and `gmid/techsweep_sg13_lv_pmos.txt.gz` with the same interpolation. All values are rounded to three significant digits and the voltages to 1 mV, and the curves are straight lines between the steps of 0.5 S/A.
 
-As in the PMOS plots above, PMOS voltages and currents are positive. The PMOS self-gain reaches non-physical values, and @sec-techsweep-pmos says to use the NMOS value instead. Its panel title marks it as not reliable, its axis ends at 200 as in the PMOS plot, and the readout adds the NMOS value at the same $L$ and $\gmid$.
+As in the PMOS plots above, PMOS voltages and currents are positive. The PMOS self-gain rises from about 5 to almost 3000 over the lengths of the table, so its axis spans 1 to 10000 on a logarithmic scale, where the NMOS axis ends at 100.
 :::
 :::
 :::
