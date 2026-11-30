@@ -150,10 +150,10 @@ $f_\mathrm{T}$ against $\gmid$ for several different $L$. One can see a signific
 
 {{< embed /gmid/techsweep_sg13_plots_lvpmos.ipynb#fig-lvpmos-ft-vs-gmid-vs-l >}}
 
-$\gm / \gds$ versus $\gmid$. Unfortunately, one can see a modelling error for the PMOS in this plot. The self gain $\gm / \gds$ reaches non-physical values, which indicates an issue with the $\gds$ modelling for the PMOS. We can not use these values for our circuit sizing, so we will use the respective NMOS plots also for the PMOS.
+$\gm / \gds$ versus $\gmid$, on a logarithmic axis, since the self gain of a long PMOS reaches several hundred. A long PMOS really has a much higher self gain than a long NMOS in this technology. [IHP's measurements](https://github.com/IHP-GmbH/IHP-Open-PDK/tree/main/ihp-sg13g2/libs.doc/meas/MOS) of the SG13G2 LV devices, which use the same model cards as SG13CMOS5L, show about 500 for the PMOS and about 50 for the NMOS at $W = 10\,\text{µm}$, $L = 10\,\text{µm}$, $\VDS = 0.6\,\text{V}$ and $\gmid \approx 13\,\text{S/A}$. However, the PMOS model overestimates the self gain by a factor of about 1.6 to 2.2 for $L \ge 0.5\,\text{µm}$ in weak and moderate inversion, while short channels and $\gmid$ itself agree with the measurements. For sizing, divide the PMOS $\gm / \gds$ read from this plot or from the lookup tables by about two for $L \ge 0.5\,\text{µm}$ and $\gmid \ge 5\,\text{S/A}$.
 
 ::: {.callout-important title="Beware of Modelling Issues"}
-This example shows how important it is to benchmark the device models when starting to use a new technology. Modelling artifacts like the one shown are quite common, as setting up the device compact models and parametrize them according to measurement data is a very complex task. In any case, just be aware that modelling issues could exist in whatever PDK you are going to use!
+This example shows how important it is to benchmark the device models against measurements when starting to use a new technology. Here, model and measurement do not correspond: the simulated PMOS $\gds$ is only about half of the measured one for $L \ge 0.5\,\text{µm}$, which is reported in [IHP-Open-PDK issue #1400](https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1400). Setting up compact models and fitting their parameters to measurement data is a complex task, so modelling issues like this one are quite common. In any case, be aware that they could exist in whatever PDK you are going to use!
 :::
 
 {{< embed /gmid/techsweep_sg13_plots_lvpmos.ipynb#fig-lvpmos-gmgds-vs-gmid-vs-l >}}
