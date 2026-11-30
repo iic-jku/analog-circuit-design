@@ -513,6 +513,401 @@ T_\mathrm{settle} \approx \frac{5}{2 \pi f_\mathrm{c}} = \frac{5}{2 \pi \cdot 10
 <p>Note that we have optimistically inserted the <em>total</em> supply current budget of <span class="math inline">\(10\,\mu\text{A}\)</span> for <span class="math inline">\(I_\mathrm{tail}\)</span> here; the actual tail current will be smaller, since the bias branch <span class="math inline">\(M_6\)</span> also draws current. This is fine for a first sanity check, as it tells us the slewing contribution is negligible even if the real value turns out several times larger.</p>
 <p>This leaves plenty of margin for additional small-signal settling due to the limited bandwidth, as well as for reducing the supply current.</p>
 <p>This also checks out.</p>
+<p>In <a href="#/fig-basic-ota-slew-explorer" class="quarto-xref">Figure&nbsp;36</a>, you can apply input steps of different size to the buffer and follow the operating point of the differential pair, the branch currents of the OTA, and the output voltage through the transient, to see when the output slews and when it settles exponentially.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>Large-Signal Analysis of the OTA</h3>
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+#slw-root { text-align: left; container-type: inline-size; }
+#slw-root .slw-controls { display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em 5em; gap: 0.3em 0.8em; align-items: center; margin-bottom: 0.5em; font-size: 0.9em; }
+#slw-root .slw-controls label { margin: 0; }
+#slw-root .slw-controls input[type=number] { padding: 0.1em 0.3em; }
+#slw-root .slw-play { padding: 0.1em 0.5em; }
+@container (max-width: 520px) {
+  #slw-root .slw-controls { grid-template-columns: minmax(6em, 1fr) 5.5em 5em; }
+  #slw-root .slw-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
+}
+#slw-root .slw-diagram { overflow-x: auto; }
+#slw-root .slw-diagram svg { display: block; width: 100%; height: auto; min-width: 560px; }
+#slw-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#slw-root .slw-readout { font-size: 0.9em; margin-top: 0.5em; }
+#slw-root .slw-readout table { width: auto; margin-bottom: 0.4em; }
+#slw-root .slw-readout th, #slw-root .slw-readout td { padding: 0.15em 0.6em; }
+#slw-root .slw-readout p { margin: 0; }
+#slw-root .slw-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#slw-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#slw-root i + sub, #slw-root i + sup, #slw-root .slw-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#slw-root .slw-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+/* The row heads of the readout are bold, the symbols in them are not */
+#slw-root th i + sub { font-weight: normal; }
+.reveal #slw-root { font-size: 18px; }
+.reveal #slw-root i { font-style: italic; }
+.reveal #slw-root .slw-diagram svg { min-width: 0; }
+.reveal #slw-root input, .reveal #slw-root button { font-size: 16px; }
+.reveal #slw-root .slw-readout { display: flex; gap: 1.2em; align-items: flex-start; }
+.reveal #slw-root .slw-readout table { font-size: 1em; margin: 0; flex: none; }
+.reveal #slw-root .slw-readout p { flex: 1 1 0; }
+body.quarto-dark #slw-root .slw-play { color: #adb5bd; border-color: #adb5bd; }
+/* the legend below the caption is book only (speaker notes in the deck) */
+.slw-legend { font-size: 0.9em; }
+</style>
+<div id="fig-basic-ota-slew-explorer" class="quarto-float quarto-figure quarto-figure-center">
+<figure class="quarto-float quarto-float-fig">
+<div aria-describedby="fig-basic-ota-slew-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="slw-root">
+<div class="slw-controls"></div>
+<div class="slw-diagram"></div>
+<div class="slw-readout"></div>
+<p class="slw-live visually-hidden" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-ota-slew-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;36: Interactive step response of the voltage buffer of <a href="#/fig-voltage-buffer-ota" class="quarto-xref">Figure&nbsp;34</a> with the 5T-OTA of <a href="#/fig-basic-ota-dcop" class="quarto-xref">Figure&nbsp;35</a>, with <span class="math inline">\(I_\mathrm{tail}\)</span> and <span class="math inline">\(C_\mathrm{load}\)</span> of the <span class="math inline">\(T_\mathrm{slew}\)</span> estimate above and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 10\)</span> of the input pair from <a href="#/sec-basic-ota-sizing" class="quarto-xref">Section&nbsp;8.4</a>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // style and script sit outside the figure div, so the caption number follows the label closely (check_numbers.py)
+  const root = document.getElementById("slw-root");
+  // I_tail and C_load of the T_slew estimate, V_in at the top of the input range, g_m/I_D of M1,2 (sec-basic-ota-sizing)
+  const IT = 10e-6, CL = 50e-15, GMID = 10, VIN = 0.9;
+  const GM = GMID * IT / 2;              // 50 µS at I_D = I_tail/2
+  const VOD = 2 / GMID;                  // square law: g_m/I_D = 2/V_od
+  const BETA = IT / (VOD * VOD);         // I_D = BETA/2 V_od^2
+  const XS = Math.SQRT2 * VOD;           // beyond |V_id| = XS one transistor of the pair is off
+  const TAU = CL / GM, TLIN = TAU * Math.log(100);
+  // I_1 - I_2 of the square-law pair with an ideal tail source, slope sqrt(BETA I_tail) = GM at 0
+  const iout = x => Math.abs(x) >= XS ? Math.sign(x) * IT : BETA / 2 * x * Math.sqrt(4 * IT / BETA - x * x);
+  // RK4 step H, time axis and slider in ns. The slider step is 10 H, so every shown time is a sample.
+  const H = 5e-12, TMAX = 8, TSTEP = 0.05, N = Math.round(TMAX * 1e-9 / H), PER = Math.round(TSTEP * 1e-9 / H);
+  const SPEED = 1.6;                     // ns of the transient per second of Play
+
+  function simulate(dv) {
+    const v = new Float64Array(N + 1), f = u => iout(VIN - u) / CL;
+    v[0] = VIN - dv;
+    for (let i = 0; i < N; i++) {
+      const u = v[i], k1 = f(u), k2 = f(u + H / 2 * k1), k3 = f(u + H / 2 * k2), k4 = f(u + H * k3);
+      v[i + 1] = u + H / 6 * (k1 + 2 * k2 + 2 * k3 + k4);
+    }
+    // time at which V_id has fallen to lvl, interpolated between samples (V_id falls monotonically)
+    const fall = lvl => {
+      for (let i = 0; i < N; i++) {
+        const a = VIN - v[i], b = VIN - v[i + 1];
+        if (b <= lvl) return a <= lvl ? i * H : (i + (a - lvl) / (a - b)) * H;
+      }
+      return Infinity;
+    };
+    return {dv, v, tSlew: dv > XS ? fall(XS) : 0, tSet: fall(0.01 * dv)};
+  }
+
+  // one rounding for every printed number
+  const num = (x, d) => { const r = Math.round(x * 10 ** d) / 10 ** d; return (r < 0 ? "−" : "") + Math.abs(r).toFixed(d); };
+  const U = "\u2009";   // thin space between number and unit
+  const fmV = x => num(x * 1e3, 1), fI = x => num(x * 1e6, 2), fI3 = x => num(x * 1e6, 3), fT = x => num(x * 1e9, 2);
+  // I_out rounded to 0.01 µA. I_1 and I_2 follow from it with 0.001 µA, so I_1 - I_2 = I_out and I_1 + I_2 = I_tail hold as printed.
+  const r10nA = i => Math.round(i * 1e8) / 1e8;
+  const BLUE = "#2f5f9e", ORANGE = "#a35400", GREEN = "#3d7a2b", RED = "#b85450", REDTEXT = "#9e3a36", GRAY = "#5f5f5f", SAND = "#f4e8cf";
+
+  const controls = {
+    dv: {label: `Input step <span class="slw-tm">Δ</span><i>V</i> (V)`, lo: 0.01, hi: 0.9, step: 0.01, d: 2, v: 0.9},
+    t: {label: "Time <i>t</i> after the step (ns)", lo: 0, hi: TMAX, step: TSTEP, d: 2, v: 1.5}
+  };
+  const snap = (c, x) => +(Math.round(Math.min(Math.max(x, c.lo), c.hi) / c.step) * c.step).toFixed(c.d);
+  const cur = {dv: controls.dv.v, t: controls.t.v};
+
+  // SVG helpers
+  const P = pts => pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ");
+  const line = (xa, ya, xb, yb, col, w, dash) =>
+    `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="${w}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const poly = (pts, col, w, dash) =>
+    `<polyline points="${P(pts)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+  const deck = root.closest(".reveal") !== null;
+  const FS = deck ? 1.15 : 1;            // larger SVG text on the slide
+  const text = (x, y, s, anchor, col, size, extra) =>
+    `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || "start"}" fill="${col || "black"}" font-size="${((size || 12) * FS).toFixed(1)}"${extra || ""}>${s}</text>`;
+  const dot = (x, y, r, fill, stroke) => `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${fill}"${stroke ? ` stroke="${stroke}" stroke-width="1.5"` : ""}/>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mr: upright math inside a label, such as the / of a ratio. lab: a label from strings and
+  // [letter, subscript] pairs, an italic letter with an upright lowered subscript, and a string after it back on the baseline.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  function lab(...parts) {
+    let s = "", down = false;
+    for (const p of parts) {
+      if (typeof p === "string") s += down ? `<tspan dy="-3">${p}</tspan>` : p;
+      else s += `<tspan ${TI} font-size="117%"${down ? ` dy="-3"` : ""}>${p[0]}</tspan>` + (p[1] ? `<tspan ${TM} dy="3" font-size="85%">${p[1]}</tspan>` : "");
+      down = typeof p !== "string" && !!p[1];
+    }
+    return s;
+  }
+  const title = (tag, s) => text(8, 16, `<tspan font-weight="bold">${tag}</tspan> ${s}`, "start", "black", 13);
+  const frame = (x0, y0, x1, y1) => `<rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="none" stroke="#8c8c8c" stroke-width="1"/>`;
+  // arrow from (xa, ya) to (xb, yb), as wide as its printed current, none where that is zero
+  function arrow(xa, ya, xb, yb, i, col) {
+    if (Math.abs(i) < 1e-12) return "";
+    const w = Math.max(1, 10 * i / IT), len = Math.hypot(xb - xa, yb - ya), ux = (xb - xa) / len, uy = (yb - ya) / len;
+    const hl = 5 + 0.6 * w, hw = 2 + 0.7 * w, xh = xb - ux * hl, yh = yb - uy * hl;
+    return line(xa, ya, xh, yh, col, w) + `<polygon points="${P([[xb, yb], [xh - uy * hw, yh + ux * hw], [xh + uy * hw, yh - ux * hw]])}" fill="${col}"/>`;
+  }
+
+  // Layout: two rows in the book, one row on a slide of the deck
+  const W = deck ? 1240 : 760, HT = deck ? 296 : 552;
+  const PB = {x: deck ? 392 : 380, y: 0}, PC = deck ? {x: 772, y: 0, w: 468, h: 296} : {x: 0, y: 300, w: 760, h: 252};
+  const A = {X0: 56, X1: 366, Y0: 34, Y1: 248};
+  const ax = x => A.X0 + (x + 1) / 2 * (A.X1 - A.X0), ay = i => A.Y0 + (12e-6 - i) / 24e-6 * (A.Y1 - A.Y0);
+  const C = {X0: 60, X1: PC.w - 14, Y0: 40, Y1: PC.h - 44};
+  const cx = tn => C.X0 + (tn + 0.5) / (TMAX + 0.5) * (C.X1 - C.X0);
+  let vLo = 0, vHi = 1;
+  const cy = v => C.Y1 - (v - vLo) / (vHi - vLo) * (C.Y1 - C.Y0);
+
+  function panelA(s) {
+    let o = title("(a)", "Differential pair with mirror load");
+    o += `<rect x="${A.X0}" y="${A.Y0}" width="${(ax(-XS) - A.X0).toFixed(1)}" height="${A.Y1 - A.Y0}" fill="${SAND}"/>`;
+    o += `<rect x="${ax(XS).toFixed(1)}" y="${A.Y0}" width="${(A.X1 - ax(XS)).toFixed(1)}" height="${A.Y1 - A.Y0}" fill="${SAND}"/>`;
+    o += line(ax(0), A.Y0, ax(0), A.Y1, "#c8c8c8", 1) + line(A.X0, ay(0), A.X1, ay(0), "#c8c8c8", 1) + frame(A.X0, A.Y0, A.X1, A.Y1);
+    for (const x of [-1, -0.5, 0, 0.5, 1]) o += line(ax(x), A.Y1, ax(x), A.Y1 + 4, "black", 1) + text(ax(x), A.Y1 + 17, num(x, x % 1 ? 1 : 0), "middle", "black", 11);
+    for (const i of [-10, -5, 0, 5, 10]) o += line(A.X0 - 4, ay(i * 1e-6), A.X0, ay(i * 1e-6), "black", 1) + text(A.X0 - 7, ay(i * 1e-6) + 4, num(i, 0), "end", "black", 11);
+    o += text((A.X0 + A.X1) / 2, A.Y1 + 34, lab(["V", "id"], ` (V)`), "middle");
+    o += text(16, (A.Y0 + A.Y1) / 2, lab(["I", "out"], ` (µA)`), "middle", "black", 12, ` transform="rotate(-90 16 ${(A.Y0 + A.Y1) / 2})"`);
+    o += text(ax(-0.64), ay(-5e-6), lab(["M", "1"], " off"), "middle", "#4d4d4d") + text(ax(-0.64), ay(-5e-6) + 16, lab(["I", "out"], " = −", ["I", "tail"]), "middle", "#4d4d4d");
+    o += text(ax(0.64), ay(6e-6), lab(["M", "2"], " off"), "middle", "#4d4d4d") + text(ax(0.64), ay(6e-6) + 16, lab(["I", "out"], " = ", ["I", "tail"]), "middle", "#4d4d4d");
+    const xt = 12e-6 / GM;
+    o += line(ax(-xt), ay(-12e-6), ax(xt), ay(12e-6), GRAY, 1.3, "5 4") + text(ax(0.21) - 4, ay(11e-6) + 4, lab(["g", "m"], " ", ["V", "id"]), "end", GRAY);
+    const pts = [];
+    for (let k = 0; k <= 400; k++) { const x = -1 + k / 200; pts.push([ax(x), ay(iout(x))]); }
+    o += poly(pts, GREEN, 2.2) + dot(ax(s.dv), ay(iout(s.dv)), 4.5, "white", "#333333");
+    return o + `<g id="slw-dyn-a"></g>`;
+  }
+
+  // MOSFET with drain and source on the vertical xd from y0 to y0 + 48 and the gate on side dir (+1 right, -1 left)
+  function mos(xd, y0, pmos, dir) {
+    const xc = xd + 12 * dir, xp = xd + 18 * dir, xg = xd + 34 * dir;
+    let o = poly([[xd, y0], [xd, y0 + 12], [xc, y0 + 12]], "black", 1.4) + poly([[xc, y0 + 36], [xd, y0 + 36], [xd, y0 + 48]], "black", 1.4);
+    o += line(xc, y0 + 7, xc, y0 + 41, "black", 2) + line(xp, y0 + 12, xp, y0 + 36, "black", 2) + line(xp, y0 + 24, xg, y0 + 24, "black", 1.4);
+    // arrow on the source lead: out of the channel for the NMOS (bottom), into it for the PMOS (top)
+    const ys = pmos ? y0 + 12 : y0 + 36, xm = (xc + xd) / 2, d = pmos ? dir : -dir;
+    return o + `<polygon points="${P([[xm + 4 * d, ys], [xm - 4 * d, ys - 3.5], [xm - 4 * d, ys + 3.5]])}" fill="black"/>`;
+  }
+  const ground = (x, y) => line(x - 10, y, x + 10, y, "black", 1.4) + line(x - 6, y + 4, x + 6, y + 4, "black", 1.4) + line(x - 2, y + 8, x + 2, y + 8, "black", 1.4);
+  const XL = 112, XR = 232, XC = 172, XO = 340, YV = 32, YN = 108, YM = 136, YT = 210;
+
+  function panelB() {
+    let o = title("(b)", "Branch currents of the OTA");
+    o += line(XL - 30, YV, XR + 30, YV, "black", 3) + text(XL - 36, YV + 4, lab(["V", "DD"]), "end");
+    o += mos(XL, YV, true, 1) + mos(XR, YV, true, -1) + line(XL + 34, YV + 24, XR - 34, YV + 24, "black", 1.4);
+    o += poly([[XC, YV + 24], [XC, YN], [XL, YN]], "black", 1.4) + line(XL, YV + 48, XL, YM, "black", 1.4) + line(XR, YV + 48, XR, YM, "black", 1.4);
+    o += mos(XL, YM, false, -1) + mos(XR, YM, false, 1);
+    o += poly([[XL, YM + 48], [XL, YT], [XR, YT], [XR, YM + 48]], "black", 1.4) + mos(XC, YT, false, -1) + ground(XC, YT + 48);
+    o += poly([[XC - 34, YT + 24], [XC - 50, YT + 24]], "black", 1.4) + dot(XC - 53, YT + 24, 3, "white", "black") + text(XC - 59, YT + 28, "from " + lab(["M", "6"]), "end");
+    o += poly([[XR, YN], [XO, YN], [XO, YM + 60]], "black", 1.4) + line(XR + 34, YM + 24, XO, YM + 24, "black", 1.4);
+    o += line(XO - 12, YM + 60, XO + 12, YM + 60, "black", 2) + line(XO - 12, YM + 68, XO + 12, YM + 68, "black", 2) + line(XO, YM + 68, XO, YT + 48, "black", 1.4) + ground(XO, YT + 48);
+    o += text(XO - 18, YM + 68, lab(["C", "load"]), "end");
+    o += line(XL - 34, YM + 24, XL - 52, YM + 24, "black", 1.4) + dot(XL - 55, YM + 24, 3, "white", "black");
+    o += text(XL - 55, YM + 12, lab(["V", "in"]), "middle") + text(XL - 55, YM + 42, fmV(VIN) + U + "mV", "middle");
+    for (const [x, y] of [[XL, YN], [XR, YN], [XC, YV + 24], [XC, YT], [XO, YM + 24]]) o += dot(x, y, 3, "black");
+    o += text(XL - 6, YV + 28, lab(["M", "3"]), "end") + text(XR + 6, YV + 28, lab(["M", "4"])) + text(XL + 6, YM + 28, lab(["M", "1"]));
+    o += text(XR - 6, YM + 28, lab(["M", "2"]), "end") + text(XC + 6, YT + 28, lab(["M", "5"]));
+    o += arrow(XC + 42, YT + 6, XC + 42, YT + 42, IT, GRAY) + text(XC + 56, YT + 30, lab(["I", "tail"], ` = ${fI3(IT)}${U}µA`), "start", GRAY);
+    return `<g transform="translate(${PB.x},${PB.y})">${o}<g id="slw-dyn-b"></g></g>`;
+  }
+
+  function ticks(lo, hi) {
+    const raw = (hi - lo) / 6, p = 10 ** Math.floor(Math.log10(raw));
+    const st = [1, 2, 5, 10].map(m => m * p).find(x => x >= raw - 1e-12), d = Math.max(0, -Math.floor(Math.log10(st) + 1e-9));
+    const out = [];
+    for (let k = Math.ceil(lo / st - 1e-9); k * st <= hi + 1e-12; k++) out.push(k * st);
+    return {out, d};
+  }
+
+  function panelC(s) {
+    const vs = VIN - s.dv;
+    vLo = vs - 0.08 * s.dv; vHi = VIN + 0.08 * s.dv;
+    let o = title("(c)", "Output voltage after the input step");
+    if (s.tSlew > 0) {
+      o += `<rect x="${cx(0).toFixed(1)}" y="${C.Y0}" width="${(cx(s.tSlew * 1e9) - cx(0)).toFixed(1)}" height="${C.Y1 - C.Y0}" fill="${SAND}"/>`;
+    }
+    o += frame(C.X0, C.Y0, C.X1, C.Y1);
+    for (let k = 0; k <= TMAX; k++) o += line(cx(k), C.Y1, cx(k), C.Y1 + 4, "black", 1) + text(cx(k), C.Y1 + 17, String(k), "middle", "black", 11);
+    const tk = ticks(vLo, vHi);
+    for (const v of tk.out) o += line(C.X0 - 4, cy(v), C.X0, cy(v), "black", 1) + text(C.X0 - 7, cy(v) + 4, num(v, tk.d), "end", "black", 11);
+    o += text((C.X0 + C.X1) / 2, C.Y1 + 34, lab(["t"], " (ns)"), "middle");
+    o += text(14, (C.Y0 + C.Y1) / 2, "voltage (V)", "middle", "black", 12, ` transform="rotate(-90 14 ${(C.Y0 + C.Y1) / 2})"`);
+    const lin = [[cx(-0.5), cy(vs)], [cx(0), cy(vs)]], out = lin.slice();
+    for (let i = 0; i <= N; i += 4) {
+      const tn = i * H * 1e9;
+      lin.push([cx(tn), cy(VIN - s.dv * Math.exp(-i * H / TAU))]);
+      out.push([cx(tn), cy(s.v[i])]);
+    }
+    o += poly([[cx(-0.5), cy(vs)], [cx(0), cy(vs)], [cx(0), cy(VIN)], [cx(TMAX), cy(VIN)]], "#8c8c8c", 1.6);
+    o += poly(lin, "#4d4d4d", 1.5, "6 4");
+    if (s.tSlew > 0) o += line(cx(0), cy(vs), cx(CL * s.dv / IT * 1e9), cy(VIN), GREEN, 1.6, "2 3");
+    o += poly(out, "black", 2.2);
+    // triangles at the 1 % settling times of the table, in the colors of V_out and of linear settling
+    const tri = (x, y, col) => `<polygon points="${P([[x, y - 7], [x - 4, y], [x + 4, y]])}" fill="${col}"/>`;
+    o += tri(cx(TLIN * 1e9), C.Y1, "#4d4d4d") + tri(cx(s.tSet * 1e9), C.Y1, "black");
+    // legend in the lower right, where every curve has settled close to V_in, drawn over the time cursor
+    const items = [["#8c8c8c", 1.6, "", lab(["V", "in"])], ["black", 2.2, "", lab(["V", "out"])], ["#4d4d4d", 1.5, "6 4", "linear settling"]];
+    if (s.tSlew > 0) items.push([GREEN, 1.6, "2 3", lab("slope ", ["I", "tail"], mr("/"), ["C", "load"])], [SAND, 0, "", "slewing"]);
+    items.push([RED, 1.5, "", "time cursor"], ["tri", 0, "", `settled within 1${U}%`]);
+    const rh = 16 * FS, lw = 170 * FS, lx = C.X1 - lw - 6, ly = C.Y1 - 12 - rh * items.length;
+    let lg = `<rect x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${lw.toFixed(1)}" height="${(rh * items.length + 4).toFixed(1)}" fill="white" stroke="#c8c8c8"/>`;
+    items.forEach(([col, w, dash, s2], k) => {
+      const y = ly + rh - 3 + rh * k;
+      lg += col === "tri" ? tri(lx + 15, y, "black") + tri(lx + 29, y, "#4d4d4d")
+        : w ? line(lx + 8, y - 4, lx + 36, y - 4, col, w, dash) : `<rect x="${lx + 8}" y="${(y - 10).toFixed(1)}" width="28" height="12" fill="${col}"/>`;
+      lg += text(lx + 44, y, s2);
+    });
+    return `<g transform="translate(${PC.x},${PC.y})">${o}<g id="slw-dyn-c"></g>${lg}</g>`;
+  }
+
+  const desc = "Three panels. Panel a plots the output current of the differential pair with its current-mirror load against the differential input voltage, " +
+    "with the tangent at the origin, shaded regions where one transistor of the pair is off, an open circle at the operating point right after the step, and a red dot at the operating point at the present time. " +
+    "Panel b shows the five-transistor OTA connected as a voltage buffer with its load capacitor, with arrows whose widths show the drain current of M1 and M3, its copy in M4, the drain current of M2, the output current, and the tail current. " +
+    "Panel c plots the output voltage against time after the input step, with the input, the exponential of linear settling, the slew-rate ramp, a shaded slewing interval, triangles at the two 1 % settling times, and a red cursor at the present time.";
+  const diagram = root.querySelector(".slw-diagram"), readoutEl = root.querySelector(".slw-readout"), live = root.querySelector(".slw-live");
+  let sim, svg, dA, dB, dC;
+
+  function rebuild() {
+    sim = simulate(cur.dv);
+    diagram.innerHTML = `<svg viewBox="0 0 ${W} ${HT}" role="img" style="max-width: ${W}px;"><desc>${desc}</desc>` +
+      `<rect x="0" y="0" width="${W}" height="${HT}" fill="white"/>${panelA(sim)}${panelB()}${panelC(sim)}</svg>`;
+    svg = diagram.querySelector("svg");
+    [dA, dB, dC] = ["a", "b", "c"].map(k => root.querySelector("#slw-dyn-" + k));
+    readoutEl.innerHTML = readout(sim);
+  }
+
+  // the state at time tn (ns) and the parts of the drawing that move with it
+  function moment(tn) {
+    const vout = sim.v[Math.round(tn / TSTEP) * PER], x = VIN - vout, io = r10nA(iout(x));
+    const st = {tn, vout, io, i1: (IT + io) / 2, i2: (IT - io) / 2};
+    dA.innerHTML = dot(ax(x), ay(iout(x)), 5, RED) +
+      text(A.X0 + 6, A.Y0 + 15, lab(["V", "id"], ` = ${fmV(x)}${U}mV`), "start", REDTEXT) + text(A.X0 + 6, A.Y0 + 31, lab(["I", "out"], ` = ${fI(io)}${U}µA`), "start", REDTEXT);
+    dB.innerHTML = arrow(XL - 11, YV + 50, XL - 11, YN - 4, st.i1, BLUE) + text(XL - 24, YN - 10, lab(["I", "1"], ` = ${fI3(st.i1)}${U}µA`), "end", BLUE) +
+      arrow(XR - 11, YV + 50, XR - 11, YN - 4, st.i1, BLUE) + text(XR - 24, YN - 10, lab(["I", "1"]), "end", BLUE) +
+      arrow(XR - 11, YN + 4, XR - 11, YM - 2, st.i2, ORANGE) + text(XR - 24, YN + 20, lab(["I", "2"], ` = ${fI3(st.i2)}${U}µA`), "end", ORANGE) +
+      arrow(XR + 20, YN + 11, XO - 12, YN + 11, io, GREEN) + text(XO - 4, YN + 32, lab(["I", "out"], ` = ${fI(io)}${U}µA`), "end", GREEN) +
+      text(XR + 10, YN - 8, lab(["V", "out"], ` = ${fmV(vout)}${U}mV`), "start");
+    const xc = cx(tn);
+    dC.innerHTML = line(xc, C.Y0, xc, C.Y1, RED, 1.5) + dot(xc, cy(vout), 4.5, RED) +
+      text(Math.min(Math.max(xc, C.X0 + 34), C.X1 - 34), C.Y0 - 6, lab(["t"], ` = ${num(tn, 2)}${U}ns`), "middle", REDTEXT);
+    svg.setAttribute("aria-label", `Step of ${num(cur.dv, 2)} V at t = ${num(tn, 2)} ns: output ${fmV(vout)} mV, differential input ${fmV(x)} mV, ` +
+      `I1 ${fI3(st.i1)} µA, I2 ${fI3(st.i2)} µA, Iout ${fI(io)} µA`);
+    return st;
+  }
+
+  function readout(s) {
+    const row = (h, a, b) => `<tr><th scope="row">${h}</th><td>${a}</td><td>${b}</td></tr>`;
+    // tm: upright math (Δ, digits, operators and parentheses inside a symbol)
+    const sub = (l, x) => `<i>${l}</i><sub>${x}</sub>`, tm = s => `<span class="slw-tm">${s}</span>`, dV = `${tm("Δ")}<i>V</i>`;
+    return `<table class="table table-sm"><thead><tr><th></th><th>This step</th><th>Linear settling</th></tr></thead><tbody>` +
+      row(`Slewing, ${sub("V", "id")} &gt; ${tm("√2")}&thinsp;${sub("V", "od")} = ${fmV(XS)}${U}mV`, `${fT(s.tSlew)}${U}ns`, "none") +
+      row(`Settled within 1${U}% of the step`, `${fT(s.tSet)}${U}ns`, `${fT(TLIN)}${U}ns`) +
+      row("Output current right after the step", `${fI(iout(s.dv))}${U}µA`, `${sub("g", "m")}&thinsp;${dV} = ${fI(GM * s.dv)}${U}µA`) +
+      `</tbody></table><p>` +
+      (s.tSlew > 0 ? `The estimate ${sub("C", "load")}&thinsp;${dV}${tm("/")}${sub("I", "tail")} of the text gives ${fT(CL * s.dv / IT)}${U}ns. ` : "") +
+      `Fixed values: ${sub("I", "tail")} = ${num(IT * 1e6, 0)}${U}µA, ${sub("C", "load")} = ${num(CL * 1e15, 0)}${U}fF, ${sub("g", "m")}${tm("/")}${sub("I", "D")} = ${GMID}${U}V<sup>−1</sup>, ` +
+      `so ${sub("g", "m")} = ${num(GM * 1e6, 0)}${U}µS, ${sub("V", "od")} = ${num(VOD, 1)}${U}V, <i>τ</i> = ${sub("C", "load")}${tm("/")}${sub("g", "m")} = ${fT(TAU)}${U}ns, ` +
+      `${sub("f", "c")} = ${sub("g", "m")}${tm("/(2")}<i>π</i>&thinsp;${sub("C", "load")}${tm(")")} = ${num(GM / (2 * Math.PI * CL) / 1e6, 0)}${U}MHz, and the slew rate ${sub("I", "tail")}${tm("/")}${sub("C", "load")} = ${num(IT / CL / 1e9, 2)}${U}V/ns. ` +
+      `This ${sub("f", "c")} lies far above the 10${U}MHz minimum bandwidth that ${sub("T", "settle")} = 0.08${U}µs in the text assumes, so the exponential settling here is much shorter` +
+      (s.tSlew > 0 ? `, while the slewing time is that of the text.</p>` : `.</p>`);
+  }
+
+  function announce(st) {
+    live.textContent = `Step of ${num(cur.dv, 2)} V: slewing for ${fT(sim.tSlew)} ns, settled within 1 % after ${fT(sim.tSet)} ns, linear settling after ${fT(TLIN)} ns. ` +
+      `At ${num(st.tn, 2)} ns: output ${fmV(st.vout)} mV, I1 ${fI3(st.i1)} µA, I2 ${fI3(st.i2)} µA, Iout ${fI(st.io)} µA.`;
+  }
+
+  // The range inputs hold the values, each number input mirrors its range input.
+  const box = root.querySelector(".slw-controls");
+  box.innerHTML = Object.entries(controls).map(([k, c]) =>
+    `<label for="slw-${k}">${c.label}</label>` +
+    `<input type="range" class="form-range" id="slw-${k}" data-k="${k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v}">` +
+    `<input type="number" class="form-control form-control-sm" data-k="${k}" min="${c.lo}" max="${c.hi}" step="${c.step}" value="${c.v.toFixed(c.d)}" aria-label="${c.label.replace(/<[^>]+>/g, "")}">` +
+    (k === "t" ? `<button type="button" class="btn btn-sm btn-outline-secondary slw-play" aria-pressed="false">Play</button>` : "<span></span>")).join("");
+  const play = box.querySelector(".slw-play");
+
+  function setTime(tn) {
+    cur.t = tn;
+    for (const el of box.querySelectorAll(`input[data-k="t"]`)) el.value = tn.toFixed(2);
+    return moment(tn);
+  }
+  box.addEventListener("input", ev => {
+    const el = ev.target, k = el.dataset.k, x = parseFloat(el.value);
+    if (!k || !Number.isFinite(x)) return;
+    stopPlay();
+    const c = controls[k], v = snap(c, x);
+    for (const o of box.querySelectorAll(`input[data-k="${k}"]`)) if (o !== el) o.value = v.toFixed(c.d);
+    cur[k] = v;
+    if (k === "dv") rebuild();
+    announce(moment(cur.t));
+  });
+  box.addEventListener("change", ev => {
+    const el = ev.target;
+    if (el.type === "number") el.value = cur[el.dataset.k].toFixed(controls[el.dataset.k].d);
+  });
+
+  // Play runs the time cursor to the end, from the start if it is there already
+  let raf = 0, last = 0, tc = 0;
+  function stopPlay() {
+    if (raf) cancelAnimationFrame(raf);
+    raf = 0;
+    play.textContent = "Play";
+    play.setAttribute("aria-pressed", "false");
+  }
+  function advance(ts) {
+    tc = Math.min(TMAX, tc + Math.max(0, ts - last) / 1000 * SPEED);
+    last = ts;
+    const tn = snap(controls.t, tc), st = tn !== cur.t ? setTime(tn) : null;
+    if (tc >= TMAX) { stopPlay(); announce(st || moment(cur.t)); return; }
+    raf = requestAnimationFrame(advance);
+  }
+  play.addEventListener("click", () => {
+    if (raf) { stopPlay(); announce(moment(cur.t)); return; }
+    tc = cur.t >= TMAX ? 0 : cur.t;
+    setTime(tc);
+    play.textContent = "Pause";
+    play.setAttribute("aria-pressed", "true");
+    last = performance.now();
+    raf = requestAnimationFrame(advance);
+  });
+
+  // Keys that reveal.js uses stay with the inputs, which handle them, and Space stays with Play
+  const NAV = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "];
+  root.addEventListener("keydown", ev => {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if ((ev.target.tagName === "INPUT" && NAV.includes(ev.key)) || (ev.target === play && ev.key === " ")) ev.stopPropagation();
+  });
+
+  rebuild();
+  announce(moment(cur.t));
+})();
+</script>
+<aside class="notes">
+<div class="slw-legend">
+<p>At <span class="math inline">\(t = 0\)</span>, the input steps to <span class="math inline">\(V_\mathrm{in} = 0.9\,\text{V}\)</span>, the top of the input range in <a href="#/tbl-voltage-buffer-spec" class="quarto-xref">Table&nbsp;2</a>, while <span class="math inline">\(C_\mathrm{load}\)</span> still holds <span class="math inline">\(0.9\,\text{V} - \Delta V\)</span>. Steps up to <span class="math inline">\(0.2\,\text{V}\)</span> start inside the input range, and <span class="math inline">\(\Delta V = 0.9\,\text{V}\)</span> is the turn-on of the <span class="math inline">\(T_\mathrm{slew}\)</span> estimate. With <span class="math inline">\(I_\mathrm{tail}\)</span> and <span class="math inline">\(C_\mathrm{load}\)</span> of that estimate and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 10\)</span>, the pair reaches <span class="math inline">\(f_\mathrm{c} = g_\mathrm{m}/(2 \pi C_\mathrm{load}) \approx 159\,\text{MHz}\)</span> (see <a href="#/eq-simple-ota-ug" class="quarto-xref">Equation&nbsp;20</a>, the unity-gain frequency of the OTA). <a href="#/tbl-voltage-buffer-spec" class="quarto-xref">Table&nbsp;2</a> asks for a bandwidth above <span class="math inline">\(10\,\text{MHz}\)</span>, and the <span class="math inline">\(T_\mathrm{settle}\)</span> estimate uses that minimum, so the exponential settling here is much shorter, while the slewing time is that of the text.</p>
+<p>The red dot in panel (a), the arrows and labels in panel (b), and the cursor in panel (c) show the state at the present time. Panel (a) shows the output current <span class="math inline">\(I_\mathrm{out} = I_1 - I_2\)</span> of the differential pair with its mirror load (green) against <span class="math inline">\(V_\mathrm{id} = V_\mathrm{in} - V_\mathrm{out}\)</span>, with the tangent <span class="math inline">\(g_\mathrm{m}V_\mathrm{id}\)</span> (dashed). In the shaded regions, beyond <span class="math inline">\(|V_\mathrm{id}| = \sqrt{2}\, V_\mathrm{od}\)</span>, the transistor named there is off. The open circle marks the operating point right after the step. In panel (b), each arrow is as wide as its current: <span class="math inline">\(I_1\)</span> (blue) through <span class="math inline">\(M_3\)</span> and <span class="math inline">\(M_1\)</span> and its copy in <span class="math inline">\(M_4\)</span>, <span class="math inline">\(I_2\)</span> (orange) through <span class="math inline">\(M_2\)</span>, <span class="math inline">\(I_\mathrm{out}\)</span> (green) into <span class="math inline">\(C_\mathrm{load}\)</span>, and <span class="math inline">\(I_\mathrm{tail}\)</span> (gray). <span class="math inline">\(I_1\)</span> and <span class="math inline">\(I_2\)</span> follow from the rounded <span class="math inline">\(I_\mathrm{out}\)</span> as <span class="math inline">\((I_\mathrm{tail} \pm I_\mathrm{out})/2\)</span>. The bias circuit of <span class="math inline">\(M_5\)</span> is not drawn. To see why the whole bias current reaches the output during slewing, look at this panel for a large step. Panel (c) shows <span class="math inline">\(V_\mathrm{out}\)</span> (black) after the input step (gray) and the exponential <span class="math inline">\(V_\mathrm{in} - \Delta V e^{-t/\tau}\)</span> of linear settling (dashed), with triangles at the <span class="math inline">\(1\,\%\)</span> settling times of the table (black for this step, gray for linear settling). For linear settling, this time is <span class="math inline">\(\tau \ln 100 \approx 4.6\,\tau\)</span>, which the text rounds to <span class="math inline">\(5 \tau\)</span>. Only a step that slews, <span class="math inline">\(\Delta V \geq 0.29\,\text{V}\)</span>, gets the shading for the time in which the output slews, the dotted line that rises with <span class="math inline">\(I_\mathrm{tail}/C_\mathrm{load}\)</span> until <span class="math inline">\(C_\mathrm{load} \Delta V / I_\mathrm{tail}\)</span>, and the readout of this <span class="math inline">\(T_\mathrm{slew}\)</span> estimate.</p>
+<p>The figure integrates <span class="math inline">\(C_\mathrm{load}\, dV_\mathrm{out}/dt = I_\mathrm{out}(V_\mathrm{in} - V_\mathrm{out})\)</span> numerically for the square-law pair <span class="math inline">\(I_1 - I_2 = \frac{\beta}{2} V_\mathrm{id} \sqrt{4 I_\mathrm{tail}/\beta - V_\mathrm{id}^2}\)</span> with <span class="math inline">\(\beta = 2 I_\mathrm{D}/ V_\mathrm{od}^2\)</span>, whose slope at <span class="math inline">\(V_\mathrm{id} = 0\)</span> is <span class="math inline">\(g_\mathrm{m}\)</span>. Current sources and mirror are ideal, and output conductances, the body effect, and all capacitances but <span class="math inline">\(C_\mathrm{load}\)</span> are neglected, so <span class="math inline">\(V_\mathrm{out}\)</span> settles to <span class="math inline">\(V_\mathrm{in}\)</span> exactly. <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 10\)</span> at <span class="math inline">\(I_\mathrm{D}= I_\mathrm{tail}/2 = 5\,\mu\text{A}\)</span> gives <span class="math inline">\(g_\mathrm{m}= 50\,\mu\text{S}\)</span> and <span class="math inline">\(V_\mathrm{od} = 2/(g_\mathrm{m}/I_\mathrm{D}) = 0.2\,\text{V}\)</span> with <a href="../aicd.html#eq-mosfet-gmid-stronginversion">Equation&nbsp;4</a>. Since <span class="math inline">\(I_\mathrm{tail}/g_\mathrm{m}= V_\mathrm{od}\)</span> in the square law, the shape of the curves depends on <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> alone, and a smaller <span class="math inline">\(I_\mathrm{tail}\)</span> only stretches the time axis.</p>
+</div>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -620,7 +1015,7 @@ T_\mathrm{settle} \approx \frac{5}{2 \pi f_\mathrm{c}} = \frac{5}{2 \pi \cdot 10
 <li>The drain capacitance of <span class="math inline">\(M_2\)</span> and <span class="math inline">\(M_4\)</span>, as well as the gate capacitance of <span class="math inline">\(M_2\)</span>, we could add to the load capacitance <span class="math inline">\(C_\mathrm{load}\)</span> (see <a href="#/fig-basic-ota-dcop" class="quarto-xref">Figure&nbsp;35</a>). Do not dismiss this as a second-order correction: with the small <span class="math inline">\(C_\mathrm{load} = 50\,\text{fF}\)</span> specified here, the sizing procedure will show that these device parasitics contribute roughly as much again as the specified load itself, so they effectively halve the achievable bandwidth if ignored.</li>
 </ul>
 <aside class="notes">
-<p>The resulting small-signal equivalent circuit is shown in <a href="#/fig-basic-ota-small-signal" class="quarto-xref">Figure&nbsp;36</a>.</p>
+<p>The resulting small-signal equivalent circuit is shown in <a href="#/fig-basic-ota-small-signal" class="quarto-xref">Figure&nbsp;37</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -653,7 +1048,7 @@ T_\mathrm{settle} \approx \frac{5}{2 \pi f_\mathrm{c}} = \frac{5}{2 \pi \cdot 10
 <h3>OTA Small-Signal Transfer Function</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-basic-ota-small-signal-output-1.svg" class="r-stretch quarto-figure-center" id="fig-basic-ota-small-signal"><p class="caption">
-Figure&nbsp;36: 5-transistor OTA open-loop small-signal model.
+Figure&nbsp;37: 5-transistor OTA open-loop small-signal model.
 </p><aside class="notes">
 5-transistor OTA open-loop small-signal model. For the closed-loop model, the input voltage <span class="math inline">\(V_\mathrm{in,n}\)</span> is connected to the output voltage <span class="math inline">\(V_\mathrm{out}\)</span>. Note that the blue current source can be replaced by a conductance of <span class="math inline">\(g_\mathrm{m3,4}\)</span>.
 <style type="text/css">
@@ -672,9 +1067,9 @@ Figure&nbsp;36: 5-transistor OTA open-loop small-signal model.
 <h3>OTA Small-Signal Transfer Function</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-basic-ota-small-signal-simplified-output-1.svg" class="r-stretch quarto-figure-center" id="fig-basic-ota-small-signal-simplified"><p class="caption">
-Figure&nbsp;37: 5-transistor OTA small-signal model with further simplifications.
+Figure&nbsp;38: 5-transistor OTA small-signal model with further simplifications.
 </p><aside class="notes">
-<p>We can further simplify <a href="#/fig-basic-ota-small-signal" class="quarto-xref">Figure&nbsp;36</a> by realizing that we operate the circuit purely differential and thus the tail point of <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span> can be treated like a virtual ground, we thus short <span class="math inline">\(g_\mathrm{ds5}\)</span>. Therefore, we can move <span class="math inline">\(g_\mathrm{ds2} + g_\mathrm{ds4}\)</span> in parallel to <span class="math inline">\(C_\mathrm{load}\)</span>. The current source <span class="math inline">\(g_\mathrm{m3,4} V_\mathrm{gs3}\)</span> is replaced with the equivalent conductance <span class="math inline">\(g_\mathrm{m3,4}\)</span>. All the previous steps result in the further simplified equivalent circuit shown in <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;37</a>.</p>
+<p>We can further simplify <a href="#/fig-basic-ota-small-signal" class="quarto-xref">Figure&nbsp;37</a> by realizing that we operate the circuit purely differential and thus the tail point of <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span> can be treated like a virtual ground, we thus short <span class="math inline">\(g_\mathrm{ds5}\)</span>. Therefore, we can move <span class="math inline">\(g_\mathrm{ds2} + g_\mathrm{ds4}\)</span> in parallel to <span class="math inline">\(C_\mathrm{load}\)</span>. The current source <span class="math inline">\(g_\mathrm{m3,4} V_\mathrm{gs3}\)</span> is replaced with the equivalent conductance <span class="math inline">\(g_\mathrm{m3,4}\)</span>. All the previous steps result in the further simplified equivalent circuit shown in <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;38</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -696,7 +1091,7 @@ Figure&nbsp;37: 5-transistor OTA small-signal model with further simplifications
 V_\mathrm{gs3} = -g_\mathrm{m1,2} \frac{V_\mathrm{in}}{2} \frac{1}{g_\mathrm{m3,4} + 2 \cdot s C_\mathrm{gs3,4}}.
   \tag{16}\]</span></span></p>
 <aside class="notes">
-<p>In the simplified circuit model in <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;37</a>, we can see that we have two poles in the circuit, one at the gate node of <span class="math inline">\(M_{3,4}\)</span> and one at the output.</p>
+<p>In the simplified circuit model in <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;38</a>, we can see that we have two poles in the circuit, one at the gate node of <span class="math inline">\(M_{3,4}\)</span> and one at the output.</p>
 <p>We further realize that</p>
 <p>By combining <a href="#/eq-simple-ota-eq1" class="quarto-xref">Equation&nbsp;15</a> and <a href="#/eq-simple-ota-eq2" class="quarto-xref">Equation&nbsp;16</a> and after a bit of algebraic manipulation we arrive at</p>
 <style type="text/css">
@@ -822,7 +1217,7 @@ s_\mathrm{zd} = -\frac{g_\mathrm{m3,4}}{C_\mathrm{gs3,4}}
 <section id="ota-noise" class="slide level3" data-number="8.3.2">
 <h3><span class="header-section-number">8.3.2</span> OTA Noise</h3>
 <aside class="notes">
-<p>For the noise analysis we ignore the pole-zero doublet due to <span class="math inline">\(C_\mathrm{gs3,4}\)</span> (we assume minor impact due to this, hence we set <span class="math inline">\(C_\mathrm{gs3,4} = 0\)</span>) and just consider the dominant pole given by <a href="#/eq-basic-ota-dominant-pole" class="quarto-xref">Equation&nbsp;22</a> due to the load capacitance. For the noise analysis at the output we set the positive input signal to ground and connect the output to the negative input, and thus starting from <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;37</a> we arrive at the adapted small-signal circuit shown in <a href="#/fig-basic-ota-small-signal-noise" class="quarto-xref">Figure&nbsp;38</a>.</p>
+<p>For the noise analysis we ignore the pole-zero doublet due to <span class="math inline">\(C_\mathrm{gs3,4}\)</span> (we assume minor impact due to this, hence we set <span class="math inline">\(C_\mathrm{gs3,4} = 0\)</span>) and just consider the dominant pole given by <a href="#/eq-basic-ota-dominant-pole" class="quarto-xref">Equation&nbsp;22</a> due to the load capacitance. For the noise analysis at the output we set the positive input signal to ground and connect the output to the negative input, and thus starting from <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;38</a> we arrive at the adapted small-signal circuit shown in <a href="#/fig-basic-ota-small-signal-noise" class="quarto-xref">Figure&nbsp;39</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -839,15 +1234,15 @@ s_\mathrm{zd} = -\frac{g_\mathrm{m3,4}}{C_\mathrm{gs3,4}}
 <h3>OTA Noise</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-basic-ota-small-signal-noise-output-1.svg" class="r-stretch quarto-figure-center" id="fig-basic-ota-small-signal-noise"><p class="caption">
-Figure&nbsp;38: 5-transistor OTA small-signal model for noise calculation (added noise sources shown in blue).
+Figure&nbsp;39: 5-transistor OTA small-signal model for noise calculation (added noise sources shown in blue).
 </p></section>
 <section class="slide level3 unnumbered">
 <h3>OTA Noise</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-basic-ota-small-signal-noise-simplified-output-1.svg" class="r-stretch quarto-figure-center" id="fig-basic-ota-small-signal-noise-simplified"><p class="caption">
-Figure&nbsp;39: 5-transistor OTA simplified small-signal model for noise calculation.
+Figure&nbsp;40: 5-transistor OTA simplified small-signal model for noise calculation.
 </p><aside class="notes">
-<p>For symmetry reasons we can set <span class="math inline">\(\overline{I_\mathrm{n1,2}^2} = \overline{I_\mathrm{n1}^2} = \overline{I_\mathrm{n2}^2}\)</span> and <span class="math inline">\(\overline{I_\mathrm{n3,4}^2} = \overline{I_\mathrm{n3}^2} = \overline{I_\mathrm{n4}^2}\)</span>. We see that we can replace the current source <span class="math inline">\(g_\mathrm{m1,2} V_\mathrm{gs2}\)</span> with its equivalent conductance of <span class="math inline">\(g_\mathrm{m1,2}\)</span>, and this conductance is in parallel to <span class="math inline">\(g_\mathrm{ds2} + g_\mathrm{ds4}\)</span>, hence <span class="math inline">\(g_\mathrm{m1,2} + g_\mathrm{ds2} + g_\mathrm{ds4} \approx g_\mathrm{m1,2}\)</span>. The resulting simplified small-signal noise equivalent circuit is shown in <a href="#/fig-basic-ota-small-signal-noise-simplified" class="quarto-xref">Figure&nbsp;39</a>.</p>
+<p>For symmetry reasons we can set <span class="math inline">\(\overline{I_\mathrm{n1,2}^2} = \overline{I_\mathrm{n1}^2} = \overline{I_\mathrm{n2}^2}\)</span> and <span class="math inline">\(\overline{I_\mathrm{n3,4}^2} = \overline{I_\mathrm{n3}^2} = \overline{I_\mathrm{n4}^2}\)</span>. We see that we can replace the current source <span class="math inline">\(g_\mathrm{m1,2} V_\mathrm{gs2}\)</span> with its equivalent conductance of <span class="math inline">\(g_\mathrm{m1,2}\)</span>, and this conductance is in parallel to <span class="math inline">\(g_\mathrm{ds2} + g_\mathrm{ds4}\)</span>, hence <span class="math inline">\(g_\mathrm{m1,2} + g_\mathrm{ds2} + g_\mathrm{ds4} \approx g_\mathrm{m1,2}\)</span>. The resulting simplified small-signal noise equivalent circuit is shown in <a href="#/fig-basic-ota-small-signal-noise-simplified" class="quarto-xref">Figure&nbsp;40</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2186,9 +2581,9 @@ headroom M5 = 0.333 V</code></pre>
 <h3>OTA Variants</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-ota-se-rail-to-rail-output-1.svg" class="r-stretch quarto-figure-center" id="fig-ota-se-rail-to-rail"><p class="caption">
-Figure&nbsp;40: Single-ended OTA with rail-to-rail output stage.
+Figure&nbsp;41: Single-ended OTA with rail-to-rail output stage.
 </p><aside class="notes">
-<p>Following, we are going to discuss two popular variants of the simple 5T-OTA. The first version provides an almost rail-to-rail single-ended output and can thus be used for a variety of applications requiring this range. The arrangement is shown in <a href="#/fig-ota-se-rail-to-rail" class="quarto-xref">Figure&nbsp;40</a>. It is a single-stage amplifier, as the only high-impedance point is at the output where significant voltage-gain is produced. The current mirrors can be used to scale up the current generated in the input differential pair to some extent in the output stage (or can be used to lower the current compared to the bias current in the diffpair); i.e., the bias currents of the input stage and the output stage can be set independently.</p>
+<p>Following, we are going to discuss two popular variants of the simple 5T-OTA. The first version provides an almost rail-to-rail single-ended output and can thus be used for a variety of applications requiring this range. The arrangement is shown in <a href="#/fig-ota-se-rail-to-rail" class="quarto-xref">Figure&nbsp;41</a>. It is a single-stage amplifier, as the only high-impedance point is at the output where significant voltage-gain is produced. The current mirrors can be used to scale up the current generated in the input differential pair to some extent in the output stage (or can be used to lower the current compared to the bias current in the diffpair); i.e., the bias currents of the input stage and the output stage can be set independently.</p>
 <p>Being a single-stage amplifier stability is usually not an issue, as only the output node is high-ohmic; all other nodes feature a MOSFET diode so the node impedance is <span class="math inline">\(\approx g_\mathrm{m}^{-1}\)</span> and thus the according poles are located at high frequencies.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -2206,9 +2601,9 @@ Figure&nbsp;40: Single-ended OTA with rail-to-rail output stage.
 <h3>OTA Variants</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-ota-se-twostage-output-1.svg" class="r-stretch quarto-figure-center" id="fig-ota-se-twostage"><p class="caption">
-Figure&nbsp;41: Single-ended two-stage OTA with rail-to-rail output.
+Figure&nbsp;42: Single-ended two-stage OTA with rail-to-rail output.
 </p><aside class="notes">
-<p>Another popular version is shown in <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;41</a>. Here, we have a two-stage amplifier able to provide higher voltage gain. The first stage (the diffpair loaded by a current mirror) is followed by a single-stage common-source amplifier with current-source load. Being a two-stage amplifier with two high-ohmic nodes, stability is a concern, so usually we need some form of compensation. <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;41</a> shows a very simplistic Miller-compensation (see <a href="../aicd.html#sec-miller-compensation">Section&nbsp;13.1</a>) using <span class="math inline">\(C_\mathrm{M}\)</span>. Often, we would want to implement a more advanced scheme. Some examples can be found in <span class="citation" data-cites="Baker_compensating_OPAMP">(<a href="#/references" role="doc-biblioref" onclick="">Baker, n.d.</a>)</span>. An interesting technique is the indirect compensation with cascoded input differential pairs (see <a href="../aicd.html#fig-improved-ota">Figure&nbsp;59</a>) for higher power supply rejection. An advantage of this two-stage amplifier (compared with the simple 5T-OTA) is that both output nodes of the input stage are dc-balanced: each of them sits one <span class="math inline">\(V_\mathrm{GS}\)</span> below <span class="math inline">\(V_\mathrm{DD}\)</span> — on the left set by the diode-connected <span class="math inline">\(V_\mathrm{GS3}\)</span>, on the right set by the gate of the second-stage device <span class="math inline">\(M_5\)</span>, i.e.&nbsp;by <span class="math inline">\(V_\mathrm{GS5}\)</span>. In the plain 5T-OTA the right-hand node is instead the output node, whose dc level is imposed by the external feedback, so the two sides of the differential pair are generally <em>not</em> balanced.</p>
+<p>Another popular version is shown in <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;42</a>. Here, we have a two-stage amplifier able to provide higher voltage gain. The first stage (the diffpair loaded by a current mirror) is followed by a single-stage common-source amplifier with current-source load. Being a two-stage amplifier with two high-ohmic nodes, stability is a concern, so usually we need some form of compensation. <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;42</a> shows a very simplistic Miller-compensation (see <a href="../aicd.html#sec-miller-compensation">Section&nbsp;13.1</a>) using <span class="math inline">\(C_\mathrm{M}\)</span>. Often, we would want to implement a more advanced scheme. Some examples can be found in <span class="citation" data-cites="Baker_compensating_OPAMP">(<a href="#/references" role="doc-biblioref" onclick="">Baker, n.d.</a>)</span>. An interesting technique is the indirect compensation with cascoded input differential pairs (see <a href="../aicd.html#fig-improved-ota">Figure&nbsp;60</a>) for higher power supply rejection. An advantage of this two-stage amplifier (compared with the simple 5T-OTA) is that both output nodes of the input stage are dc-balanced: each of them sits one <span class="math inline">\(V_\mathrm{GS}\)</span> below <span class="math inline">\(V_\mathrm{DD}\)</span> — on the left set by the diode-connected <span class="math inline">\(V_\mathrm{GS3}\)</span>, on the right set by the gate of the second-stage device <span class="math inline">\(M_5\)</span>, i.e.&nbsp;by <span class="math inline">\(V_\mathrm{GS5}\)</span>. In the plain 5T-OTA the right-hand node is instead the output node, whose dc level is imposed by the external feedback, so the two sides of the differential pair are generally <em>not</em> balanced.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2225,9 +2620,9 @@ Figure&nbsp;41: Single-ended two-stage OTA with rail-to-rail output.
 <h3>OTA Variants</h3>
 
 <img data-src="ota_basic_files/figure-revealjs/fig-simple-ldo-output-1.svg" class="r-stretch quarto-figure-center" id="fig-simple-ldo"><p class="caption">
-Figure&nbsp;42: A basic low-dropout voltage regulator (LDO) with Miller compensation.
+Figure&nbsp;43: A basic low-dropout voltage regulator (LDO) with Miller compensation.
 </p><aside class="notes">
-<p>Note that the circuit of <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;41</a> can be easily modified into a low-dropout voltage regulator (LDO). This simple yet often effective circuit is shown in <a href="#/fig-simple-ldo" class="quarto-xref">Figure&nbsp;42</a>. The pass transistor <span class="math inline">\(M_\mathrm{pass}\)</span> has to be sized according to the load current and the dropout voltage.</p>
+<p>Note that the circuit of <a href="#/fig-ota-se-twostage" class="quarto-xref">Figure&nbsp;42</a> can be easily modified into a low-dropout voltage regulator (LDO). This simple yet often effective circuit is shown in <a href="#/fig-simple-ldo" class="quarto-xref">Figure&nbsp;43</a>. The pass transistor <span class="math inline">\(M_\mathrm{pass}\)</span> has to be sized according to the load current and the dropout voltage.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
