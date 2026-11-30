@@ -717,7 +717,7 @@ Figure&nbsp;12: Overview of the <span class="math inline">\(g_\mathrm{m}/I_\math
 </div>
 </div>
 <aside class="notes">
-<p><span class="math inline">\(g_\mathrm{m}/ g_\mathrm{ds}\)</span> versus <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span>. Unfortunately, one can see a modelling error for the PMOS in this plot. The self gain <span class="math inline">\(g_\mathrm{m}/ g_\mathrm{ds}\)</span> reaches non-physical values, which indicates an issue with the <span class="math inline">\(g_\mathrm{ds}\)</span> modelling for the PMOS. We can not use these values for our circuit sizing, so we will use the respective NMOS plots also for the PMOS.</p>
+<p><span class="math inline">\(g_\mathrm{m}/ g_\mathrm{ds}\)</span> versus <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span>, on a logarithmic axis, since the self gain of a long PMOS reaches several hundred. A long PMOS really has a much higher self gain than a long NMOS in this technology. <a href="https://github.com/IHP-GmbH/IHP-Open-PDK/tree/main/ihp-sg13g2/libs.doc/meas/MOS">IHP’s measurements</a> of the SG13G2 LV devices, which use the same model cards as SG13CMOS5L, show about 500 for the PMOS and about 50 for the NMOS at <span class="math inline">\(W = 10\,\text{µm}\)</span>, <span class="math inline">\(L = 10\,\text{µm}\)</span>, <span class="math inline">\(V_\mathrm{DS}= 0.6\,\text{V}\)</span> and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\approx 13\,\text{S/A}\)</span>. However, the PMOS model overestimates the self gain by a factor of about 1.6 to 2.2 for <span class="math inline">\(L \ge 0.5\,\text{µm}\)</span> in weak and moderate inversion, while short channels and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> itself agree with the measurements. For sizing, divide the PMOS <span class="math inline">\(g_\mathrm{m}/ g_\mathrm{ds}\)</span> read from this plot or from the lookup tables by about two for <span class="math inline">\(L \ge 0.5\,\text{µm}\)</span> and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\ge 5\,\text{S/A}\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -741,7 +741,23 @@ Figure&nbsp;12: Overview of the <span class="math inline">\(g_\mathrm{m}/I_\math
 <p><strong>Beware of Modelling Issues</strong></p>
 </div>
 <div class="callout-content">
-<p>This example shows how important it is to benchmark the device models when starting to use a new technology. Modelling artifacts like the one shown are quite common, as setting up the device compact models and parametrize them according to measurement data is a very complex task. In any case, just be aware that modelling issues could exist in whatever PDK you are going to use!</p>
+<p>This example shows how important it is to benchmark the device models against measurements when starting to use a new technology. Here, model and measurement do not correspond: the simulated PMOS <span class="math inline">\(g_\mathrm{ds}\)</span> is only about half of the measured one for <span class="math inline">\(L \ge 0.5\,\text{µm}\)</span>, which is reported in <a href="https://github.com/IHP-GmbH/IHP-Open-PDK/issues/1400">IHP-Open-PDK issue #1400</a>. Setting up compact models and fitting their parameters to measurement data is a complex task, so modelling issues like this one are quite common.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="slide level3 unnumbered">
+<h3>PMOS Characterization in Saturation</h3>
+<div class="callout callout-important callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Beware of Modelling Issues</strong></p>
+</div>
+<div class="callout-content">
+<p>In any case, be aware that they could exist in whatever PDK you are going to use!</p>
 </div>
 </div>
 </div>
