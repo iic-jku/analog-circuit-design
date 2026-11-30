@@ -17,6 +17,10 @@ limitations under the License.
 ::: {.content-visible when-format="html"}
 ```{=html}
 <style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
 /* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
 #mlr-root { text-align: left; container-type: inline-size; }
 #mlr-root .mlr-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "splane" "bode" "step" "readout"; }
@@ -39,6 +43,10 @@ limitations under the License.
 body.quarto-dark #mlr-root .mlr-met { color: #93c572; }
 body.quarto-dark #mlr-root .mlr-viol { color: #f08a80; }
 body.quarto-dark #mlr-root .mlr-na { color: #a3b3b8; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+#mlr-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 1; }
+#mlr-root i + sub, #mlr-root .mlr-tm { font-family: "Fig TeX Main", serif; }
+#mlr-root .mlr-tm { font-weight: normal; font-size: 1.1em; line-height: 1; }
 #mlr-root .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @container (min-width: 640px) {
   #mlr-root .mlr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "controls controls" "splane splane" "bode bode" "step readout"; }
@@ -56,7 +64,7 @@ body.quarto-dark #mlr-root .mlr-na { color: #a3b3b8; }
 .reveal #mlr-root { font-size: 17px; }
 .reveal #mlr-root i { font-style: italic; }
 .reveal #mlr-root .mlr-grid { row-gap: 0.3em; }
-.reveal #mlr-root .mlr-step { max-width: 410px; }
+.reveal #mlr-root .mlr-step { max-width: 360px; }
 .reveal #mlr-root .mlr-readout p { margin-top: 0.15em; }
 .reveal #mlr-root .mlr-table th, .reveal #mlr-root .mlr-table td { padding: 0.05em 0.5em; }
 </style>
@@ -254,8 +262,12 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
     `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor || "middle"}" fill="${col || "black"}" font-size="${size || 13}"` +
     (halo ? ` stroke="white" stroke-width="4" paint-order="stroke"` : "") + `>${s}</text>`;
   const poly = (p, col, w) => `<polyline points="${p.map(q => f1(q[0]) + "," + f1(q[1])).join(" ")}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>`;
-  // A symbol with an upright subscript, back on the baseline afterwards
-  const sym = (s, sub) => `<tspan font-style="italic">${s}</tspan><tspan dy="3" font-size="10">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
+  // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+  // matches the x-heights. mi: an italic symbol, mr: upright math (digits, operators, Re, braces), sym: a symbol with an upright
+  // subscript, back on the baseline afterwards.
+  const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+  const mi = s => `<tspan ${TI} font-size="117%">${s}</tspan>`, mr = s => `<tspan ${TM} font-size="117%">${s}</tspan>`;
+  const sym = (s, sub) => `${mi(s)}<tspan ${TM} dy="3" font-size="85%">${sub}</tspan><tspan dy="-3">\u200b</tspan>`;
   const svg = (w, h, aria, desc, body) =>
     `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
     `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
@@ -290,9 +302,10 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
 
   function drawSplane(m, a) {
     // The band between the legend and Y0 holds the title of the imaginary axis, where no mark can go
-    const W = 600, H = 180, X0 = 4, X1 = 596, Y0 = 36, Y1 = 176, y0 = (Y0 + Y1) / 2;
-    // Linear and equal on both axes: f_u sits at two thirds of the half height, the origin at 42 % of the width
-    const k = (y0 - Y0) / (1.5 * a.fu), x0 = X0 + 0.42 * (X1 - X0);
+    const W = 600, H = 216, X0 = 4, X1 = 596, Y0 = 36, Y1 = 212, y0 = (Y0 + Y1) / 2;
+    // Linear and equal on both axes: f_u sits at two thirds of the half height. The origin at 33 % of the width keeps the RHP zero of
+    // the default state (6.1 f_u) inside.
+    const k = (y0 - Y0) / (1.5 * a.fu), x0 = X0 + 0.33 * (X1 - X0);
     const XL = X0 + 6, XR = X1 - 22, YT = Y0 + 6, YB = Y1 - 6;    // a root beyond these edges becomes a triangle on them
     const place = (re, im) => {
       const x = x0 + re * k, y = y0 - im * k;
@@ -333,7 +346,7 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
          line(x0, Y1, x0, Y0 - 12, "black", 1.2) + poly([[x0 - 4.5, Y0 - 4], [x0, Y0 - 12], [x0 + 4.5, Y0 - 4]], "black", 1.2);
     for (const v of reT) s += line(x0 + v * k, y0 - 3, x0 + v * k, y0 + 3, "black") + put(x0 + v * k, y0 + 19, tl(v), tl(v).length, "middle", "black");
     for (const v of imT) s += line(x0 - 3, y0 - v * k, x0 + 3, y0 - v * k, "black") + put(x0 + 6, y0 - v * k + 4, tl(v), tl(v).length, "start", "black");
-    const ax = part => `${part}{<tspan font-style="italic">s</tspan>}/2π (${up}Hz)`;
+    const ax = part => `${mr(part + "{")}${mi("s")}${mr("}/2")}${mi("π")} (${up}Hz)`;
     s += put(X1, y0 + 38, ax("Re"), 14, "end", "black") + put(x0 - 8, Y0 - 4, ax("Im"), 14, "end", "black") +
          put(x0 + 0.71 * r + 4, y0 - 0.71 * r - 4, sym("f", "u"), 2, "start", DARK);
     // Book poles and zero (larger, below), exact poles and zero, closed-loop poles
@@ -380,7 +393,7 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
       s += line(xf(Math.pow(10, e)), yR - 8, xf(Math.pow(10, e)), YP1, GRID);
       s += text(xf(Math.pow(10, e)), YP1 + 17, ["1k", "10k", "100k", "1M", "10M", "100M", "1G", "10G", "100G"][e - LF0], "middle", "black", 13);
     }
-    s += text(X0 - 8, yR + 4, "|<tspan font-style=\"italic\">s</tspan>|/2π", "end", "black", 13);
+    s += text(X0 - 8, yR + 4, `${mr("|")}${mi("s")}${mr("|/2")}${mi("π")}`, "end", "black", 13);
     // Marks at the magnitude: a value above the axis end becomes a triangle at the end
     const marks = (list, col) => list.map(q => {
       const x = xf(Math.abs(q.f));
@@ -393,7 +406,7 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
     s += line(xf(a.fu), yR - 8, xf(a.fu), YP1, DARK, 1.2, "4 3");
     s += marks(ex, "black") + labelRow(ex.map(q => ({x: Math.min(xf(Math.abs(q.f)), X1 + 8), name: q.name, len: q.len, col: "black"})), yR + 18, 4, W - 4);
     // Magnitude and phase of T
-    s += text(4, (YM0 + YM1) / 2 + 4, "|<tspan font-style=\"italic\">T</tspan>| (dB)", "start", "black", 13) +
+    s += text(4, (YM0 + YM1) / 2 + 4, `${mr("|")}${mi("T")}${mr("|")} (dB)`, "start", "black", 13) +
          text(4, (YP0 + YP1) / 2 + 4, "phase (°)", "start", "black", 13);
     for (let db = -40; db <= 80; db += 20) {
       s += line(X0, ym(db), X1, ym(db), db === 0 ? REF : GRID, db === 0 ? 1.2 : 1);
@@ -414,7 +427,7 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
     if (yA - yB > 8) s += line(xu, yA, xu, yB + 6, col, 2);
     s += `<polygon points="${f1(xu - 4)},${f1(yB + 7)} ${f1(xu + 4)},${f1(yB + 7)} ${f1(xu)},${f1(yB)}" fill="${col}"/>`;
     s += text(xu - 8, yA + 16, `PM = ${deg(a.pm)}`, "end", col, 13, true);
-    s += text(4, YP1 + 17, "<tspan font-style=\"italic\">f</tspan> (Hz)", "start", "black", 13);
+    s += text(4, YP1 + 17, `${mi("f")} (Hz)`, "start", "black", 13);
     const zs = isFinite(m.zero) ? `zero in the ${m.zero > 0 ? "right" : "left"} half-plane at ${si(m.zero, "Hz")}` : "zero at infinity";
     return svg(W, H, `Poles, zero and Bode plot of the loop gain: ${zs}, unity-gain frequency ${si(a.fu, "Hz")}, phase margin ${deg(a.pm)}`, DESC_BODE, s);
   }
@@ -448,7 +461,7 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
     const row = (name, e, b) => `<tr><td>${name}</td><td>${e}</td><td>${b}</td></tr>`;
     const half = m.gmRm < 1 ? "&lt; 1, so the zero lies in the right half-plane" : m.gmRm > 1 ? "&gt; 1, so the zero lies in the left half-plane" : "= 1, so the zero is at infinity";
     return `<table class="table table-sm mlr-table">
-      <thead><tr><th><i>s</i>/2π</th><th>exact</th><th>book</th></tr></thead>
+      <thead><tr><th><i>s</i><span class="mlr-tm">/2</span><i>π</i></th><th>exact</th><th>book</th></tr></thead>
       <tbody>${row(sub("s", "p1"), pc[0], pb[0])}${row(sub("s", "p2"), pc[1], pb[1])}` +
       row(sub("s", "p3"), pc[2] || `none (${sub("R", "m")} = 0)`, "not given") + row(sub("s", "z"), zs, zs) +
       `</tbody></table><p>Unity-gain frequency ${sub("f", "u")} = ${si(a.fu, "Hz")}, phase margin ` +
