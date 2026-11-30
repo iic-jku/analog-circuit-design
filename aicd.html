@@ -5031,6 +5031,258 @@ I_\mathrm{bias} = \frac{\Delta V_\mathrm{BE}}{R_1} = \frac{1}{R_1} \frac{k T}{q}
 V_\mathrm{ref} = V_\mathrm{BE}+ \frac{R_2}{R_1} \frac{k T}{q} \ln m.  
 \]</span></p>
 <p>Comparing with <a href="#eq-bandgap-voltage-with-temp" class="quarto-xref">Equation&nbsp;48</a> we see that the scaling factor <span class="math inline">\(K\)</span> is realized here as the resistor ratio <span class="math inline">\(R_2 / R_1\)</span>. By proper selection of <span class="math inline">\(R_1\)</span>, <span class="math inline">\(R_2\)</span> and <span class="math inline">\(m\)</span> we can thus satisfy <a href="#eq-bandgap-zero-tc" class="quarto-xref">Equation&nbsp;49</a> and arrive at <a href="#eq-bandgap-voltage" class="quarto-xref">Equation&nbsp;50</a>.</p>
+<p>In <a href="#fig-bandgap-explorer" class="quarto-xref">Figure&nbsp;67</a> we can set <span class="math inline">\(R_2/R_1\)</span> and watch how the falling <span class="math inline">\(V_\mathrm{BE}\)</span> and the rising PTAT term add up to <span class="math inline">\(V_\mathrm{ref}\)</span> over temperature. A switch adds the curvature of a real <span class="math inline">\(V_\mathrm{BE}\)</span>, which can not be removed by any choice of <span class="math inline">\(R_2/R_1\)</span>.</p>
+<style>
+/* Symbols in the TeX fonts of the book's equations: the files MathJax 3 loads itself, so the browser takes them from its cache.
+   Without a network they fall back to a serif. */
+@font-face { font-family: "Fig TeX Math"; font-style: italic; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Math-Italic.woff") format("woff"); }
+@font-face { font-family: "Fig TeX Main"; font-style: normal; src: url("https://cdn.jsdelivr.net/npm/mathjax@3/es5/output/chtml/fonts/woff-v2/MathJax_Main-Regular.woff") format("woff"); }
+#bgp-root { text-align: left; container-type: inline-size; }
+#bgp-root .bgp-grid { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0.5em; }
+#bgp-root .bgp-controls { display: grid; grid-template-columns: max-content minmax(8em, 16em) 5.5em; gap: 0.3em 0.8em; align-items: center; font-size: 0.9em; }
+#bgp-root .bgp-controls label, #bgp-root .bgp-model-l { margin: 0; }
+#bgp-root .bgp-controls input[type=number] { padding: 0.1em 0.3em; }
+#bgp-root .bgp-models { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 0.4em; }
+#bgp-root .bgp-models button { padding: 0.1em 0.6em; border: 1px solid #6c8ebf; border-radius: 0.3em; background: transparent; color: inherit; font: inherit; }
+#bgp-root .bgp-models button[aria-pressed="true"] { background: #3c5f92; border-color: #3c5f92; color: #fff; font-weight: 600; }
+#bgp-root .bgp-models button:focus-visible { outline: 2px solid #6c8ebf; outline-offset: 2px; }
+#bgp-root svg text { font-family: Arial, Helvetica, sans-serif; }
+#bgp-root .bgp-diagram { overflow-x: auto; }
+#bgp-root .bgp-diagram svg { min-width: 560px; }
+#bgp-root .bgp-readout { font-size: 0.9em; }
+#bgp-root .bgp-readout p { margin-bottom: 0.4em; }
+#bgp-root .bgp-table { table-layout: fixed; width: 100%; margin-bottom: 0.4em; }
+#bgp-root .bgp-table td:first-child { width: 15em; }
+/* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#bgp-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#bgp-root i + sub, #bgp-root i + sup, #bgp-root .bgp-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#bgp-root .bgp-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
+/* Bootstrap's visually-hidden is missing in the reveal.js deck */
+#bgp-root .bgp-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+@container (max-width: 575.98px) {
+  #bgp-root .bgp-controls { grid-template-columns: 1fr 5.5em; }
+  #bgp-root .bgp-controls label, #bgp-root .bgp-model-l { grid-column: 1 / -1; margin-top: 0.3em; }
+  #bgp-root .bgp-models { grid-column: 1 / -1; }
+  #bgp-root .bgp-table td:first-child { width: 45%; }
+}
+/* Wide container (the slide): diagram left, controls and readout right */
+@container (min-width: 960px) {
+  #bgp-root .bgp-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); grid-template-rows: auto 1fr; column-gap: 1.2em; }
+  #bgp-root .bgp-diagram { grid-column: 1; grid-row: 1 / 3; }
+  #bgp-root .bgp-controls { grid-template-columns: max-content minmax(6em, 1fr) 5em; }
+  #bgp-root .bgp-table td:first-child { width: 55%; }
+}
+/* The legend below the caption is book-only (speaker notes in the deck) */
+.bgp-legend { font-size: 0.9em; }
+.reveal #bgp-root { font-size: 0.5em; }
+.reveal #bgp-root i { font-style: italic; }   /* reset by reveal.js */
+.reveal #bgp-root .bgp-table { font-size: 1em; }
+</style>
+<div id="fig-bandgap-explorer" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bandgap-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div id="bgp-root">
+<div class="bgp-grid">
+<div class="bgp-controls">
+<label for="bgp-k">Resistor ratio <i>R</i><sub>2</sub><span class="bgp-tm">/</span><i>R</i><sub>1</sub></label>
+<input type="range" class="form-range" id="bgp-k" data-k="k" min="0" max="10" step="0.01" value="6.25">
+<input type="number" class="form-control form-control-sm" data-k="k" min="0" max="10" step="0.01" value="6.25" aria-label="Resistor ratio R2/R1">
+<span class="bgp-model-l" id="bgp-model-l">Model of <i>V</i><sub>BE</sub></span>
+<div class="bgp-models" role="group" aria-labelledby="bgp-model-l">
+<button type="button" data-curv="0" aria-pressed="true">linear, as in the text</button>
+<button type="button" data-curv="1" aria-pressed="false">with curvature</button>
+</div>
+</div>
+<div class="bgp-diagram"></div>
+<div class="bgp-readout"></div>
+</div>
+<p class="bgp-live" aria-live="polite"></p>
+<noscript>This figure needs JavaScript.</noscript>
+</div>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bandgap-explorer-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;67: Interactive temperature compensation of the bandgap reference of <a href="#fig-bandgap-simple" class="quarto-xref">Figure&nbsp;66</a> from <span class="math inline">\(-30\,\text{°C}\)</span> to <span class="math inline">\(125\,\text{°C}\)</span>, with the values of <a href="#fig-bandgap-schematic" class="quarto-xref">Figure&nbsp;68</a> and, as an option, a curvature term of <span class="math inline">\(V_\mathrm{BE}\)</span> following <span class="citation" data-cites="Gray_Meyer_2009">Gray et al. (<a href="#ref-Gray_Meyer_2009" role="doc-biblioref">2009</a>)</span>.
+</figcaption>
+</figure>
+</div>
+<!--| quarto-html-table-processing: none -->
+<script>
+(() => {
+  // Operating point of fig-bandgap-schematic at 27 °C: 0.78 V across the PNP of 2 units, PNPs of 32 and 2 units (m = 16)
+  const KQ = 1.380649e-23 / 1.602176634e-19;   // k/q in V/K
+  const VG0 = 1.205, T0 = 300.15, M = 16, LNM = Math.log(M);
+  const DVBE0 = KQ * T0 * LNM;                  // Delta V_BE at T0
+  const VBE0 = 0.78 - DVBE0;                    // output PNP, as large as the larger PNP of the core
+  const ETA = 3.2, ALPHA = 1;                   // typical values, alpha = 1 for the PTAT bias current
+  const C2 = (ETA - ALPHA) * KQ;                // V/K, weight of the curvature term
+  const TLO = 243.15, THI = 398.15;             // -30 °C to 125 °C, the range of fig-bandgap-sim-result
+  const K0 = (VG0 - VBE0) / DVBE0;              // eq-bandgap-zero-tc with K = R2/R1, zero slope at T0 also with curvature
+  const root = document.getElementById("bgp-root");
+  let curv = false;
+
+  // One rounding per quantity, shared by the readout, the drawing, and the announcement
+  const num = (x, d) => (Math.abs(x) < 0.5 * Math.pow(10, -d) ? 0 : x).toFixed(d).replace("-", "−");
+  const U = "\u202f";                          // narrow no-break space between a number and its unit
+  const q = (x, d, u) => num(x, d) + U + u;
+  const degC = T => q(T - 273.15, 1, "°C");
+  const vH = s => `<i>V</i><sub>${s}</sub>`;
+  const ratioH = `<i>R</i><sub>2</sub><span class="bgp-tm">/</span><i>R</i><sub>1</sub>`;
+  const desc = "Top: the base-emitter voltage falling with temperature, the PTAT term rising, and their sum, the reference voltage, from −30 °C to 125 °C, " +
+               "with a dashed line at the extrapolated bandgap voltage. Middle: the reference voltage minus its value at 27 °C in millivolts, " +
+               "with a dot at its maximum when the maximum lies inside the range. Bottom: a scale of the resistor ratio with a triangle at the selected ratio " +
+               "and a mark at the ratio for a zero temperature coefficient at 27 °C.";
+
+  // The curvature term and its slope vanish at T0, so the tangent of V_BE at T0 still extrapolates to V_g0 as in the text
+  const vbe = T => VG0 - (VG0 - VBE0) * T / T0 - (curv ? C2 * (T * Math.log(T / T0) - T + T0) : 0);
+  const ptat = (T, K) => K * KQ * T * LNM;
+  const vref = (T, K) => vbe(T) + ptat(T, K);
+
+  function calc(K) {
+    // dV_ref/dT = D - C2 ln(T/T0) with D = K (k/q) ln m - (V_g0 - V_BE0)/T0, so V_ref is concave with curvature and straight without
+    const D = K * KQ * LNM - (VG0 - VBE0) / T0;
+    const ends = [[TLO, vref(TLO, K)], [THI, vref(THI, K)]];
+    let max = ends[0][1] >= ends[1][1] ? ends[0] : ends[1];
+    const Tstar = curv ? T0 * Math.exp(D / C2) : NaN;
+    const inside = Tstar > TLO && Tstar < THI;
+    if (inside) max = [Tstar, vref(Tstar, K)];
+    const min = Math.min(ends[0][1], ends[1][1]);
+    const v0 = vref(T0, K);
+    return {K, v0, slope: D, Tmax: max[0], vmax: max[1], inside, spread: max[1] - min, ppm: (max[1] - min) / v0 / (THI - TLO) * 1e6};
+  }
+
+  function draw(c) {
+    const W = 760, HT = 490, X0 = 80, X1 = 684, FS = 14, FT = 13;   // FS labels, FT tick labels
+    const xs = T => X0 + (T - TLO) / (THI - TLO) * (X1 - X0);
+    const P1T = 16, P1B = 222, VMAX = 1.6;              // top panel: 0 to 1.6 V
+    const y1 = v => P1B - v / VMAX * (P1B - P1T);
+    const P2T = 250, P2B = 370, DMAX = 6;               // middle panel: -6 to 6 mV around V_ref(T0)
+    const y2 = d => (P2T + P2B) / 2 - d / DMAX * (P2B - P2T) / 2;
+    const YK = 462, xk = K => X0 + K / 10 * (X1 - X0);  // ratio scale
+    const BLUE = "#3c5f92", ORANGE = "#b35900", GRID = "#e6e6e6", GRAY = "#a6a6a6", DARK = "#595959";
+    const line = (xa, ya, xb, yb, col, dash, w) =>
+      `<line x1="${xa.toFixed(1)}" y1="${ya.toFixed(1)}" x2="${xb.toFixed(1)}" y2="${yb.toFixed(1)}" stroke="${col}" stroke-width="${w || 1}"${dash ? ` stroke-dasharray="${dash}"` : ""}/>`;
+    // The white halo is a separate copy underneath, so it cannot paint over a subscript of the same label
+    const text = (x, y, s, anchor, col, size, halo) => {
+      const a = `x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anchor || "middle"}" font-size="${size || FS}"`;
+      return (halo ? `<text ${a} fill="none" stroke="white" stroke-width="4" stroke-linejoin="round">${s}</text>` : "") + `<text ${a} fill="${col || "black"}">${s}</text>`;
+    };
+    // Symbols in the TeX fonts of the book's equations (the @font-face rules above), 1.17 times the Arial text around them, which
+    // matches the x-heights. mi: an italic symbol, mr: upright math (operators, parentheses, ln, Delta), sym: a symbol with an upright
+    // subscript, then the rest back on the baseline (dy applies only to characters).
+    const TI = `font-family="'Fig TeX Math', serif" font-style="italic"`, TM = `font-family="'Fig TeX Main', serif"`;
+    const mi = l => `<tspan ${TI} font-size="117%">${l}</tspan>`, mr = l => `<tspan ${TM} font-size="117%">${l}</tspan>`;
+    const sym = (l, s, rest) => `${mi(l)}<tspan ${TM} dy="4" font-size="85%">${s}</tspan><tspan dy="-4">${rest || "\u200b"}</tspan>`;
+    const curve = (f, y, col, w, clip) => {
+      const p = [];
+      for (let T = TLO; T <= THI + 1e-9; T += 1) p.push(xs(T).toFixed(1) + "," + y(f(T)).toFixed(1));
+      return `<polyline points="${p.join(" ")}" fill="none" stroke="${col}" stroke-width="${w}"${clip ? ` clip-path="url(#${clip})"` : ""}/>`;
+    };
+    let s = `<defs><clipPath id="bgp-clip"><rect x="${X0}" y="${P2T}" width="${X1 - X0}" height="${P2B - P2T}"/></clipPath></defs>`;
+    s += `<rect x="0" y="0" width="${W}" height="${HT}" fill="white"/>`;
+
+    // Grids, axes and the line at T0 in both panels
+    const ticksT = [];
+    for (let tc = -25; tc <= 125; tc += 25) ticksT.push(tc + 273.15);
+    for (const T of ticksT) s += line(xs(T), P1T, xs(T), P1B, GRID) + line(xs(T), P2T, xs(T), P2B, GRID);
+    for (let v = 0.4; v <= VMAX + 1e-9; v += 0.4) s += line(X0, y1(v), X1, y1(v), GRID);
+    for (let d = -DMAX; d <= DMAX; d += 2) s += line(X0, y2(d), X1, y2(d), d === 0 ? GRAY : GRID);
+    s += line(xs(T0), P1T, xs(T0), P2B, DARK, "4 3");
+    s += text(xs(T0) + 4, P1T + 15, sym("T", "0", ` = 27${U}°C`), "start", DARK, FS, true);
+    for (const [yt, yb] of [[P1T, P1B], [P2T, P2B]]) {
+      s += `<rect x="${X0}" y="${yt}" width="${X1 - X0}" height="${yb - yt}" fill="none" stroke="black" stroke-width="1"/>`;
+    }
+    for (const T of ticksT) s += line(xs(T), P2B, xs(T), P2B + 4, "black") + text(xs(T), P2B + 19, num(T - 273.15, 0), "middle", "black", FT);
+    s += text((X0 + X1) / 2, P2B + 40, "temperature (°C)", "middle", "black", FS);
+    for (let v = 0; v <= VMAX + 1e-9; v += 0.4) s += line(X0 - 4, y1(v), X0, y1(v), "black") + text(X0 - 7, y1(v) + 4.5, num(v, 1), "end", "black", FT);
+    for (let d = -DMAX; d <= DMAX; d += 2) s += line(X0 - 4, y2(d), X0, y2(d), "black") + text(X0 - 7, y2(d) + 4.5, num(d, 0), "end", "black", FT);
+    s += `<text transform="translate(20 ${(P1T + P1B) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">voltage (V)</text>`;
+    s += `<text transform="translate(20 ${(P2T + P2B) / 2}) rotate(-90)" text-anchor="middle" font-size="${FS}">${mr("Δ")}${sym("V", "ref", " (mV)")}</text>`;
+
+    // Top panel: V_BE, the PTAT term, V_ref and V_g0
+    s += line(X0, y1(VG0), X1, y1(VG0), DARK, "6 4");
+    s += text(X1 + 6, y1(VG0) + 5, sym("V", "g0"), "start", DARK);
+    s += curve(vbe, y1, BLUE, 2) + curve(T => ptat(T, c.K), y1, ORANGE, 2) + curve(T => vref(T, c.K), y1, "black", 2.4);
+    const TL = 246.15;                                   // labels start at -27 °C
+    // V_BE label above its line once V_ref has moved away from it, the PTAT label below its line once it clears the bottom frame
+    const pL = ptat(TL, c.K), vAbove = pL > 0.3, pBelow = pL > 0.26;
+    s += text(xs(TL), y1(vbe(TL)) + (vAbove ? -8 : 22), sym("V", "BE", " (CTAT)"), "start", BLUE, FS, true);
+    s += text(xs(TL), y1(pL) + (pBelow ? 22 : -10), `PTAT: ${mr("(")}${sym("R", "2", mr("/"))}${sym("R", "1", mr(")("))}${mi("kT")}${mr("/")}${mi("q")}${mr(")")} ${mr("ln")} ${mi("m")}`, "start", ORANGE, FS, true);
+    const TR = 348.15, yR = y1(vref(TR, c.K));          // V_ref label at 75 °C, below its line near the top frame
+    s += text(xs(TR), yR - 8 < P1T + 16 ? yR + 22 : yR - 8, sym("V", "ref", " = sum"), "middle", "black", FS, true);
+
+    // Middle panel: V_ref - V_ref(T0), its maximum, and the spread when it fits the panel
+    const dmv = T => (vref(T, c.K) - c.v0) * 1000;
+    s += curve(dmv, y2, "black", 2.4, "bgp-clip");
+    const dMax = (c.vmax - c.v0) * 1000, dMin = dMax - c.spread * 1000;
+    if (dMax <= DMAX && dMin >= -DMAX) {
+      s += line(X0, y2(dMax), X1, y2(dMax), DARK, "2 3") + line(X0, y2(dMin), X1, y2(dMin), DARK, "2 3");
+      s += text(X1 + 6, (y2(dMax) + y2(dMin)) / 2 + 5, q(c.spread * 1000, 1, "mV"), "start", DARK);
+    }
+    if (c.inside && Math.abs(dMax) <= DMAX) {
+      s += `<circle cx="${xs(c.Tmax).toFixed(1)}" cy="${y2(dMax).toFixed(1)}" r="4.5" fill="black" stroke="white" stroke-width="1.5"/>`;
+      s += text(xs(c.Tmax), y2(dMax) - 10, "max", "middle", "black", FS, true);
+    }
+
+    // Ratio scale: selected ratio (triangle) and the ratio for zero TC (mark)
+    s += line(X0, YK, X1, YK, "black");
+    for (let k = 0; k <= 10; k++) s += line(xk(k), YK, xk(k), YK + 4, "black") + text(xk(k), YK + 19, String(k), "middle", "black", FT);
+    s += text(X0 - 10, YK + 5, sym("R", "2", mr("/")) + sym("R", "1"), "end", "black");
+    s += line(xk(K0), YK - 15, xk(K0), YK, DARK, "", 2) + text(xk(K0) - 4, YK - 18, `zero TC: ≈ ${num(K0, 2)}`, "end", DARK, FS, true);
+    s += `<polygon points="${(xk(c.K) - 6).toFixed(1)},${YK - 12} ${(xk(c.K) + 6).toFixed(1)},${YK - 12} ${xk(c.K).toFixed(1)},${YK}" fill="black"/>`;
+
+    const aria = `Bandgap reference at R2/R1 = ${num(c.K, 2)} with the ${curv ? "curved" : "linear"} model of VBE: ` +
+                 `Vref at 27 °C ${num(c.v0, 3)} V, slope ${num(c.slope * 1000, 3)} mV/K, spread ${num(c.spread * 1000, 1)} mV from −30 °C to 125 °C`;
+    return `<svg viewBox="0 0 ${W} ${HT}" role="img" aria-label="${aria}" style="width: 100%; height: auto; max-width: ${W}px;"><desc>${desc}</desc>${s}</svg>`;
+  }
+
+  function readout(c) {
+    const zero = curv ? `Zero slope at <i>T</i><sub>0</sub> for ${ratioH} ≈ ${num(K0, 2)} (mark), where ${vH("ref")} has its maximum ${vH("g0")} at <i>T</i><sub>0</sub>.`
+                      : `Zero TC for ${ratioH} ≈ ${num(K0, 2)} (mark), where ${vH("ref")} = ${vH("g0")} at every temperature.`;
+    return `<table class="table table-sm bgp-table">
+      <tbody>
+        <tr><td>${vH("ref")} at <i>T</i><sub>0</sub> = 27${U}°C</td><td><b>${q(c.v0, 3, "V")}</b></td></tr>
+        <tr><td>Slope <span class="bgp-tm">d</span>${vH("ref")}<span class="bgp-tm">/d</span><i>T</i> at <i>T</i><sub>0</sub></td><td><b>${q(c.slope * 1000, 3, "mV/K")}</b></td></tr>
+        <tr><td>Spread from −30${U}°C to 125${U}°C</td><td>${q(c.spread * 1000, 1, "mV")}, on average ${q(c.ppm, 0, "ppm/K")}</td></tr>
+        <tr><td>Maximum of ${vH("ref")}</td><td>${q(c.vmax, 3, "V")} at ${degC(c.Tmax)}</td></tr>
+      </tbody>
+    </table><p>${zero}</p>` +
+      `<p>Fixed: ${vH("g0")} = ${q(VG0, 3, "V")}, ${vH("BE0")} ≈ ${q(VBE0, 3, "V")}, <i>m</i> = ${M}, <i>T</i><sub>0</sub> = ${q(T0, 2, "K")}` +
+      (curv ? `, <i>η</i> = ${num(ETA, 1)}, <i>α</i> = ${ALPHA}` : "") + `.</p>`;
+  }
+
+  // The range input holds the value, the number input mirrors it.
+  const box = root.querySelector(".bgp-controls");
+  const range = root.querySelector("#bgp-k");
+  function update(ev) {
+    const src = ev && ev.target;
+    if (src && src.dataset.k) {
+      if (!Number.isFinite(parseFloat(src.value))) return;
+      for (const el of box.querySelectorAll("input[data-k]")) if (el !== src) el.value = src.value;
+    }
+    const c = calc(Math.round(parseFloat(range.value) * 100) / 100);
+    root.querySelector(".bgp-diagram").innerHTML = draw(c);
+    root.querySelector(".bgp-readout").innerHTML = readout(c);
+    root.querySelector(".bgp-live").textContent =
+      `R2/R1 = ${num(c.K, 2)}: Vref at 27 °C ${num(c.v0, 3)} V, slope ${num(c.slope * 1000, 3)} mV/K, spread ${num(c.spread * 1000, 1)} mV.`;
+  }
+  box.addEventListener("input", update);
+  box.addEventListener("change", ev => { if (ev.target.type === "number") ev.target.value = range.value; });
+  box.addEventListener("click", ev => {
+    const b = ev.target.closest("button[data-curv]");
+    if (!b) return;
+    curv = b.dataset.curv === "1";
+    for (const x of box.querySelectorAll("button[data-curv]")) x.setAttribute("aria-pressed", String(x === b));
+    update();
+  });
+  update();
+})();
+</script>
+<div class="bgp-legend">
+<p>The top panel shows <span class="math inline">\(V_\mathrm{BE}\)</span> of <a href="#eq-vbe-vs-temp" class="quarto-xref">Equation&nbsp;46</a> (blue, CTAT), the PTAT term <span class="math inline">\((R_2/R_1)(kT/q)\ln m\)</span> (orange), their sum <span class="math inline">\(V_\mathrm{ref}\)</span> (black), and <span class="math inline">\(V_\mathrm{g0} = 1.205\,\text{V}\)</span> (dashed), from <span class="math inline">\(-30\,\text{°C}\)</span> to <span class="math inline">\(125\,\text{°C}\)</span> as in <a href="#fig-bandgap-sim-result" class="quarto-xref">Figure&nbsp;69</a>. The middle panel zooms into <span class="math inline">\(\Delta V_\mathrm{ref} = V_\mathrm{ref}(T) - V_\mathrm{ref}(T_0)\)</span> with <span class="math inline">\(T_0 = 27\,\text{°C}\)</span> (dashed vertical line). When the highest and the lowest <span class="math inline">\(V_\mathrm{ref}\)</span> of the range both fit this panel, dotted lines mark them and the spread between them, and a dot marks a maximum inside the range. The scale at the bottom shows the selected <span class="math inline">\(R_2/R_1\)</span> (triangle) and the ratio that meets <a href="#eq-bandgap-zero-tc" class="quarto-xref">Equation&nbsp;49</a> with <span class="math inline">\(K = R_2/R_1\)</span> (mark). The average temperature coefficient in the readout is the spread divided by <span class="math inline">\(V_\mathrm{ref}(T_0)\)</span> and by the <span class="math inline">\(155\,\text{K}\)</span> of the range, as the text does for that simulation.</p>
+<p>The values come from the operating point of <a href="#fig-bandgap-schematic" class="quarto-xref">Figure&nbsp;68</a> at <span class="math inline">\(27\,\text{°C}\)</span>: <span class="math inline">\(m = 16\)</span> (PNPs of 32 and 2 units), and <span class="math inline">\(V_\mathrm{BE0} = 0.78\,\text{V} - (kT_0/q)\ln 16\)</span>, about <span class="math inline">\(0.708\,\text{V}\)</span> for the output PNP: it is as large as the larger PNP, so its <span class="math inline">\(V_\mathrm{BE}\)</span> is the <span class="math inline">\(0.78\,\text{V}\)</span> across the smaller one minus <span class="math inline">\(\Delta V_\mathrm{BE}\)</span> of <a href="#eq-delta-vbe-vs-temp" class="quarto-xref">Equation&nbsp;47</a>. The slider starts at the ratio of that circuit, <span class="math inline">\(R_2/R_1 = 37.5\,\text{k}\Omega/6\,\text{k}\Omega = 6.25\)</span>. With the linear <span class="math inline">\(V_\mathrm{BE}\)</span> of the text, <span class="math inline">\(V_\mathrm{ref}\)</span> is a straight line that turns flat at <span class="math inline">\(R_2/R_1 \approx 6.93\)</span>, where <span class="math inline">\(V_\mathrm{ref} = V_\mathrm{g0}\)</span> as in <a href="#eq-bandgap-voltage" class="quarto-xref">Equation&nbsp;50</a>. Since <span class="math inline">\(m\)</span> enters only through <span class="math inline">\(\ln m\)</span>, <span class="math inline">\(m = 8\)</span> or <span class="math inline">\(24\)</span> would need <span class="math inline">\(R_2/R_1 \approx 8.9\)</span> or <span class="math inline">\(6.2\)</span> for zero TC, and a larger <span class="math inline">\(m\)</span> also lowers <span class="math inline">\(R_2/R_1\)</span>, the factor by which an input offset of the amplifier reaches <span class="math inline">\(V_\mathrm{ref}\)</span>.</p>
+<p>The switch “with curvature” adds the second-order term <span class="math inline">\(-(\eta - \alpha)(k/q)\,[T\ln(T/T_0) - T + T_0]\)</span> to <span class="math inline">\(V_\mathrm{BE}\)</span>, following <span class="citation" data-cites="Gray_Meyer_2009">Gray et al. (<a href="#ref-Gray_Meyer_2009" role="doc-biblioref">2009</a>)</span>, where <span class="math inline">\(\eta\)</span> describes the temperature dependence of the saturation current and <span class="math inline">\(\alpha\)</span> that of the collector current, <span class="math inline">\(I_\mathrm{C} \propto T^\alpha\)</span>. The figure uses the typical values <span class="math inline">\(\eta = 3.2\)</span> and <span class="math inline">\(\alpha = 1\)</span>, the latter for the PTAT bias current of <a href="#eq-bandgap-bias-current" class="quarto-xref">Equation&nbsp;51</a>. The term and its slope vanish at <span class="math inline">\(T_0\)</span>, so the tangent of <span class="math inline">\(V_\mathrm{BE}\)</span> at <span class="math inline">\(T_0\)</span> still extrapolates to <span class="math inline">\(V_\mathrm{g0}\)</span> as in the text. <span class="math inline">\(V_\mathrm{ref}\)</span> then bends into a curve. At the same <span class="math inline">\(R_2/R_1 \approx 6.93\)</span>, its maximum sits at <span class="math inline">\(T_0\)</span> and equals <span class="math inline">\(V_\mathrm{g0}\)</span>, and a spread of a few millivolts remains at every ratio. The simulated circuit of <a href="#fig-bandgap-schematic" class="quarto-xref">Figure&nbsp;68</a> is already flat at its <span class="math inline">\(R_2/R_1 = 6.25\)</span>, at about <span class="math inline">\(1.16\,\text{V}\)</span> (<a href="#fig-bandgap-sim-result" class="quarto-xref">Figure&nbsp;69</a>), which this simple model does not reproduce.</p>
+</div>
 <div class="callout callout-style-default callout-note callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -5045,7 +5297,7 @@ V_\mathrm{ref} = V_\mathrm{BE}+ \frac{R_2}{R_1} \frac{k T}{q} \ln m.
 <p>Many more different bandgap architectures exist, with the Kuijk <span class="citation" data-cites="Kuijk_bandgap">(<a href="#ref-Kuijk_bandgap" role="doc-biblioref">Kuijk 1973</a>)</span> or the Brokaw <span class="citation" data-cites="Brokaw_bandgap">(<a href="#ref-Brokaw_bandgap" role="doc-biblioref">Brokaw 1974</a>)</span> types being popular choices.</p>
 </div>
 </div>
-<p>The circuit of <a href="#fig-bandgap-simple" class="quarto-xref">Figure&nbsp;66</a> has been implemented in Xschem and is shown in <a href="#fig-bandgap-schematic" class="quarto-xref">Figure&nbsp;67</a>. The current sources have been improved by using cascodes. We are using the low-voltage current mirror type already introduced in <a href="#sec-improved-ota" class="quarto-xref">Section&nbsp;11</a>. The bias voltages for the cascodes are generated via the voltage drops of <span class="math inline">\(R_3\)</span> and <span class="math inline">\(R_4\)</span>, respectively.</p>
+<p>The circuit of <a href="#fig-bandgap-simple" class="quarto-xref">Figure&nbsp;66</a> has been implemented in Xschem and is shown in <a href="#fig-bandgap-schematic" class="quarto-xref">Figure&nbsp;68</a>. The current sources have been improved by using cascodes. We are using the low-voltage current mirror type already introduced in <a href="#sec-improved-ota" class="quarto-xref">Section&nbsp;11</a>. The bias voltages for the cascodes are generated via the voltage drops of <span class="math inline">\(R_3\)</span> and <span class="math inline">\(R_4\)</span>, respectively.</p>
 <p>No base current compensation for the BJTs is implemented, as it is assumed that the <span class="math inline">\(\beta\)</span> of the PNP are similar although they are operated at different emitter current densities.</p>
 <p>Note the addition of a startup branch with <span class="math inline">\(M_\mathrm{startup}\)</span> which is inactive during normal operation but will inject a startup current if no proper bias point has yet been found.</p>
 <p>There is no circuitry added for enabling/disabling the circuit, which would also be needed for a practical implementation. As usual, the MOSFET sizing has been done in this <a href="./gmid/sizing_bandgap_simple.html">notebook</a>.</p>
@@ -5053,41 +5305,41 @@ V_\mathrm{ref} = V_\mathrm{BE}+ \frac{R_2}{R_1} \frac{k T}{q} \ln m.
 <div id="fig-bandgap-schematic" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bandgap-schematic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="./xschem/bandgap_simple.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-119" title="Figure&nbsp;67: Simple bandgap reference circuit in Xschem."><img src="./xschem/bandgap_simple.svg" class="img-fluid figure-img"></a>
+<a href="./xschem/bandgap_simple.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-119" title="Figure&nbsp;68: Simple bandgap reference circuit in Xschem."><img src="./xschem/bandgap_simple.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bandgap-schematic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;67: Simple bandgap reference circuit in Xschem.
+Figure&nbsp;68: Simple bandgap reference circuit in Xschem.
 </figcaption>
 </figure>
 </div>
-<p>The Xschem schematic is available <a href="./xschem/bandgap_simple.sch">here</a> and the simulated reference voltage vs.&nbsp;temperature is shown in <a href="#fig-bandgap-sim-result" class="quarto-xref">Figure&nbsp;68</a>. For a typical process we achieve a spread of the reference voltage of about <span class="math inline">\(\pm 0.16\%\)</span> over the simulated temperature range of <span class="math inline">\(-30\,\text{degC}\)</span> to <span class="math inline">\(125\,\text{degC}\)</span>, which corresponds to an average temperature coefficient of ca. <span class="math inline">\(20\,\text{ppm/K}\)</span> (the ppm/K figure is the one you will usually find in a datasheet).</p>
+<p>The Xschem schematic is available <a href="./xschem/bandgap_simple.sch">here</a> and the simulated reference voltage vs.&nbsp;temperature is shown in <a href="#fig-bandgap-sim-result" class="quarto-xref">Figure&nbsp;69</a>. For a typical process we achieve a spread of the reference voltage of about <span class="math inline">\(\pm 0.16\%\)</span> over the simulated temperature range of <span class="math inline">\(-30\,\text{degC}\)</span> to <span class="math inline">\(125\,\text{degC}\)</span>, which corresponds to an average temperature coefficient of ca. <span class="math inline">\(20\,\text{ppm/K}\)</span> (the ppm/K figure is the one you will usually find in a datasheet).</p>
 <div id="cell-fig-bandgap-sim-result" class="cell" data-execution_count="52">
 <div class="cell-output cell-output-display">
 <div id="fig-bandgap-sim-result" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bandgap-sim-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-bandgap-sim-result-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-120" title="Figure&nbsp;68: Reference voltage from simulated bandgap circuit."><img src="aicd_files/figure-html/fig-bandgap-sim-result-output-1.png" width="615" height="431" class="figure-img"></a>
+<a href="aicd_files/figure-html/fig-bandgap-sim-result-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-120" title="Figure&nbsp;69: Reference voltage from simulated bandgap circuit."><img src="aicd_files/figure-html/fig-bandgap-sim-result-output-1.png" width="615" height="431" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bandgap-sim-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;68: Reference voltage from simulated bandgap circuit.
+Figure&nbsp;69: Reference voltage from simulated bandgap circuit.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Please note how tight the dc operating point is in this design to keep all MOSFET saturated. We only use <span class="math inline">\(100\,\text{mV}\)</span> nominally as headroom. The circuit in <a href="#fig-bandgap-schematic" class="quarto-xref">Figure&nbsp;67</a> works only marginally at <span class="math inline">\(V_\mathrm{DD}= 1.5\,\text{V}\)</span>, but would not work at <span class="math inline">\(1.2\,\text{V}\)</span> or lower. Improved circuit architectures for <span class="math inline">\(&lt;1\,\text{V}\)</span> operation exist; see <span class="citation" data-cites="Banba_1999">(<a href="#ref-Banba_1999" role="doc-biblioref">Banba et al. 1999</a>)</span> or <span class="citation" data-cites="Eberlein_2018">(<a href="#ref-Eberlein_2018" role="doc-biblioref">Eberlein et al. 2018</a>)</span>.</p>
+<p>Please note how tight the dc operating point is in this design to keep all MOSFET saturated. We only use <span class="math inline">\(100\,\text{mV}\)</span> nominally as headroom. The circuit in <a href="#fig-bandgap-schematic" class="quarto-xref">Figure&nbsp;68</a> works only marginally at <span class="math inline">\(V_\mathrm{DD}= 1.5\,\text{V}\)</span>, but would not work at <span class="math inline">\(1.2\,\text{V}\)</span> or lower. Improved circuit architectures for <span class="math inline">\(&lt;1\,\text{V}\)</span> operation exist; see <span class="citation" data-cites="Banba_1999">(<a href="#ref-Banba_1999" role="doc-biblioref">Banba et al. 1999</a>)</span> or <span class="citation" data-cites="Eberlein_2018">(<a href="#ref-Eberlein_2018" role="doc-biblioref">Eberlein et al. 2018</a>)</span>.</p>
 </section>
 <section id="sec-banba-bandgap" class="level2" data-number="12.2">
 <h2 data-number="12.2" class="anchored" data-anchor-id="sec-banba-bandgap"><span class="header-section-number">12.2</span> Banba Bandgap Reference</h2>
 <p>The Banba reference <span class="citation" data-cites="Banba_1999">(<a href="#ref-Banba_1999" role="doc-biblioref">Banba et al. 1999</a>)</span> is quite a bit trickier to design than the classical bandgap shown in <a href="#fig-bandgap-simple" class="quarto-xref">Figure&nbsp;66</a>. It requires the use of an error amplifier; luckily, we can use the 5T-OTA which we designed in <a href="#sec-basic-ota" class="quarto-xref">Section&nbsp;8</a>. Since a loop is involved the startup of this circuit is not easy and requires the use of a transient simulation and a proper pre-charge of critical nodes. We can use the ngspice scripting language to (a) set the temperature for a sweep, (b) run a transient simulation, and (c) capture the final reference voltage and save it.</p>
-<p>A first design has been implemented and is shown in <a href="#fig-bandgap-banba-schematic" class="quarto-xref">Figure&nbsp;69</a>, and the testbench is shown in <a href="#fig-bandgap-banba-tb" class="quarto-xref">Figure&nbsp;70</a>. The supply voltage (which could be lower than <span class="math inline">\(1.5\,\text{V}\)</span>) is limited by our OTA design; however, it works well at <span class="math inline">\(V_\mathrm{DD}= 1.5\,\text{V}\)</span>. The simulated reference voltage (which is scaled to roughly <span class="math inline">\(V_\mathrm{bandgap} / 2\)</span>) is shown in <a href="#fig-bandgap-banba-sim-result" class="quarto-xref">Figure&nbsp;71</a>.</p>
+<p>A first design has been implemented and is shown in <a href="#fig-bandgap-banba-schematic" class="quarto-xref">Figure&nbsp;70</a>, and the testbench is shown in <a href="#fig-bandgap-banba-tb" class="quarto-xref">Figure&nbsp;71</a>. The supply voltage (which could be lower than <span class="math inline">\(1.5\,\text{V}\)</span>) is limited by our OTA design; however, it works well at <span class="math inline">\(V_\mathrm{DD}= 1.5\,\text{V}\)</span>. The simulated reference voltage (which is scaled to roughly <span class="math inline">\(V_\mathrm{bandgap} / 2\)</span>) is shown in <a href="#fig-bandgap-banba-sim-result" class="quarto-xref">Figure&nbsp;72</a>.</p>
 <div id="fig-bandgap-banba-schematic" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bandgap-banba-schematic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="./xschem/bandgap_banba.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-121" title="Figure&nbsp;69: Banba bandgap reference circuit in Xschem."><img src="./xschem/bandgap_banba.svg" class="img-fluid figure-img"></a>
+<a href="./xschem/bandgap_banba.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-121" title="Figure&nbsp;70: Banba bandgap reference circuit in Xschem."><img src="./xschem/bandgap_banba.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bandgap-banba-schematic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;69: Banba bandgap reference circuit in Xschem.
+Figure&nbsp;70: Banba bandgap reference circuit in Xschem.
 </figcaption>
 </figure>
 </div>
@@ -5098,10 +5350,10 @@ Figure&nbsp;69: Banba bandgap reference circuit in Xschem.
 <div id="fig-bandgap-banba-tb" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bandgap-banba-tb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="./xschem/bandgap_banba_tb.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-122" title="Figure&nbsp;70: Banba bandgap testbench Xschem."><img src="./xschem/bandgap_banba_tb.svg" class="img-fluid figure-img"></a>
+<a href="./xschem/bandgap_banba_tb.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-122" title="Figure&nbsp;71: Banba bandgap testbench Xschem."><img src="./xschem/bandgap_banba_tb.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bandgap-banba-tb-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;70: Banba bandgap testbench Xschem.
+Figure&nbsp;71: Banba bandgap testbench Xschem.
 </figcaption>
 </figure>
 </div>
@@ -5110,10 +5362,10 @@ Figure&nbsp;70: Banba bandgap testbench Xschem.
 <div id="fig-bandgap-banba-sim-result" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-bandgap-banba-sim-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-bandgap-banba-sim-result-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-123" title="Figure&nbsp;71: Reference voltage from simulated Banba bandgap circuit."><img src="aicd_files/figure-html/fig-bandgap-banba-sim-result-output-1.png" width="615" height="431" class="figure-img"></a>
+<a href="aicd_files/figure-html/fig-bandgap-banba-sim-result-output-1.png" class="lightbox" data-gallery="quarto-lightbox-gallery-123" title="Figure&nbsp;72: Reference voltage from simulated Banba bandgap circuit."><img src="aicd_files/figure-html/fig-bandgap-banba-sim-result-output-1.png" width="615" height="431" class="figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bandgap-banba-sim-result-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;71: Reference voltage from simulated Banba bandgap circuit.
+Figure&nbsp;72: Reference voltage from simulated Banba bandgap circuit.
 </figcaption>
 </figure>
 </div>
@@ -5139,16 +5391,16 @@ Figure&nbsp;71: Reference voltage from simulated Banba bandgap circuit.
 <section id="sec-differential-ota" class="level1" data-number="13">
 <h1 data-number="13"><span class="header-section-number">13</span> Differential OTAs</h1>
 <p>So far, we have discussed the implementation of OTAs with a differential input and a single-ended output. Often, in integrated circuits, we want to implement fully differential signal chains, as this allows an almost-rail-to-rail swing around a common-mode voltage. Further, noise pickup due to limited power-supply rejection ratio (PSRR) or coupling into the differential signal routing can be suppressed by designing amplifiers with high common-mode rejection ratio (CMRR).</p>
-<p>The OTA presented in <a href="#sec-ota-variants-single-ended" class="quarto-xref">Section&nbsp;8.8</a> can be readily adapted for differential output. Striving for maximum utility, we are discussing a popular two-stage differential-output OTA with a special kind of load, shown in <a href="#fig-diff-ota-resload" class="quarto-xref">Figure&nbsp;72</a>.</p>
+<p>The OTA presented in <a href="#sec-ota-variants-single-ended" class="quarto-xref">Section&nbsp;8.8</a> can be readily adapted for differential output. Striving for maximum utility, we are discussing a popular two-stage differential-output OTA with a special kind of load, shown in <a href="#fig-diff-ota-resload" class="quarto-xref">Figure&nbsp;73</a>.</p>
 <div id="cell-fig-diff-ota-resload" class="cell" data-execution_count="54">
 <div class="cell-output cell-output-display">
 <div id="fig-diff-ota-resload" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-diff-ota-resload-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-diff-ota-resload-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-124" title="Figure&nbsp;72: Differential two-stage OTA with resistive load."><img src="aicd_files/figure-html/fig-diff-ota-resload-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-diff-ota-resload-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-124" title="Figure&nbsp;73: Differential two-stage OTA with resistive load."><img src="aicd_files/figure-html/fig-diff-ota-resload-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diff-ota-resload-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;72: Differential two-stage OTA with resistive load.
+Figure&nbsp;73: Differential two-stage OTA with resistive load.
 </figcaption>
 </figure>
 </div>
@@ -5159,38 +5411,38 @@ Figure&nbsp;72: Differential two-stage OTA with resistive load.
 <p>For pure differential operation, the mid-point <span class="math inline">\(X\)</span> of <span class="math inline">\(R_{1,2}\)</span> acts as a virtual ground. The bias voltage <span class="math inline">\(V_\mathrm{GS3,5}\)</span> is thus not changed (it is set only by the common-mode operation) and thus <span class="math inline">\(M_3\)</span> and <span class="math inline">\(M_5\)</span> operate as current sources. The differential load impedance is high and is given by <span class="math inline">\(R_\mathrm{load} = (R_1 + R_2) \parallel (g_\mathrm{ds3}^{-1} + g_\mathrm{ds5}^{-1})\)</span>.</p>
 <p>In addition, we realize that <span class="math inline">\(V_\mathrm{GS4} = V_\mathrm{GS3} = V_\mathrm{GS5} = V_\mathrm{GS6}\)</span> for common-mode operation, hence the quiescent current of <span class="math inline">\(M_{4,6}\)</span> is set in a current-mirror-like fashion by the diode-connected <span class="math inline">\(M_{3,5}\)</span>.</p>
 <p>For differential operation, the differential pair of <span class="math inline">\(M_{1,2}\)</span> is loaded by <span class="math inline">\(R_\mathrm{load}\)</span> and provides fairly high gain. The second gain stage is formed by current-source-loaded common-source stages <span class="math inline">\(M_{4,6}\)</span> and provides additional gain (of course, this is a function of the load impedance).</p>
-<p>As soon as we implement a two-stage amplifier we need to look into stability. We likely have more than two poles, and in the case of the amplifier in <a href="#fig-diff-ota-resload" class="quarto-xref">Figure&nbsp;72</a> we have a low-frequency pole at the drains of <span class="math inline">\(M_{1,3}\)</span> and <span class="math inline">\(M_{2,5}\)</span> and a further low-frequency pole at the output. Any additional pole will add further phase shift making stability critical. We now need a method to stabilize this amplifier and thus we will look into <em>Miller compensation</em>.</p>
+<p>As soon as we implement a two-stage amplifier we need to look into stability. We likely have more than two poles, and in the case of the amplifier in <a href="#fig-diff-ota-resload" class="quarto-xref">Figure&nbsp;73</a> we have a low-frequency pole at the drains of <span class="math inline">\(M_{1,3}\)</span> and <span class="math inline">\(M_{2,5}\)</span> and a further low-frequency pole at the output. Any additional pole will add further phase shift making stability critical. We now need a method to stabilize this amplifier and thus we will look into <em>Miller compensation</em>.</p>
 <p>Of course, loop gain analysis of differential OTAs can and should be carried out. Exemplary testbenches where the loop gain is simulated with Middlebrook’s and Tian’s method can be found for the <a href="./xschem/ota-5t_tb-loopgain.sch">5T-OTA</a> and for the <a href="./xschem/ota-improved_tb-loopgain.sch">improved OTA</a>; the same approach carries over to the differential case, where the loop has to be broken in both the differential and the common-mode path.</p>
 <section id="sec-miller-compensation" class="level2" data-number="13.1">
 <h2 data-number="13.1" class="anchored" data-anchor-id="sec-miller-compensation"><span class="header-section-number">13.1</span> Miller Compensation</h2>
 <p>A popular way to stabilize a multi-pole feedback-system is to make one pole dominant, and try to shift the other poles to sufficiently high frequencies <span class="citation" data-cites="Mangelsdorf_2025_miller">(<a href="#ref-Mangelsdorf_2025_miller" role="doc-biblioref">Mangelsdorf 2025a</a>)</span>, that we have enough <a href="https://en.wikipedia.org/wiki/Phase_margin">phase margin</a> in the closed-loop system. We may strive for <span class="math inline">\(60^\circ\)</span> as this will only cause a minor peaking in the frequency response <span class="citation" data-cites="Gray_Meyer_2009">(<a href="#ref-Gray_Meyer_2009" role="doc-biblioref">Gray et al. 2009</a>)</span>.</p>
 <p>The question now is where to implement this dominant pole. In order to create a low-frequency pole we need a high-impedance point and a large capacitance. Placing just a large capacitor is unwelcome, as this causes large area consumption on chip.</p>
-<p>Luckily, we know from the analysis in <a href="#sec-miller-theorem" class="quarto-xref">Section&nbsp;17.1</a> that we can use voltage gain to increase the apparent value of a capacitor by feedback. Inspecting our circuit in <a href="#fig-diff-ota-resload" class="quarto-xref">Figure&nbsp;72</a> we see that we have voltage gain from node <span class="math inline">\(A\)</span> to node <span class="math inline">\(B\)</span> and node <span class="math inline">\(A'\)</span> and <span class="math inline">\(B'\)</span>, respectively. This means we have an opportunity to strap a capacitor between those nodes, and create a dominant pole at node <span class="math inline">\(A\)</span> (and <span class="math inline">\(A'\)</span>).</p>
-<p>We can now add these so-called “Miller capacitors” to our circuit. The result is shown in <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;73</a>. (We have also added resistors in series with the capacitors; we ignore these resistors for the time being).</p>
+<p>Luckily, we know from the analysis in <a href="#sec-miller-theorem" class="quarto-xref">Section&nbsp;17.1</a> that we can use voltage gain to increase the apparent value of a capacitor by feedback. Inspecting our circuit in <a href="#fig-diff-ota-resload" class="quarto-xref">Figure&nbsp;73</a> we see that we have voltage gain from node <span class="math inline">\(A\)</span> to node <span class="math inline">\(B\)</span> and node <span class="math inline">\(A'\)</span> and <span class="math inline">\(B'\)</span>, respectively. This means we have an opportunity to strap a capacitor between those nodes, and create a dominant pole at node <span class="math inline">\(A\)</span> (and <span class="math inline">\(A'\)</span>).</p>
+<p>We can now add these so-called “Miller capacitors” to our circuit. The result is shown in <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;74</a>. (We have also added resistors in series with the capacitors; we ignore these resistors for the time being).</p>
 <div id="cell-fig-diff-ota-resload-miller" class="cell" data-execution_count="55">
 <div class="cell-output cell-output-display">
 <div id="fig-diff-ota-resload-miller" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-diff-ota-resload-miller-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-diff-ota-resload-miller-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-125" title="Figure&nbsp;73: Differential two-stage OTA with resistive load and Miller compensation."><img src="aicd_files/figure-html/fig-diff-ota-resload-miller-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-diff-ota-resload-miller-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-125" title="Figure&nbsp;74: Differential two-stage OTA with resistive load and Miller compensation."><img src="aicd_files/figure-html/fig-diff-ota-resload-miller-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diff-ota-resload-miller-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;73: Differential two-stage OTA with resistive load and Miller compensation.
+Figure&nbsp;74: Differential two-stage OTA with resistive load and Miller compensation.
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>It is instructive to look at the small-signal equivalent circuit of the common-source stage <span class="math inline">\(M_4\)</span> loaded by current-source <span class="math inline">\(M_7\)</span>. The resulting model is shown in <a href="#fig-miller-comp-model" class="quarto-xref">Figure&nbsp;74</a> (we are ignoring the bulk effect of <span class="math inline">\(M_4\)</span>, and lump components of <span class="math inline">\(M_{4,7}\)</span> into the input and the output impedances formed by <span class="math inline">\(C_\mathrm{L}\)</span>, <span class="math inline">\(C_\mathrm{in}\)</span>, <span class="math inline">\(g_\mathrm{in}\)</span> and <span class="math inline">\(g_\mathrm{out}\)</span>).</p>
+<p>It is instructive to look at the small-signal equivalent circuit of the common-source stage <span class="math inline">\(M_4\)</span> loaded by current-source <span class="math inline">\(M_7\)</span>. The resulting model is shown in <a href="#fig-miller-comp-model" class="quarto-xref">Figure&nbsp;75</a> (we are ignoring the bulk effect of <span class="math inline">\(M_4\)</span>, and lump components of <span class="math inline">\(M_{4,7}\)</span> into the input and the output impedances formed by <span class="math inline">\(C_\mathrm{L}\)</span>, <span class="math inline">\(C_\mathrm{in}\)</span>, <span class="math inline">\(g_\mathrm{in}\)</span> and <span class="math inline">\(g_\mathrm{out}\)</span>).</p>
 <div id="cell-fig-miller-comp-model" class="cell" data-execution_count="56">
 <div class="cell-output cell-output-display">
 <div id="fig-miller-comp-model" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-miller-comp-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-miller-comp-model-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-126" title="Figure&nbsp;74: Small-signal model of common-source stage with Miller compensation."><img src="aicd_files/figure-html/fig-miller-comp-model-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-miller-comp-model-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-126" title="Figure&nbsp;75: Small-signal model of common-source stage with Miller compensation."><img src="aicd_files/figure-html/fig-miller-comp-model-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-miller-comp-model-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;74: Small-signal model of common-source stage with Miller compensation.
+Figure&nbsp;75: Small-signal model of common-source stage with Miller compensation.
 </figcaption>
 </figure>
 </div>
@@ -5240,7 +5492,7 @@ s_\mathrm{z} = +\frac{g_\mathrm{m}}{C_\mathrm{m}}
 \tag{58}\]</span></span></p>
 <p>we see that it is located in the <em>right half-plane</em> of the s-domain. Such a zero, abbreviated as RHPZ, leads to a rise of the magnitude of the transfer function (this is generally not a bad thing), but the phase contribution of this zero is negative. This means that we are losing phase margin, yet we push available gain to higher frequencies; in other words, we are degrading phase- and gain-margin!</p>
 <p>A circuit-level interpretation of this effect is that while the Miller capacitor is wanted at the input of the amplifier (i.e., the feedback path), it also allows the input signal to pass to the output (i.e., the forward path). Since in normal operation the signal is inverted and in feed-forward mode it is not we have this unwanted effect of phase shift. A more detailed analysis of this RHPZ can be found in <span class="citation" data-cites="Mangelsdorf_2025_RHPZ">(<a href="#ref-Mangelsdorf_2025_RHPZ" role="doc-biblioref">Mangelsdorf 2025b</a>)</span>.</p>
-<p>Luckily, there are several techniques to break the feed-forward path while keeping the feedback path (e.g., using a source follower to drive the output side of the Miller capacitor). For our purposes, we use a slightly simpler technique of adding a resistor in series to the Miller capacitor (see <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;73</a> and <a href="#fig-miller-comp-model" class="quarto-xref">Figure&nbsp;74</a>). By doing this, we can modify the location of this zero, and even push it into the left-half-plane. This is excellent news for stability, as now this zero helps to improve gain- and phase-margin!</p>
+<p>Luckily, there are several techniques to break the feed-forward path while keeping the feedback path (e.g., using a source follower to drive the output side of the Miller capacitor). For our purposes, we use a slightly simpler technique of adding a resistor in series to the Miller capacitor (see <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;74</a> and <a href="#fig-miller-comp-model" class="quarto-xref">Figure&nbsp;75</a>). By doing this, we can modify the location of this zero, and even push it into the left-half-plane. This is excellent news for stability, as now this zero helps to improve gain- and phase-margin!</p>
 <p>Repeating the calculation of the transfer function <span class="math inline">\(V_\mathrm{out} / I_\mathrm{in}\)</span> including <span class="math inline">\(R_\mathrm{m}\)</span> we see that the zero location is changed and can be calculated as (the pole locations are also slightly changed due to the addition of <span class="math inline">\(R_\mathrm{m}\)</span>, but we will not discuss the resulting equations here)</p>
 <p><span id="eq-miller-zero-comp"><span class="math display">\[
 s_\mathrm{z} = \frac{g_\mathrm{m}}{C_\mathrm{m} (1 - g_\mathrm{m}R_\mathrm{m})}
@@ -5252,9 +5504,9 @@ R_\mathrm{m} &gt; \frac{2}{g_\mathrm{m}}.
 </section>
 <section id="common-mode-regulation" class="level2" data-number="13.2">
 <h2 data-number="13.2" class="anchored" data-anchor-id="common-mode-regulation"><span class="header-section-number">13.2</span> Common-Mode Regulation</h2>
-<p>In fully-differential (i.e., differential inputs and outputs) OTAs, we have a new issue concerning common-mode voltage control: Depending on the feedback network around the OTA, we might or might not have a defined dc operating point (common-mode wise). Think of the following scenario: If we implement an integrator with an OTA, then the feedback network from output to input consists of a capacitor. This means that the output of the OTA is loaded very high ohmic, and any small current mismatch between <span class="math inline">\(M_4\)</span>/<span class="math inline">\(M_7\)</span> or <span class="math inline">\(M_6\)</span>/<span class="math inline">\(M_8\)</span> (see <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;73</a>) will cause a strong deviation of the dc operating point at the output!</p>
-<p>We cannot accept that the dc operating points in a circuit are ill-defined. We thus need a way to establish the dc operating point. Using the diode-resistive load for the differential pair in <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;73</a> the dc operating point there is well-defined by the diode-connected <span class="math inline">\(M_{3,5}\)</span>. However, the output stage is different, and we need to add circuitry to also control the dc operating point there.</p>
-<p>One well-known way is to sense the common-mode voltage using two resistors (similar to <span class="math inline">\(R_{1,2}\)</span> in <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;73</a>), and compare this measured common-mode voltage to a reference voltage using an error amplifier. Then the output of the error amplifier controls the common-mode voltage, e.g., by driving the gates of <span class="math inline">\(M_{7,8}\)</span> in <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;73</a>.</p>
+<p>In fully-differential (i.e., differential inputs and outputs) OTAs, we have a new issue concerning common-mode voltage control: Depending on the feedback network around the OTA, we might or might not have a defined dc operating point (common-mode wise). Think of the following scenario: If we implement an integrator with an OTA, then the feedback network from output to input consists of a capacitor. This means that the output of the OTA is loaded very high ohmic, and any small current mismatch between <span class="math inline">\(M_4\)</span>/<span class="math inline">\(M_7\)</span> or <span class="math inline">\(M_6\)</span>/<span class="math inline">\(M_8\)</span> (see <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;74</a>) will cause a strong deviation of the dc operating point at the output!</p>
+<p>We cannot accept that the dc operating points in a circuit are ill-defined. We thus need a way to establish the dc operating point. Using the diode-resistive load for the differential pair in <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;74</a> the dc operating point there is well-defined by the diode-connected <span class="math inline">\(M_{3,5}\)</span>. However, the output stage is different, and we need to add circuitry to also control the dc operating point there.</p>
+<p>One well-known way is to sense the common-mode voltage using two resistors (similar to <span class="math inline">\(R_{1,2}\)</span> in <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;74</a>), and compare this measured common-mode voltage to a reference voltage using an error amplifier. Then the output of the error amplifier controls the common-mode voltage, e.g., by driving the gates of <span class="math inline">\(M_{7,8}\)</span> in <a href="#fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;74</a>.</p>
 <div class="callout callout-style-default callout-important callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -5270,16 +5522,16 @@ R_\mathrm{m} &gt; \frac{2}{g_\mathrm{m}}.
 <p>In summary, stability investigations are critically important for differential circuits, and you should never forget to check for common-mode stability as well!</p>
 </div>
 </div>
-<p>Instead of a common-mode regulation loop (and all its complications regarding stability) often a common-mode setting is sufficient (after all, a somewhat imprecise setting of the dc points is good enough). A common-mode setting has the advantage that no error amplifier is required. We will also use this approach of a common-mode setting in the adapted differential OTA shown in <a href="#fig-diff-ota-resload-miller-cm" class="quarto-xref">Figure&nbsp;75</a>.</p>
+<p>Instead of a common-mode regulation loop (and all its complications regarding stability) often a common-mode setting is sufficient (after all, a somewhat imprecise setting of the dc points is good enough). A common-mode setting has the advantage that no error amplifier is required. We will also use this approach of a common-mode setting in the adapted differential OTA shown in <a href="#fig-diff-ota-resload-miller-cm" class="quarto-xref">Figure&nbsp;76</a>.</p>
 <div id="cell-fig-diff-ota-resload-miller-cm" class="cell" data-execution_count="57">
 <div class="cell-output cell-output-display">
 <div id="fig-diff-ota-resload-miller-cm" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-diff-ota-resload-miller-cm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-diff-ota-resload-miller-cm-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-127" title="Figure&nbsp;75: Differential two-stage OTA with resistive load, Miller compensation and output common-mode control."><img src="aicd_files/figure-html/fig-diff-ota-resload-miller-cm-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-diff-ota-resload-miller-cm-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-127" title="Figure&nbsp;76: Differential two-stage OTA with resistive load, Miller compensation and output common-mode control."><img src="aicd_files/figure-html/fig-diff-ota-resload-miller-cm-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diff-ota-resload-miller-cm-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;75: Differential two-stage OTA with resistive load, Miller compensation and output common-mode control.
+Figure&nbsp;76: Differential two-stage OTA with resistive load, Miller compensation and output common-mode control.
 </figcaption>
 </figure>
 </div>
@@ -5289,7 +5541,7 @@ Figure&nbsp;75: Differential two-stage OTA with resistive load, Miller compensat
 <p><span class="math display">\[
 V_\mathrm{out,cm} = V_\mathrm{GS7,8} + \frac{R_{3,4} I_\mathrm{D11}}{2}.
 \]</span></p>
-<p>We can realize the advantage of using the resistor/MOSFET load in the input as well as the output stage when we calculate the common-mode gain of the OTA. We realize that we can use half-circuits due to the inherent symmetry of the circuit in <a href="#fig-diff-ota-resload" class="quarto-xref">Figure&nbsp;72</a>. The gain of the first stage (the MOSFET-diode loaded differential pair <span class="math inline">\(M_{1,2}\)</span>) is given by (using <a href="#eq-differential-pair-cm" class="quarto-xref">Equation&nbsp;13</a>)</p>
+<p>We can realize the advantage of using the resistor/MOSFET load in the input as well as the output stage when we calculate the common-mode gain of the OTA. We realize that we can use half-circuits due to the inherent symmetry of the circuit in <a href="#fig-diff-ota-resload" class="quarto-xref">Figure&nbsp;73</a>. The gain of the first stage (the MOSFET-diode loaded differential pair <span class="math inline">\(M_{1,2}\)</span>) is given by (using <a href="#eq-differential-pair-cm" class="quarto-xref">Equation&nbsp;13</a>)</p>
 <p><span id="eq-diff-ota-cmgain1"><span class="math display">\[
 A_\mathrm{cm,1} \approx -\frac{1}{g_\mathrm{m3,5}} \cdot \frac{g_\mathrm{m1,2} g_\mathrm{ds10}}{2g_\mathrm{m1,2} + g_\mathrm{ds10}} \approx -\frac{g_\mathrm{ds10}}{2g_\mathrm{m3,5}}.
 \tag{60}\]</span></span></p>
@@ -5325,23 +5577,23 @@ A_\mathrm{d} = A_\mathrm{d,1} A_\mathrm{d,2} = \frac{g_\mathrm{m1,2} g_\mathrm{m
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Keep the technique shown in <a href="#fig-diff-ota-resload-miller-cm" class="quarto-xref">Figure&nbsp;75</a> (using <span class="math inline">\(R_{3,4}\)</span> and <span class="math inline">\(M_{11}\)</span>) in mind: You can always modify a bias point by injecting a dc current into a node, or by pulling a dc current out of a node (or do both to increase or lower the quiescent current through a resistor or transistor)! Since we likely have already current mirrors in the circuit it is usually a minor effort adding MOSFETs to create these bias currents.</p>
+<p>Keep the technique shown in <a href="#fig-diff-ota-resload-miller-cm" class="quarto-xref">Figure&nbsp;76</a> (using <span class="math inline">\(R_{3,4}\)</span> and <span class="math inline">\(M_{11}\)</span>) in mind: You can always modify a bias point by injecting a dc current into a node, or by pulling a dc current out of a node (or do both to increase or lower the quiescent current through a resistor or transistor)! Since we likely have already current mirrors in the circuit it is usually a minor effort adding MOSFETs to create these bias currents.</p>
 </div>
 </div>
 </section>
 <section id="final-differential-ota" class="level2" data-number="13.3">
 <h2 data-number="13.3" class="anchored" data-anchor-id="final-differential-ota"><span class="header-section-number">13.3</span> Final Differential OTA</h2>
 <p>When designing the OTA with the above-mentioned techniques like Miller compensation and the common-mode setting, we find that we have issues with common-mode stability. There is one issue not obvious at first sight with the MOSFET-R load of the first stage: At the node <span class="math inline">\(X\)</span> there is significant capacitance due to the gates of <span class="math inline">\(M_{3,5}\)</span>. This capacitance forms a low-pass response with the resistance of <span class="math inline">\(R_{1,2}\)</span> and thus creates a low-frequency pole. This pole is in the common-mode path, and leads to a zero for the common-mode gain.</p>
-<p>In other words: At low frequencies, the common-mode gain is given by <a href="#eq-diff-ota-cmgain" class="quarto-xref">Equation&nbsp;62</a>, but at higher frequencies (above the pole at node <span class="math inline">\(X\)</span>) the gates of <span class="math inline">\(M_{3,5}\)</span> can no longer follow the drains, so these transistors stop acting as diodes and behave as current sources instead. The common-mode load of a half circuit consequently increases from <span class="math inline">\(g_\mathrm{m3,5}^{-1}\)</span> to <span class="math inline">\(R_{1,2} \parallel g_\mathrm{ds3,5}^{-1}\)</span>, and the common-mode gain increases significantly. We need to counteract this effect by adding a capacitor in parallel to <span class="math inline">\(R_{1,2}\)</span>, as shown in <a href="#fig-diff-ota-final" class="quarto-xref">Figure&nbsp;76</a>. We use the opportunity to also add a series resistor to this capacitor to introduce an additional zero to improve phase margin.</p>
+<p>In other words: At low frequencies, the common-mode gain is given by <a href="#eq-diff-ota-cmgain" class="quarto-xref">Equation&nbsp;62</a>, but at higher frequencies (above the pole at node <span class="math inline">\(X\)</span>) the gates of <span class="math inline">\(M_{3,5}\)</span> can no longer follow the drains, so these transistors stop acting as diodes and behave as current sources instead. The common-mode load of a half circuit consequently increases from <span class="math inline">\(g_\mathrm{m3,5}^{-1}\)</span> to <span class="math inline">\(R_{1,2} \parallel g_\mathrm{ds3,5}^{-1}\)</span>, and the common-mode gain increases significantly. We need to counteract this effect by adding a capacitor in parallel to <span class="math inline">\(R_{1,2}\)</span>, as shown in <a href="#fig-diff-ota-final" class="quarto-xref">Figure&nbsp;77</a>. We use the opportunity to also add a series resistor to this capacitor to introduce an additional zero to improve phase margin.</p>
 <div id="cell-fig-diff-ota-final" class="cell" data-execution_count="58">
 <div class="cell-output cell-output-display">
 <div id="fig-diff-ota-final" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-diff-ota-final-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-diff-ota-final-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-128" title="Figure&nbsp;76: Differential two-stage OTA with adapted MOSFET-R load of first stage and output common-mode control by MOSFET-R load in second stage."><img src="aicd_files/figure-html/fig-diff-ota-final-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-diff-ota-final-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-128" title="Figure&nbsp;77: Differential two-stage OTA with adapted MOSFET-R load of first stage and output common-mode control by MOSFET-R load in second stage."><img src="aicd_files/figure-html/fig-diff-ota-final-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diff-ota-final-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;76: Differential two-stage OTA with adapted MOSFET-R load of first stage and output common-mode control by MOSFET-R load in second stage.
+Figure&nbsp;77: Differential two-stage OTA with adapted MOSFET-R load of first stage and output common-mode control by MOSFET-R load in second stage.
 </figcaption>
 </figure>
 </div>
@@ -5352,20 +5604,20 @@ Figure&nbsp;76: Differential two-stage OTA with adapted MOSFET-R load of first s
 <div id="fig-diff-ota-design" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-diff-ota-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="./xschem/ota-diff.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-129" title="Figure&nbsp;77: Differential OTA design in Xschem."><img src="./xschem/ota-diff.svg" class="img-fluid figure-img"></a>
+<a href="./xschem/ota-diff.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-129" title="Figure&nbsp;78: Differential OTA design in Xschem."><img src="./xschem/ota-diff.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diff-ota-design-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;77: Differential OTA design in Xschem.
+Figure&nbsp;78: Differential OTA design in Xschem.
 </figcaption>
 </figure>
 </div>
 <div id="fig-diff-ota-design-tb-gain" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-diff-ota-design-tb-gain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="./xschem/ota-diff_tb-acol.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-130" title="Figure&nbsp;78: Simulation testbench of the differential OTA design (DM and CM gain analysis)."><img src="./xschem/ota-diff_tb-acol.svg" class="img-fluid figure-img"></a>
+<a href="./xschem/ota-diff_tb-acol.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-130" title="Figure&nbsp;79: Simulation testbench of the differential OTA design (DM and CM gain analysis)."><img src="./xschem/ota-diff_tb-acol.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diff-ota-design-tb-gain-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;78: Simulation testbench of the differential OTA design (DM and CM gain analysis).
+Figure&nbsp;79: Simulation testbench of the differential OTA design (DM and CM gain analysis).
 </figcaption>
 </figure>
 </div>
@@ -5373,31 +5625,31 @@ Figure&nbsp;78: Simulation testbench of the differential OTA design (DM and CM g
 </section>
 <section id="differential-ota-variants" class="level2" data-number="13.4">
 <h2 data-number="13.4" class="anchored" data-anchor-id="differential-ota-variants"><span class="header-section-number">13.4</span> Differential OTA Variants</h2>
-<p>For inspiration we want to discuss two further variants of the differential OTA. The first one is shown in <a href="#fig-diff-ota-telescopic" class="quarto-xref">Figure&nbsp;79</a> and is a telescopic OTA. The telescopic OTA is a single-stage OTA and is the differential version of the single-ended OTA shown in <a href="#fig-improved-ota" class="quarto-xref">Figure&nbsp;59</a>. It shares its advantages and disadvantages: Stability is often not an issue (because it is single-stage), and the current consumption is low, as there is only one main current branch. The biggest disadvantage is the limited output swing, as we have to stack six MOSFETs on top of each other. Accounting for a minimum headroom per transistor of about 0.1 V, we require at least 0.6V, likely more in practice. This might be an issue in low-voltage designs.</p>
+<p>For inspiration we want to discuss two further variants of the differential OTA. The first one is shown in <a href="#fig-diff-ota-telescopic" class="quarto-xref">Figure&nbsp;80</a> and is a telescopic OTA. The telescopic OTA is a single-stage OTA and is the differential version of the single-ended OTA shown in <a href="#fig-improved-ota" class="quarto-xref">Figure&nbsp;59</a>. It shares its advantages and disadvantages: Stability is often not an issue (because it is single-stage), and the current consumption is low, as there is only one main current branch. The biggest disadvantage is the limited output swing, as we have to stack six MOSFETs on top of each other. Accounting for a minimum headroom per transistor of about 0.1 V, we require at least 0.6V, likely more in practice. This might be an issue in low-voltage designs.</p>
 <div id="cell-fig-diff-ota-telescopic" class="cell" data-execution_count="59">
 <div class="cell-output cell-output-display">
 <div id="fig-diff-ota-telescopic" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-diff-ota-telescopic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-diff-ota-telescopic-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-131" title="Figure&nbsp;79: The telescopic differential OTA (output common-mode regulation and biasing details are not shown)."><img src="aicd_files/figure-html/fig-diff-ota-telescopic-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-diff-ota-telescopic-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-131" title="Figure&nbsp;80: The telescopic differential OTA (output common-mode regulation and biasing details are not shown)."><img src="aicd_files/figure-html/fig-diff-ota-telescopic-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diff-ota-telescopic-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;79: The telescopic differential OTA (output common-mode regulation and biasing details are not shown).
+Figure&nbsp;80: The telescopic differential OTA (output common-mode regulation and biasing details are not shown).
 </figcaption>
 </figure>
 </div>
 </div>
 </div>
-<p>Another very popular single-stage differential OTA is the so-called <em>folded-cascode OTA</em>, shown in <a href="#fig-diff-ota-folded" class="quarto-xref">Figure&nbsp;80</a>. The folded-cascode OTA has a larger output swing than the telescopic OTA, as we only need to stack four MOSFETs on top of each other. However, the current consumption is higher, as we have three current branches (one for the input pair, and two for the differential cascode stage). The folded-cascode OTA is a very popular choice for high-gain, moderate-speed OTAs.</p>
+<p>Another very popular single-stage differential OTA is the so-called <em>folded-cascode OTA</em>, shown in <a href="#fig-diff-ota-folded" class="quarto-xref">Figure&nbsp;81</a>. The folded-cascode OTA has a larger output swing than the telescopic OTA, as we only need to stack four MOSFETs on top of each other. However, the current consumption is higher, as we have three current branches (one for the input pair, and two for the differential cascode stage). The folded-cascode OTA is a very popular choice for high-gain, moderate-speed OTAs.</p>
 <div id="cell-fig-diff-ota-folded" class="cell" data-execution_count="60">
 <div class="cell-output cell-output-display">
 <div id="fig-diff-ota-folded" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-diff-ota-folded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-diff-ota-folded-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-132" title="Figure&nbsp;80: The folded-cascode differential OTA (output common-mode regulation and biasing details are not shown)."><img src="aicd_files/figure-html/fig-diff-ota-folded-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-diff-ota-folded-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-132" title="Figure&nbsp;81: The folded-cascode differential OTA (output common-mode regulation and biasing details are not shown)."><img src="aicd_files/figure-html/fig-diff-ota-folded-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-diff-ota-folded-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;80: The folded-cascode differential OTA (output common-mode regulation and biasing details are not shown).
+Figure&nbsp;81: The folded-cascode differential OTA (output common-mode regulation and biasing details are not shown).
 </figcaption>
 </figure>
 </div>
@@ -5443,16 +5695,16 @@ Figure&nbsp;80: The folded-cascode differential OTA (output common-mode regulati
 </section>
 <section id="sec-middlebrook-method" class="level1" data-number="16">
 <h1 data-number="16"><span class="header-section-number">16</span> Appendix: Middlebrook’s Method</h1>
-<p>If we want to do a closed-loop gain analysis (for stability or other investigations), we have the need to break the loop at one point, apply a stimulus, and monitor the response on the other end. By doing this we want to keep the loading (i.e.&nbsp;the impedance) on both ends similar to the original case. To achieve this, we break the loop at one point by inserting (1) an ac voltage source, and (2) attaching an ac current source, as shown in <a href="#fig-middlebrook-voltage" class="quarto-xref">Figure&nbsp;81</a> and <a href="#fig-middlebrook-current" class="quarto-xref">Figure&nbsp;82</a>. The derivation of this approach is presented in <span class="citation" data-cites="Middlebrook_1975">(<a href="#ref-Middlebrook_1975" role="doc-biblioref">Middlebrook 1975</a>)</span>, and has the big advantage that loading is not changed compared to the closed-loop situation, and the bias points are also unchanged.</p>
+<p>If we want to do a closed-loop gain analysis (for stability or other investigations), we have the need to break the loop at one point, apply a stimulus, and monitor the response on the other end. By doing this we want to keep the loading (i.e.&nbsp;the impedance) on both ends similar to the original case. To achieve this, we break the loop at one point by inserting (1) an ac voltage source, and (2) attaching an ac current source, as shown in <a href="#fig-middlebrook-voltage" class="quarto-xref">Figure&nbsp;82</a> and <a href="#fig-middlebrook-current" class="quarto-xref">Figure&nbsp;83</a>. The derivation of this approach is presented in <span class="citation" data-cites="Middlebrook_1975">(<a href="#ref-Middlebrook_1975" role="doc-biblioref">Middlebrook 1975</a>)</span>, and has the big advantage that loading is not changed compared to the closed-loop situation, and the bias points are also unchanged.</p>
 <div id="cell-fig-middlebrook-voltage" class="cell" data-execution_count="61">
 <div class="cell-output cell-output-display">
 <div id="fig-middlebrook-voltage" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-middlebrook-voltage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-middlebrook-voltage-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-133" title="Figure&nbsp;81: Middlebrook voltage loop gain simulation."><img src="aicd_files/figure-html/fig-middlebrook-voltage-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-middlebrook-voltage-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-133" title="Figure&nbsp;82: Middlebrook voltage loop gain simulation."><img src="aicd_files/figure-html/fig-middlebrook-voltage-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-middlebrook-voltage-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;81: Middlebrook voltage loop gain simulation.
+Figure&nbsp;82: Middlebrook voltage loop gain simulation.
 </figcaption>
 </figure>
 </div>
@@ -5463,10 +5715,10 @@ Figure&nbsp;81: Middlebrook voltage loop gain simulation.
 <div id="fig-middlebrook-current" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-middlebrook-current-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-middlebrook-current-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-134" title="Figure&nbsp;82: Middlebrook current loop gain simulation."><img src="aicd_files/figure-html/fig-middlebrook-current-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-middlebrook-current-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-134" title="Figure&nbsp;83: Middlebrook current loop gain simulation."><img src="aicd_files/figure-html/fig-middlebrook-current-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-middlebrook-current-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;82: Middlebrook current loop gain simulation.
+Figure&nbsp;83: Middlebrook current loop gain simulation.
 </figcaption>
 </figure>
 </div>
@@ -5487,16 +5739,16 @@ T(s) = \frac{T_\mathrm{v} T_\mathrm{i} - 1}{T_\mathrm{v} + T_\mathrm{i} + 2} = \
 <h1 data-number="17"><span class="header-section-number">17</span> Appendix: Useful Circuit Theorems</h1>
 <section id="sec-miller-theorem" class="level2" data-number="17.1">
 <h2 data-number="17.1" class="anchored" data-anchor-id="sec-miller-theorem"><span class="header-section-number">17.1</span> Miller’s Theorem</h2>
-<p>Using Miller’s theorem we can find the equivalent circuit of an impedance connected between two nodes, if we know the transfer function between these nodes. The original situation is shown in <a href="#fig-miller-theorem" class="quarto-xref">Figure&nbsp;83</a>, and the equivalent circuit is shown in <a href="#fig-miller-theorem-equivalent" class="quarto-xref">Figure&nbsp;84</a>.</p>
+<p>Using Miller’s theorem we can find the equivalent circuit of an impedance connected between two nodes, if we know the transfer function between these nodes. The original situation is shown in <a href="#fig-miller-theorem" class="quarto-xref">Figure&nbsp;84</a>, and the equivalent circuit is shown in <a href="#fig-miller-theorem-equivalent" class="quarto-xref">Figure&nbsp;85</a>.</p>
 <div id="cell-fig-miller-theorem" class="cell" data-execution_count="63">
 <div class="cell-output cell-output-display">
 <div id="fig-miller-theorem" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-miller-theorem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-miller-theorem-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-135" title="Figure&nbsp;83: An impedance connected between two nodes A and B."><img src="aicd_files/figure-html/fig-miller-theorem-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-miller-theorem-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-135" title="Figure&nbsp;84: An impedance connected between two nodes A and B."><img src="aicd_files/figure-html/fig-miller-theorem-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-miller-theorem-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;83: An impedance connected between two nodes A and B.
+Figure&nbsp;84: An impedance connected between two nodes A and B.
 </figcaption>
 </figure>
 </div>
@@ -5507,10 +5759,10 @@ Figure&nbsp;83: An impedance connected between two nodes A and B.
 <div id="fig-miller-theorem-equivalent" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-miller-theorem-equivalent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-miller-theorem-equivalent-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-136" title="Figure&nbsp;84: An equivalent circuit using Miller’s theorem."><img src="aicd_files/figure-html/fig-miller-theorem-equivalent-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-miller-theorem-equivalent-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-136" title="Figure&nbsp;85: An equivalent circuit using Miller’s theorem."><img src="aicd_files/figure-html/fig-miller-theorem-equivalent-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-miller-theorem-equivalent-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;84: An equivalent circuit using Miller’s theorem.
+Figure&nbsp;85: An equivalent circuit using Miller’s theorem.
 </figcaption>
 </figure>
 </div>
@@ -5555,10 +5807,10 @@ V_\mathrm{n,rms}^2 = kT \left( \frac{1}{C_\infty} - \frac{1}{C_0} \right),
 <div id="fig-basic-ota-small-signal-zout" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-basic-ota-small-signal-zout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<a href="aicd_files/figure-html/fig-basic-ota-small-signal-zout-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-137" title="Figure&nbsp;85: 5-transistor OTA small-signal model for output impedance calculations."><img src="aicd_files/figure-html/fig-basic-ota-small-signal-zout-output-1.svg" class="img-fluid figure-img"></a>
+<a href="aicd_files/figure-html/fig-basic-ota-small-signal-zout-output-1.svg" class="lightbox" data-gallery="quarto-lightbox-gallery-137" title="Figure&nbsp;86: 5-transistor OTA small-signal model for output impedance calculations."><img src="aicd_files/figure-html/fig-basic-ota-small-signal-zout-output-1.svg" class="img-fluid figure-img"></a>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-basic-ota-small-signal-zout-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;85: 5-transistor OTA small-signal model for output impedance calculations.
+Figure&nbsp;86: 5-transistor OTA small-signal model for output impedance calculations.
 </figcaption>
 </figure>
 </div>
