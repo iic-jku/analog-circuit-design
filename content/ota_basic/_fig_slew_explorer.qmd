@@ -39,9 +39,10 @@ limitations under the License.
 #slw-root .slw-readout p { margin: 0; }
 #slw-root .slw-live { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 /* An italic symbol, scaled by about 1.1 to the x-height of the text as MathJax does, with an upright subscript */
-#slw-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 1; }
-#slw-root i + sub, #slw-root i + sup, #slw-root .slw-tm { font-family: "Fig TeX Main", serif; }
-#slw-root .slw-tm { font-weight: normal; font-size: 1.1em; line-height: 1; }
+/* line-height 0: the TeX woff files declare almost no ascent and descent, so with 1 a symbol or its subscript would push its line apart */
+#slw-root i { font-family: "Fig TeX Math", serif; font-style: italic; font-weight: normal; font-size: 1.1em; line-height: 0; }
+#slw-root i + sub, #slw-root i + sup, #slw-root .slw-tm { font-family: "Fig TeX Main", serif; line-height: 0; }
+#slw-root .slw-tm { font-weight: normal; font-size: 1.1em; line-height: 0; }
 /* The row heads of the readout are bold, the symbols in them are not */
 #slw-root th i + sub { font-weight: normal; }
 .reveal #slw-root { font-size: 18px; }
