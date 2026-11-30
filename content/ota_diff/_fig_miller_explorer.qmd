@@ -19,10 +19,12 @@ limitations under the License.
 <style>
 /* Style and script sit outside the figure div, so that slides/_tools/check_numbers.py finds the figure number close to its label */
 #mlr-root { text-align: left; container-type: inline-size; }
-#mlr-root .mlr-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "bode" "step" "readout"; }
+#mlr-root .mlr-grid { display: grid; gap: 0.6em 1.2em; grid-template-columns: minmax(0, 1fr); grid-template-areas: "controls" "splane" "bode" "step" "readout"; }
 #mlr-root .mlr-controls { grid-area: controls; display: grid; grid-template-columns: max-content minmax(8em, 1fr) 5.5em; gap: 0.25em 0.8em; align-items: center; font-size: 0.9em; }
 #mlr-root .mlr-controls label { margin: 0; }
 #mlr-root .mlr-controls input[type=number] { padding: 0.1em 0.3em; font: inherit; width: 100%; box-sizing: border-box; }
+#mlr-root .mlr-splane { grid-area: splane; overflow-x: auto; max-width: 640px; }
+#mlr-root .mlr-splane svg { min-width: 480px; }
 #mlr-root .mlr-bode { grid-area: bode; overflow-x: auto; }
 #mlr-root .mlr-bode svg { min-width: 560px; }
 #mlr-root .mlr-step { grid-area: step; max-width: 460px; }
@@ -39,10 +41,11 @@ body.quarto-dark #mlr-root .mlr-viol { color: #f08a80; }
 body.quarto-dark #mlr-root .mlr-na { color: #a3b3b8; }
 #mlr-root .visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @container (min-width: 640px) {
-  #mlr-root .mlr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "controls controls" "bode bode" "step readout"; }
+  #mlr-root .mlr-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "controls controls" "splane splane" "bode bode" "step readout"; }
 }
 @container (min-width: 1000px) {
-  #mlr-root .mlr-grid { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-areas: "bode controls" "bode step" "readout step"; align-items: start; }
+  #mlr-root .mlr-grid { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); grid-template-areas: "bode controls" "bode splane" "readout step"; align-items: start; }
+  #mlr-root .mlr-splane { max-width: none; }
 }
 @container (max-width: 575.98px) {
   #mlr-root .mlr-controls { grid-template-columns: 1fr 5.5em; }
@@ -53,6 +56,7 @@ body.quarto-dark #mlr-root .mlr-na { color: #a3b3b8; }
 .reveal #mlr-root { font-size: 17px; }
 .reveal #mlr-root i { font-style: italic; }
 .reveal #mlr-root .mlr-grid { row-gap: 0.3em; }
+.reveal #mlr-root .mlr-step { max-width: 410px; }
 .reveal #mlr-root .mlr-readout p { margin-top: 0.15em; }
 .reveal #mlr-root .mlr-table th, .reveal #mlr-root .mlr-table td { padding: 0.05em 0.5em; }
 </style>
@@ -64,6 +68,7 @@ body.quarto-dark #mlr-root .mlr-na { color: #a3b3b8; }
 <div id="mlr-root">
 <div class="mlr-grid">
 <div class="mlr-controls"></div>
+<div class="mlr-splane"></div>
 <div class="mlr-bode"></div>
 <div class="mlr-step"></div>
 <div class="mlr-readout"></div>
@@ -73,7 +78,7 @@ body.quarto-dark #mlr-root .mlr-na { color: #a3b3b8; }
 </div>
 ```
 
-Interactive Miller compensation of the stage of @fig-miller-comp-model in a unity-gain buffer with illustrative values: (a) poles and zero of the loop gain, (b) its Bode plot, and (c) the step response of the closed loop.
+Interactive Miller compensation of the stage of @fig-miller-comp-model in a unity-gain buffer with illustrative values: (a) poles and zero in the $s$-plane, (b) Bode plot of the loop gain, and (c) step response of the closed loop.
 :::
 
 ```{=html}
@@ -172,8 +177,9 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
     const hz = s => s * 1e9 / (2 * Math.PI), poles = roots(D);   // rad/ns to Hz
     const book = {p1: -gin * gout / (Cm * gm) / (2 * Math.PI), p2: -gm / (CL + Cin + Cin * CL / Cm) / (2 * Math.PI),
                   z: gmRm === 1 ? Infinity : gm / (Cm * (1 - gmRm)) / (2 * Math.PI)};
-    return {gmRm, N, Dcl, poles, cl: roots(Dcl), T0: N[0] / D[0],
-      polesHz: poles.map(r => cx(hz(r.re), hz(r.im))),
+    const cl = roots(Dcl);
+    return {gmRm, N, Dcl, poles, cl, T0: N[0] / D[0],
+      polesHz: poles.map(r => cx(hz(r.re), hz(r.im))), clHz: cl.map(r => cx(hz(r.re), hz(r.im))),
       zero: N.length > 1 ? hz(-N[0] / N[1]) : Infinity,  // Hz, positive in the right half-plane
       // eq-miller-comp-pz drops gout Cin + gin CL against gm Cm. Below a factor of 3 it is not valid, which includes every
       // setting where the two approximations trade places. Rounded, so that 15 fF at 1 pF counts as valid on every platform.
@@ -254,79 +260,140 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
     `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${aria}" style="width: 100%; height: auto; display: block;"><desc>${desc}</desc>` +
     `<rect x="0" y="0" width="${w}" height="${h}" fill="white"/>${body}</svg>`;
 
-  const DESC_BODE = "Top: the poles as crosses and the zero as a circle at their magnitude on a logarithmic frequency axis, " +
-    "in a lane for the right half-plane and one for the left half-plane, each with a blue row for the book's equations and a black row for the exact result, " +
-    "and gray crosses for the poles without Miller capacitor. Below: magnitude and phase of the loop gain on the same axis, " +
+  const DESC_SPLANE = "The s-plane with the real part of s/2π to the right, the imaginary part upward, and the stable left half-plane hatched, " +
+    "on a linear scale that follows the unity-gain frequency, which the dashed circle marks: the poles of the loop gain as crosses and its zero as a circle, " +
+    "blue for the book's equations and black for the exact result, the poles of the closed loop as black dots, and triangles at the edge for roots outside the plot.";
+  const DESC_BODE = "Top: the exact poles as crosses and the zero as a circle at their magnitude on a logarithmic frequency axis, " +
+    "with gray crosses for the poles without Miller capacitor. Below: magnitude and phase of the loop gain on the same axis, " +
     "with a dashed line at the unity-gain frequency and an arrow for the phase margin.";
   const DESC_STEP = "Output voltage of the unity-gain buffer over time after an input step of 1, with the input step as a gray dashed line.";
 
+  // Symbols of a pole, a zero and a closed-loop pole, shared by (a) and (b)
+  const cross = (x, y, col, r) => line(x - r, y - r, x + r, y + r, col, 2) + line(x - r, y + r, x + r, y - r, col, 2);
+  const circ = (x, y, col, r = 4.5) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="white" stroke="${col}" stroke-width="2"/>`;
+  const dot = (x, y, col) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="3.5" fill="${col}"/>`;
+  // Names in one row: close marks share one label, and labels keep 6 px apart, pushed right from lo first, then back left from hi.
+  // The boxes of the labels go into boxes, if given.
+  function labelRow(pl, yLab, lo, hi, boxes) {
+    pl.sort((p, q) => p.x - q.x);
+    const groups = [];
+    for (const p of pl) {
+      const g = groups[groups.length - 1];
+      if (g && p.x - g.x1 < 12) { g.names.push(p.name); g.x1 = p.x; g.len += p.len + 2; } else groups.push({x0: p.x, x1: p.x, names: [p.name], len: p.len, col: p.col});
+    }
+    const ws = groups.map(g => g.len * 7.5), xc = [];
+    groups.forEach((g, i) => { xc[i] = Math.max((g.x0 + g.x1) / 2, i ? xc[i - 1] + (ws[i - 1] + ws[i]) / 2 + 6 : lo + ws[i] / 2); });
+    for (let i = groups.length - 1, lim = hi; i >= 0; i--) { xc[i] = Math.min(xc[i], lim - ws[i] / 2); lim = xc[i] - ws[i] / 2 - 6; }
+    if (boxes) groups.forEach((g, i) => boxes.push([xc[i] - ws[i] / 2, yLab - 13, xc[i] + ws[i] / 2, yLab + 6]));
+    return groups.map((g, i) => text(xc[i], yLab, g.names.join(", "), "middle", g.col, 13, true)).join("");
+  }
+
+  function drawSplane(m, a) {
+    // The band between the legend and Y0 holds the title of the imaginary axis, where no mark can go
+    const W = 600, H = 180, X0 = 4, X1 = 596, Y0 = 36, Y1 = 176, y0 = (Y0 + Y1) / 2;
+    // Linear and equal on both axes: f_u sits at two thirds of the half height, the origin at 42 % of the width
+    const k = (y0 - Y0) / (1.5 * a.fu), x0 = X0 + 0.42 * (X1 - X0);
+    const XL = X0 + 6, XR = X1 - 22, YT = Y0 + 6, YB = Y1 - 6;    // a root beyond these edges becomes a triangle on them
+    const place = (re, im) => {
+      const x = x0 + re * k, y = y0 - im * k;
+      const [ex, out] = [[XL - x, "l"], [x - XR, "r"], [YT - y, "u"], [y - YB, "d"]].reduce((p, q) => q[0] > p[0] ? q : p);
+      return {x: Math.min(Math.max(x, XL), XR), y: Math.min(Math.max(y, YT), YB), out: ex > 0 ? out : null};
+    };
+    const tri = (p, col, open) => {
+      const [dx, dy] = {l: [-1, 0], r: [1, 0], u: [0, -1], d: [0, 1]}[p.out], bx = p.x - 2 * dx, by = p.y - 2 * dy;
+      return `<polygon points="${f1(p.x + 6 * dx)},${f1(p.y + 6 * dy)} ${f1(bx - 5 * dy)},${f1(by - 5 * dx)} ${f1(bx + 5 * dy)},${f1(by + 5 * dx)}" ` +
+             (open ? `fill="white" stroke="${col}" stroke-width="1.5"/>` : `fill="${col}"/>`);
+    };
+    const mark = (p, kind, col, r) => p.out ? tri(p, col, kind === "zero") : kind === "zero" ? circ(p.x, p.y, col, r) : kind === "cl" ? dot(p.x, p.y, col) : cross(p.x, p.y, col, r);
+    let s = `<defs><pattern id="mlr-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">` +
+            `<line x1="0" y1="0" x2="0" y2="6" stroke="#b3b3b3" stroke-width="1.2"/></pattern></defs>`;
+    s += text(4, 14, "(a)", "start", "black", 13) + cross(34, 10, "black", 4) + text(43, 14, "pole", "start", "black", 13) +
+         circ(84, 10, "black") + text(93, 14, "zero", "start", "black", 13) + dot(134, 10, "black") + text(143, 14, "closed-loop pole", "start", "black", 13) +
+         text(262, 14, "blue: book's equations", "start", BLUE, 13) + text(416, 14, "black: exact", "start", "black", 13);
+    // The stable left half-plane hatched as in the literature, the circle |s|/2π = f_u dashed
+    const r = a.fu * k;
+    s += `<rect x="${X0}" y="${Y0}" width="${f1(x0 - X0)}" height="${Y1 - Y0}" fill="url(#mlr-hatch)"/>` +
+         `<circle cx="${f1(x0)}" cy="${f1(y0)}" r="${f1(r)}" fill="none" stroke="${DARK}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    // Ticks 1, 2 or 5 times a power of ten and at least 40 px apart. The imaginary axis takes half that step if a full one does not fit,
+    // which is then at least 32 px, so that its label stays clear of the names above the real axis.
+    const want = 40 / k, e = Math.floor(Math.log10(want));
+    const step = [1, 2, 5, 10].map(c => c * Math.pow(10, e)).find(v => v >= want * (1 - 1e-9));
+    const stepIm = step * k <= y0 - YT ? step : step / 2, reT = [], imT = [];
+    for (let i = Math.ceil((XL + 10 - x0) / k / step); x0 + i * step * k <= XR - 10; i++) if (i) reT.push(i * step);
+    for (let i = 1; i * stepIm * k <= y0 - YT; i++) imT.push(i * stepIm, -i * stepIm);
+    const [um, up] = pfx(Math.max(step, ...reT.map(Math.abs)));
+    const tl = v => (v < 0 ? MINUS : "") + Number((Math.abs(v) / um).toPrecision(3));
+    // Boxes of the texts so far, estimated at 7.5 px per character, for the names of complex roots placed last. The legend row is one box.
+    const boxes = [[0, 0, W, 18]];
+    const box = (x, base, w, anchor) => { const x1 = anchor === "middle" ? x - w / 2 : anchor === "end" ? x - w : x; return [x1, base - 13, x1 + w, base + 6]; };
+    const free = b => b[0] >= 0 && b[2] <= W && b[3] <= H && boxes.every(o => b[0] > o[2] + 2 || o[0] > b[2] + 2 || b[1] > o[3] + 2 || o[1] > b[3] + 2);
+    const put = (x, base, str, len, anchor, col) => { boxes.push(box(x, base, len * 7.5, anchor)); return text(x, base, str, anchor, col, 13, true); };
+    // Open arrowheads, so that they differ from the triangles of roots outside the plot
+    s += line(X0, y0, X1, y0, "black", 1.2) + poly([[X1 - 8, y0 - 4.5], [X1, y0], [X1 - 8, y0 + 4.5]], "black", 1.2) +
+         line(x0, Y1, x0, Y0 - 12, "black", 1.2) + poly([[x0 - 4.5, Y0 - 4], [x0, Y0 - 12], [x0 + 4.5, Y0 - 4]], "black", 1.2);
+    for (const v of reT) s += line(x0 + v * k, y0 - 3, x0 + v * k, y0 + 3, "black") + put(x0 + v * k, y0 + 19, tl(v), tl(v).length, "middle", "black");
+    for (const v of imT) s += line(x0 - 3, y0 - v * k, x0 + 3, y0 - v * k, "black") + put(x0 + 6, y0 - v * k + 4, tl(v), tl(v).length, "start", "black");
+    const ax = part => `${part}{<tspan font-style="italic">s</tspan>}/2π (${up}Hz)`;
+    s += put(X1, y0 + 38, ax("Re"), 14, "end", "black") + put(x0 - 8, Y0 - 4, ax("Im"), 14, "end", "black") +
+         put(x0 + 0.71 * r + 4, y0 - 0.71 * r - 4, sym("f", "u"), 2, "start", DARK);
+    // Book poles and zero (larger, below), exact poles and zero, closed-loop poles
+    const bcol = m.bookValid ? BLUE : NV;
+    for (const v of [m.book.p1, m.book.p2]) s += mark(place(v, 0), "pole", bcol, 7);
+    if (isFinite(m.book.z)) s += mark(place(m.book.z, 0), "zero", BLUE, 7);
+    const ex = m.polesHz.map((p, i) => ({p: place(p.re, p.im), im: p.im, name: sym("s", "p" + (i + 1)), len: 4}));
+    if (isFinite(m.zero)) ex.push({p: place(m.zero, 0), im: 0, zero: true, name: sym("s", "z"), len: 3});
+    for (const q of ex) s += mark(q.p, q.zero ? "zero" : "pole", "black", 4.5);
+    for (const c of m.clHz) s += mark(place(c.re, c.im), "cl", "black");
+    // Names of the exact roots: real ones in a row above the axis, then each complex one at the first free place around its mark,
+    // above or below it first (beside it first for a triangle at the edge), then on rings 12, 24 and 36 px further out
+    s += labelRow(ex.filter(q => q.im === 0).map(q => ({x: q.p.x, name: q.name, len: q.len, col: "black"})), y0 - 10, X0 + 2, X1 - 2, boxes);
+    if (!isFinite(m.zero)) s += put(XR, y0 - 10, `${sym("s", "z")} at ∞`, 6, "end", DARK);
+    if (!m.bookValid) s += put(X1 - 4, Y1 - 4, "book: approximation not valid", 29, "end", NV);
+    for (const q of ex.filter(q => q.im !== 0)) {
+      const {x, y, out} = q.p, order = [];
+      for (const d of [0, 12, 24, 36]) {
+        const above = [x, y - 9 - d, "middle"], below = [x, y + 18 + d, "middle"], right = [x + 9 + d, y + 4, "start"], left = [x - 9 - d, y + 4, "end"];
+        const diag = [[x + 9 + d, y - 9 - d, "start"], [x + 9 + d, y + 18 + d, "start"], [x - 9 - d, y - 9 - d, "end"], [x - 9 - d, y + 18 + d, "end"]];
+        order.push(...(out === "r" ? [left, above, below, right] : out ? [right, above, below, left] : q.im > 0 ? [above, right, left, below] : [below, right, left, above]), ...diag);
+      }
+      const c = order.find(c => free(box(c[0], c[1], q.len * 7.5, c[2]))) || order[0];
+      s += put(c[0], c[1], q.name, q.len, c[2], "black");
+    }
+    const zs = isFinite(m.zero) ? `zero at ${sHz(cx(m.zero))}` : "zero at infinity";
+    return svg(W, H, `s-plane: poles of the loop gain at ${m.polesHz.map(sHz).join(", ")}, ${zs}, closed-loop poles at ${m.clHz.map(sHz).join(", ")}`, DESC_SPLANE, s);
+  }
+
   function drawBode(m, a) {
-    const W = 760, X0 = 104, X1 = 736, H = 414;
+    const W = 760, X0 = 104, X1 = 736, H = 324;
     const xf = f => X0 + (Math.log10(f) - LF0) / (LF1 - LF0) * (X1 - X0);
-    const yRB = 42, yRE = 56, yLB = 100, yLE = 114;       // rows: right half-plane book/exact, left half-plane book/exact
-    const YM0 = 146, YM1 = 266, YP0 = 282, YP1 = 390;     // magnitude 80 to -40 dB, phase 0 to -360°
+    const yR = 30;                                        // row of the magnitudes of the exact poles and zero
+    const YM0 = 56, YM1 = 176, YP0 = 192, YP1 = 300;      // magnitude 80 to -40 dB, phase 0 to -360°
     const ym = db => YM0 + (80 - db) / 120 * (YM1 - YM0), yp = d => YP0 - d / 360 * (YP1 - YP0);
     let s = `<defs><clipPath id="mlr-clip-m"><rect x="${X0}" y="${YM0}" width="${X1 - X0}" height="${YM1 - YM0}"/></clipPath>` +
             `<clipPath id="mlr-clip-p"><rect x="${X0}" y="${YP0}" width="${X1 - X0}" height="${YP1 - YP0}"/></clipPath></defs>`;
-    // Legend
-    const cross = (x, y, col, r) => line(x - r, y - r, x + r, y + r, col, 2) + line(x - r, y + r, x + r, y - r, col, 2);
-    const circ = (x, y, col) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="4.5" fill="white" stroke="${col}" stroke-width="2"/>`;
-    s += cross(X0 + 4, 10, "black", 4) + text(X0 + 13, 14, "pole", "start", "black", 13) +
-         circ(X0 + 54, 10, "black") + text(X0 + 63, 14, "zero", "start", "black", 13) +
-         text(X0 + 106, 14, "blue: book's equations", "start", BLUE, 13) + text(X0 + 254, 14, "black: exact", "start", "black", 13) +
-         cross(X0 + 344, 10, GRAY, 4) + text(X0 + 353, 14, `poles at ${sym("C", "m")} = 0`, "start", DARK, 13) +
-         line(X0 + 466, 10, X0 + 484, 10, DARK, 1.2, "4 3") + text(X0 + 490, 14, `unity gain ${sym("f", "u")}`, "start", DARK, 13);
-    // Lanes of the two half-planes, decade grid, unity-gain frequency
-    s += `<rect x="${X0}" y="${yRB - 8}" width="${X1 - X0 + 16}" height="${yRE - yRB + 16}" fill="#fbeaea"/>` +
-         `<rect x="${X0}" y="${yLB - 8}" width="${X1 - X0 + 16}" height="${yLE - yLB + 16}" fill="#f0f0f0"/>`;
+    // Legend, the row with the decade grid, the unity-gain frequency
+    s += text(4, 14, "(b)", "start", "black", 13) +
+         cross(X0 + 4, 10, GRAY, 4) + text(X0 + 13, 14, `poles at ${sym("C", "m")} = 0`, "start", DARK, 13) +
+         line(X0 + 136, 10, X0 + 154, 10, DARK, 1.2, "4 3") + text(X0 + 160, 14, `unity gain ${sym("f", "u")}`, "start", DARK, 13);
+    s += `<rect x="${X0}" y="${yR - 8}" width="${X1 - X0 + 16}" height="16" fill="#f0f0f0"/>`;
     for (let e = LF0; e <= LF1; e++) {
-      s += line(xf(Math.pow(10, e)), yRB - 8, xf(Math.pow(10, e)), YP1, GRID);
+      s += line(xf(Math.pow(10, e)), yR - 8, xf(Math.pow(10, e)), YP1, GRID);
       s += text(xf(Math.pow(10, e)), YP1 + 17, ["1k", "10k", "100k", "1M", "10M", "100M", "1G", "10G", "100G"][e - LF0], "middle", "black", 13);
     }
-    s += text(4, 14, "(a)", "start", "black", 13) + text(4, (yRB + yRE) / 2 + 4, "RHP", "start", "black", 13) +
-         text(4, (yLB + yLE) / 2 + 4, "LHP", "start", "black", 13);
-    for (const [y, name, col] of [[yRB, "book", BLUE], [yRE, "exact", "black"], [yLB, "book", BLUE], [yLE, "exact", "black"]])
-      s += text(X0 - 8, y + 4, name, "end", col, 13);
-    // Marks: a value above the axis end becomes a triangle at the end, close marks share one label
-    const marks = (list, y, col, yLab) => {
-      let out = "";
-      const pl = [];
-      for (const k of list) {
-        const x = xf(Math.abs(k.f));
-        if (x > X1) out += `<polygon points="${X1 + 4},${y - 5} ${X1 + 12},${y} ${X1 + 4},${y + 5}" fill="${k.col || col}"/>`;
-        else out += k.zero ? circ(x, y, k.col || col) : cross(x, y, k.col || col, 5);
-        if (k.name) pl.push({x: Math.min(x, X1 + 8), name: k.name, len: k.len, col: k.col || col});
-      }
-      pl.sort((p, q) => p.x - q.x);
-      const groups = [];
-      for (const p of pl) {
-        const g = groups[groups.length - 1];
-        if (g && p.x - g.x1 < 12) { g.names.push(p.name); g.x1 = p.x; g.len += p.len + 2; } else groups.push({x0: p.x, x1: p.x, names: [p.name], len: p.len, col: p.col});
-      }
-      // Labels keep 6 px apart: pushed right first, then back left from the right edge
-      const ws = groups.map(g => g.len * 7.5), xc = [];
-      groups.forEach((g, i) => { xc[i] = i ? Math.max((g.x0 + g.x1) / 2, xc[i - 1] + (ws[i - 1] + ws[i]) / 2 + 6) : (g.x0 + g.x1) / 2; });
-      for (let i = groups.length - 1, lim = W - 4; i >= 0; i--) { xc[i] = Math.min(xc[i], lim - ws[i] / 2); lim = xc[i] - ws[i] / 2 - 6; }
-      groups.forEach((g, i) => { out += text(xc[i], yLab, g.names.join(", "), "middle", g.col, 13); });
-      return out;
-    };
-    const rows = {RB: [], RE: [], LB: [], LE: []};
-    m.polesHz.forEach((p, i) => rows.LE.push({f: cabs(p), name: sym("s", "p" + (i + 1)), len: 4}));
-    const bcol = m.bookValid ? BLUE : NV;
-    rows.LB.push({f: m.book.p1, name: sym("s", "p1"), len: 4, col: bcol}, {f: m.book.p2, name: sym("s", "p2"), len: 4, col: bcol});
-    if (!m.bookValid) s += text(X0 + 4, yLB + 4, "approximation not valid", "start", NV, 13);
-    if (isFinite(m.zero)) {
-      rows[m.zero > 0 ? "RE" : "LE"].push({f: m.zero, zero: true, name: sym("s", "z"), len: 3});
-      rows[m.book.z > 0 ? "RB" : "LB"].push({f: m.book.z, zero: true, name: sym("s", "z"), len: 3});
-    } else {
-      s += text(X1 + 12, yRE + 18, `${sym("s", "z")} at ∞`, "end", DARK, 13);
-    }
-    s += marks(m.ghost.map(f => ({f})), yLE, GRAY, 0);
-    s += line(xf(a.fu), yRB - 8, xf(a.fu), YP1, DARK, 1.2, "4 3");
-    s += marks(rows.RB, yRB, BLUE, yRB - 11) + marks(rows.RE, yRE, "black", yRE + 18) +
-         marks(rows.LB, yLB, BLUE, yLB - 11) + marks(rows.LE, yLE, "black", yLE + 18);
+    s += text(X0 - 8, yR + 4, "|<tspan font-style=\"italic\">s</tspan>|/2π", "end", "black", 13);
+    // Marks at the magnitude: a value above the axis end becomes a triangle at the end
+    const marks = (list, col) => list.map(q => {
+      const x = xf(Math.abs(q.f));
+      return x > X1 ? `<polygon points="${X1 + 4},${yR - 5} ${X1 + 12},${yR} ${X1 + 4},${yR + 5}" ` + (q.zero ? `fill="white" stroke="${col}" stroke-width="1.5"/>` : `fill="${col}"/>`)
+        : q.zero ? circ(x, yR, col) : cross(x, yR, col, 5);
+    }).join("");
+    const ex = m.polesHz.map((p, i) => ({f: cabs(p), name: sym("s", "p" + (i + 1)), len: 4}));
+    if (isFinite(m.zero)) ex.push({f: m.zero, zero: true, name: sym("s", "z"), len: 3});
+    s += marks(m.ghost.map(f => ({f})), GRAY);
+    s += line(xf(a.fu), yR - 8, xf(a.fu), YP1, DARK, 1.2, "4 3");
+    s += marks(ex, "black") + labelRow(ex.map(q => ({x: Math.min(xf(Math.abs(q.f)), X1 + 8), name: q.name, len: q.len, col: "black"})), yR + 18, 4, W - 4);
     // Magnitude and phase of T
-    s += text(4, YM0 + 4, "(b)", "start", "black", 13) + text(4, (YM0 + YM1) / 2 + 4, "|<tspan font-style=\"italic\">T</tspan>| (dB)", "start", "black", 13) +
+    s += text(4, (YM0 + YM1) / 2 + 4, "|<tspan font-style=\"italic\">T</tspan>| (dB)", "start", "black", 13) +
          text(4, (YP0 + YP1) / 2 + 4, "phase (°)", "start", "black", 13);
     for (let db = -40; db <= 80; db += 20) {
       s += line(X0, ym(db), X1, ym(db), db === 0 ? REF : GRID, db === 0 ? 1.2 : 1);
@@ -353,7 +420,7 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
   }
 
   function drawStep(a) {
-    const W = 400, H = 250, X0 = 40, X1 = 388, Y0 = 30, Y1 = 210;   // output from -0.25 to 2
+    const W = 400, H = 220, X0 = 40, X1 = 388, Y0 = 30, Y1 = 180;   // output from -0.25 to 2
     const xt = t => X0 + t / a.time.span * (X1 - X0), yv = v => Y0 + (2 - v) / 2.25 * (Y1 - Y0);
     let s = `<defs><clipPath id="mlr-clip-s"><rect x="${X0}" y="${Y0}" width="${X1 - X0}" height="${Y1 - Y0}"/></clipPath></defs>`;
     s += text(4, 16, `(c) ${sym("V", "out")} for a unit step of ${sym("V", "in")}`, "start", "black", 13);
@@ -410,6 +477,7 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
     }
     for (const c of controls) input(c.k, "range").setAttribute("aria-valuetext", `${state[c.k]} ${c.unit}`);
     const m = model(state), a = analyze(m);
+    root.querySelector(".mlr-splane").innerHTML = drawSplane(m, a);
     root.querySelector(".mlr-bode").innerHTML = drawBode(m, a);
     root.querySelector(".mlr-step").innerHTML = drawStep(a);
     root.querySelector(".mlr-readout").innerHTML = readout(m, a);
@@ -433,9 +501,9 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
 ::: {.mlr-legend}
 The first stage is a transconductance $\gm[1]$ that drives $I_\mathrm{in} = \gm[1] (V_\mathrm{out} - V_\mathrm{in})$ into the gate node, so the loop gain $T(s) = -\gm[1] V_\mathrm{out}/I_\mathrm{in}$ is positive at dc, since the stage inverts, and the feedback is negative. The figure solves the nodal equations of the model including $R_\mathrm{m}$ exactly, finds the roots numerically, and computes the step response from the poles and residues of $T/(1+T)$. The values $\gm[1] = 1\,\text{mS}$, $g_\mathrm{in} = 20\,\mu\text{S}$, $C_\mathrm{in} = 100\,\text{fF}$, $\gm = 5\,\text{mS}$, and $g_\mathrm{out} = 50\,\mu\text{S}$ keep $\gm \gg g_\mathrm{in}, g_\mathrm{out}$ as the derivation of @eq-miller-comp-pz assumes and give $T(0) = 74.0\,\text{dB}$. The sliders for $C_\mathrm{m}$ and $C_\mathrm{L}$ step through E12 values.
 
-In (a), each pole (cross) and the zero (circle) sits at its magnitude $|s|/2\pi$ on the frequency axis of (b), in the lane of its half-plane (RHP red, LHP gray). The upper row of a lane (blue) holds $s_\mathrm{p1}$ and $s_\mathrm{p2}$ of @eq-miller-comp-pz and $s_\mathrm{z}$ of @eq-miller-zero-comp, the lower row (black) the exact result, and the gray crosses mark the poles $-g_\mathrm{in}/C_\mathrm{in}$ and $-g_\mathrm{out}/C_\mathrm{L}$ of @eq-miller-comp-kcl5 without $C_\mathrm{m}$. A complex pair sits at its magnitude with both names, a triangle at the right end stands for a value above 100 GHz, and "at ∞" marks the zero for $\gm R_\mathrm{m} = 1$. The zero of @eq-miller-zero-comp is exact. The exact poles are numbered by magnitude. The poles of @eq-miller-comp-pz need $\gm C_\mathrm{m}$ well above $g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L}$. They drift away from the exact poles as $C_\mathrm{m}$ gets smaller, turn gray as not valid below $\gm C_\mathrm{m} = 3 (g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L})$, and for $C_\mathrm{m}$ of a few fF even trade places. They also leave out $R_\mathrm{m}$, which adds a third pole $s_\mathrm{p3}$, moves $s_\mathrm{p2}$, and can turn both into a complex pair.
+In (a), the $s$-plane shows $s/2\pi$ with the real part to the right, the imaginary part upward, and the stable left half-plane hatched. Its linear scale follows the unity-gain frequency $f_\mathrm{u}$, which the dashed circle marks, so $s_\mathrm{p1}$ sits at the origin. Crosses mark the poles and circles the zero of the loop gain, blue for $s_\mathrm{p1}$ and $s_\mathrm{p2}$ of @eq-miller-comp-pz and $s_\mathrm{z}$ of @eq-miller-zero-comp, black for the exact result, and the black dots mark the poles of the closed loop, from which the step response in (c) follows. A triangle at the edge stands for a root outside the plot, an open one for the zero, and "at ∞" marks the zero for $\gm R_\mathrm{m} = 1$. The zero of @eq-miller-zero-comp is exact. The exact poles are numbered by magnitude. The poles of @eq-miller-comp-pz need $\gm C_\mathrm{m}$ well above $g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L}$. They drift away from the exact poles as $C_\mathrm{m}$ gets smaller, turn gray as not valid below $\gm C_\mathrm{m} = 3 (g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L})$, and for $C_\mathrm{m}$ of a few fF even trade places. They also leave out $R_\mathrm{m}$, which adds a third pole $s_\mathrm{p3}$, moves $s_\mathrm{p2}$, and can turn both into a complex pair.
 
-In (b), the darker lines mark 0 dB and $-180^\circ$, the dashed line through (a) and (b) and the dot mark the unity-gain frequency $f_\mathrm{u}$ with $|T| = 1$, and the arrow shows the phase margin (PM), green when it reaches the $60^\circ$ the section strives for and red below. In (c), the dashed line is the input step and the black curve the output, on a time axis that scales with $f_\mathrm{u}$, with the overshoot above the plot. The table lists the poles and the zero as $s/2\pi$.
+In (b), the row on top holds the exact poles and the zero at their magnitude $|s|/2\pi$, where the Bode plot bends, a complex pair with both names, and a triangle at its right end, open for the zero, stands for a value above 100 GHz. The gray crosses in the row mark the poles $-g_\mathrm{in}/C_\mathrm{in}$ and $-g_\mathrm{out}/C_\mathrm{L}$ of @eq-miller-comp-kcl5 without $C_\mathrm{m}$. The darker lines mark 0 dB and $-180^\circ$, the dashed line and the dot mark the unity-gain frequency $f_\mathrm{u}$ with $|T| = 1$, and the arrow shows the phase margin (PM), green when it reaches the $60^\circ$ the section strives for and red below. In (c), the dashed line is the input step and the black curve the output, on a time axis that scales with $f_\mathrm{u}$, with the overshoot above the plot. The table lists the poles and the zero as $s/2\pi$.
 :::
 :::
 :::
@@ -444,6 +512,6 @@ In (b), the darker lines mark 0 dB and $-180^\circ$, the dashed line through (a)
 ::: {#fig-miller-comp-explorer}
 The interactive version of this figure is part of the HTML version of this book: <https://iic-jku.github.io/analog-circuit-design/aicd.html#fig-miller-comp-explorer>.
 
-Interactive Miller compensation of the stage of @fig-miller-comp-model in a unity-gain buffer with illustrative values, with sliders for $C_\mathrm{m}$, $R_\mathrm{m}$, and $C_\mathrm{L}$, the exact poles and zero next to those of @eq-miller-comp-pz and @eq-miller-zero-comp, the Bode plot of the loop gain with its phase margin, and the step response of the closed loop.
+Interactive Miller compensation of the stage of @fig-miller-comp-model in a unity-gain buffer with illustrative values, with sliders for $C_\mathrm{m}$, $R_\mathrm{m}$, and $C_\mathrm{L}$, the exact poles and zero in the $s$-plane next to those of @eq-miller-comp-pz and @eq-miller-zero-comp together with the poles of the closed loop, the Bode plot of the loop gain with its phase margin, and the step response of the closed loop.
 :::
 :::
