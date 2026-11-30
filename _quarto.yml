@@ -50,3 +50,8 @@ format:
     fig-align: center
     lang: en-US
     lightbox: true
+    # Matplotlib cell outputs carry a fixed pixel width, so Quarto does not mark
+    # them `img-fluid`; without this they overflow (and get cut off in) a narrow column.
+    include-in-header:
+      text: |
+        <style>.cell-output-display img { max-width: 100%; height: auto; }</style>
