@@ -61,8 +61,6 @@ body.quarto-dark #mmc-root .mmc-note { color: #f08a80; }
 @container (min-width: 1000px) {
   #mmc-root .mmc-grid { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1.36fr); grid-template-areas: "c d" "r d"; align-items: start; gap: 0.6em 1.2em; }
 }
-/* The legend below the caption is book-only (speaker notes in the deck) */
-.mmc-legend { font-size: 0.9em; }
 .reveal #mmc-root { font-size: 0.5em; }
 .reveal #mmc-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #mmc-root .mmc-table { font-size: 1em; }
@@ -430,13 +428,11 @@ Interactive Monte Carlo analysis of the input offset voltage of a differential p
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.mmc-legend}
 The pair consists of two nominally identical `sg13_lv_nmos` or `sg13_lv_pmos` transistors. Each run draws a Gaussian $\Delta \Vth$ after @eq-mosfet-mismatch-vth and Gaussian relative differences of $W$, $L$, and mobility after @eq-mosfet-mismatch-kp-alt, which add up to $\Delta K / K$, and evaluates $V_\mathrm{offs} = \Delta \Vth - (\VGS - \Vth) / 2 \cdot \Delta K / K$ or $\Delta \ID / \ID = \Delta K / K - 2 \Delta \Vth / (\VGS - \Vth)$. The analytic standard deviations are @eq-diffpair-offset and @eq-currentmirror-offset with $\sdev[\Delta K / K]$ in place of $\sdev[\Delta (W/L) / (W/L)]$, as in @sec-current-mirror-matching, since @tbl-sg13cmos5l-mismatch gives no $A_\mathrm{k}$. These square-law results hold in strong inversion, and $\gmid = 2 / (\VGS - \Vth)$ (@eq-mosfet-gmid-stronginversion) is printed for orientation only. The $W$ and $L$ terms of @eq-mosfet-mismatch-kp-alt scale with $1/W$ and $1/L$, not with $1/\sqrt{WL}$, so four times the gate area halves $\sigma$ exactly only when both $W$ and $L$ double.
 
 The top panel shows the histogram of the runs drawn so far (blue, hover for the count) and the analytic Gaussian scaled to their number and the bin width (black). Its axis keeps its range while the curve fits, so that a smaller $\sigma$ shows as a narrower curve. The bottom panel shows the sample $\sigma$ of the first $n$ runs divided by the analytic $\sigma$, for this seed (blue) and for up to nine earlier seeds at the current settings (gray), with bands of about $\pm 1$ and $\pm 2$ standard errors $1/\sqrt{2(n-1)}$ (dark and light gray) and the selected $N$ (dashed).
 
 Run draws the runs one by one (orange triangle: latest run), New seed advances the seed by one and runs again, and any other change redraws all runs at once. The same seed always gives the same runs, and a larger $N$ adds runs at the end. The table computes each value from the printed digits above it, with four digits in the steps and three in the result, while the curve, the ratio, and the last row use the unrounded analytic $\sigma$. The last row prints the sample $\sigma$ to the last digit of its standard error, the analytic $\sigma$ times $1/\sqrt{2(N-1)}$, and counts the standard errors from these printed digits. Above a current mismatch of about $10\,\%$, a note marks that the first-order model no longer holds.
-:::
 :::
 :::
 

@@ -61,8 +61,6 @@ limitations under the License.
   #bgp-root .bgp-controls { grid-template-columns: max-content minmax(6em, 1fr) 5em; }
   #bgp-root .bgp-table td:first-child { width: 55%; }
 }
-/* The legend below the caption is book-only (speaker notes in the deck) */
-.bgp-legend { font-size: 0.9em; }
 .reveal #bgp-root { font-size: 0.5em; }
 .reveal #bgp-root i { font-style: italic; }   /* reset by reveal.js */
 .reveal #bgp-root .bgp-table { font-size: 1em; }
@@ -271,13 +269,11 @@ Interactive temperature compensation of the bandgap reference of @fig-bandgap-si
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.bgp-legend}
 The top panel shows $\VBE$ of @eq-vbe-vs-temp (blue, CTAT), the PTAT term $(R_2/R_1)(kT/q)\ln m$ (orange), their sum $V_\mathrm{ref}$ (black), and $V_\mathrm{g0} = 1.205\,\text{V}$ (dashed), from $-30\,\text{°C}$ to $125\,\text{°C}$ as in @fig-bandgap-sim-result. The middle panel zooms into $\Delta V_\mathrm{ref} = V_\mathrm{ref}(T) - V_\mathrm{ref}(T_0)$ with $T_0 = 27\,\text{°C}$ (dashed vertical line). When the highest and the lowest $V_\mathrm{ref}$ of the range both fit this panel, dotted lines mark them and the spread between them, and a dot marks a maximum inside the range. The scale at the bottom shows the selected $R_2/R_1$ (triangle) and the ratio that meets @eq-bandgap-zero-tc with $K = R_2/R_1$ (mark). The average temperature coefficient in the readout is the spread divided by $V_\mathrm{ref}(T_0)$ and by the $155\,\text{K}$ of the range, as the text does for that simulation.
 
 The values come from the operating point of @fig-bandgap-schematic at $27\,\text{°C}$: $m = 16$ (PNPs of 32 and 2 units), and $\VBE[0] = 0.78\,\text{V} - (kT_0/q)\ln 16$, about $0.708\,\text{V}$ for the output PNP: it is as large as the larger PNP, so its $\VBE$ is the $0.78\,\text{V}$ across the smaller one minus $\Delta \VBE$ of @eq-delta-vbe-vs-temp. The slider starts at the ratio of that circuit, $R_2/R_1 = 37.5\,\text{k}\Omega/6\,\text{k}\Omega = 6.25$. With the linear $\VBE$ of the text, $V_\mathrm{ref}$ is a straight line that turns flat at $R_2/R_1 \approx 6.93$, where $V_\mathrm{ref} = V_\mathrm{g0}$ as in @eq-bandgap-voltage. Since $m$ enters only through $\ln m$, $m = 8$ or $24$ would need $R_2/R_1 \approx 8.9$ or $6.2$ for zero TC, and a larger $m$ also lowers $R_2/R_1$, the factor by which an input offset of the amplifier reaches $V_\mathrm{ref}$.
 
 The switch "with curvature" adds the second-order term $-(\eta - \alpha)(k/q)\,[T\ln(T/T_0) - T + T_0]$ to $\VBE$, following @Gray_Meyer_2009, where $\eta$ describes the temperature dependence of the saturation current and $\alpha$ that of the collector current, $I_\mathrm{C} \propto T^\alpha$. The figure uses the typical values $\eta = 3.2$ and $\alpha = 1$, the latter for the PTAT bias current of @eq-bandgap-bias-current. The term and its slope vanish at $T_0$, so the tangent of $\VBE$ at $T_0$ still extrapolates to $V_\mathrm{g0}$ as in the text. $V_\mathrm{ref}$ then bends into a curve. At the same $R_2/R_1 \approx 6.93$, its maximum sits at $T_0$ and equals $V_\mathrm{g0}$, and a spread of a few millivolts remains at every ratio. The simulated circuit of @fig-bandgap-schematic is already flat at its $R_2/R_1 = 6.25$, at about $1.16\,\text{V}$ (@fig-bandgap-sim-result), which this simple model does not reproduce.
-:::
 :::
 :::
 

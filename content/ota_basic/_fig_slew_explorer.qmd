@@ -57,8 +57,6 @@ limitations under the License.
 .reveal #slw-root .slw-readout table { font-size: 1em; margin: 0; flex: none; }
 .reveal #slw-root .slw-readout p { flex: 1 1 0; }
 body.quarto-dark #slw-root .slw-play { color: #adb5bd; border-color: #adb5bd; }
-/* the legend below the caption is book only (speaker notes in the deck) */
-.slw-legend { font-size: 0.9em; }
 </style>
 ```
 
@@ -399,13 +397,11 @@ Interactive step response of the voltage buffer of @fig-voltage-buffer-ota with 
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.slw-legend}
 At $t = 0$, the input steps to $V_\mathrm{in} = 0.9\,\text{V}$, the top of the input range in @tbl-voltage-buffer-spec, while $C_\mathrm{load}$ still holds $0.9\,\text{V} - \Delta V$. Steps up to $0.2\,\text{V}$ start inside the input range, and $\Delta V = 0.9\,\text{V}$ is the turn-on of the $T_\mathrm{slew}$ estimate. With $I_\mathrm{tail}$ and $C_\mathrm{load}$ of that estimate and $\gmid = 10$, the pair reaches $f_\mathrm{c} = \gm/(2 \pi C_\mathrm{load}) \approx 159\,\text{MHz}$ (see @eq-simple-ota-ug, the unity-gain frequency of the OTA). @tbl-voltage-buffer-spec asks for a bandwidth above $10\,\text{MHz}$, and the $T_\mathrm{settle}$ estimate uses that minimum, so the exponential settling here is much shorter, while the slewing time is that of the text.
 
 The red dot in panel (a), the arrows and labels in panel (b), and the cursor in panel (c) show the state at the present time. Panel (a) shows the output current $I_\mathrm{out} = I_1 - I_2$ of the differential pair with its mirror load (green) against $V_\mathrm{id} = V_\mathrm{in} - V_\mathrm{out}$, with the tangent $\gm V_\mathrm{id}$ (dashed). In the shaded regions, beyond $|V_\mathrm{id}| = \sqrt{2}\, V_\mathrm{od}$, the transistor named there is off. The open circle marks the operating point right after the step. In panel (b), each arrow is as wide as its current: $I_1$ (blue) through $M_3$ and $M_1$ and its copy in $M_4$, $I_2$ (orange) through $M_2$, $I_\mathrm{out}$ (green) into $C_\mathrm{load}$, and $I_\mathrm{tail}$ (gray). $I_1$ and $I_2$ follow from the rounded $I_\mathrm{out}$ as $(I_\mathrm{tail} \pm I_\mathrm{out})/2$. The bias circuit of $M_5$ is not drawn. To see why the whole bias current reaches the output during slewing, look at this panel for a large step. Panel (c) shows $V_\mathrm{out}$ (black) after the input step (gray) and the exponential $V_\mathrm{in} - \Delta V e^{-t/\tau}$ of linear settling (dashed), with triangles at the $1\,\%$ settling times of the table (black for this step, gray for linear settling). For linear settling, this time is $\tau \ln 100 \approx 4.6\,\tau$, which the text rounds to $5 \tau$. Only a step that slews, $\Delta V \geq 0.29\,\text{V}$, gets the shading for the time in which the output slews, the dotted line that rises with $I_\mathrm{tail}/C_\mathrm{load}$ until $C_\mathrm{load} \Delta V / I_\mathrm{tail}$, and the readout of this $T_\mathrm{slew}$ estimate.
 
 The figure integrates $C_\mathrm{load}\, dV_\mathrm{out}/dt = I_\mathrm{out}(V_\mathrm{in} - V_\mathrm{out})$ numerically for the square-law pair $I_1 - I_2 = \frac{\beta}{2} V_\mathrm{id} \sqrt{4 I_\mathrm{tail}/\beta - V_\mathrm{id}^2}$ with $\beta = 2 \ID / V_\mathrm{od}^2$, whose slope at $V_\mathrm{id} = 0$ is $\gm$. Current sources and mirror are ideal, and output conductances, the body effect, and all capacitances but $C_\mathrm{load}$ are neglected, so $V_\mathrm{out}$ settles to $V_\mathrm{in}$ exactly. $\gmid = 10$ at $\ID = I_\mathrm{tail}/2 = 5\,\mu\text{A}$ gives $\gm = 50\,\mu\text{S}$ and $V_\mathrm{od} = 2/(\gmid) = 0.2\,\text{V}$ with @eq-mosfet-gmid-stronginversion. Since $I_\mathrm{tail}/\gm = V_\mathrm{od}$ in the square law, the shape of the curves depends on $\gmid$ alone, and a smaller $I_\mathrm{tail}$ only stretches the time axis.
-:::
 :::
 :::
 
