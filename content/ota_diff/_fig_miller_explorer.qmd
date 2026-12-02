@@ -64,8 +64,6 @@ body.quarto-dark #mlr-root .mlr-na { color: #a3b3b8; }
   #mlr-root .mlr-controls { grid-template-columns: 1fr 5.5em; }
   #mlr-root .mlr-controls label { grid-column: 1 / -1; margin-top: 0.3em; }
 }
-/* The legend under the figure is book-only (speaker notes in the deck) */
-.mlr-legend { font-size: 0.9em; }
 .reveal #mlr-root { font-size: 17px; }
 .reveal #mlr-root i { font-style: italic; }
 .reveal #mlr-root .mlr-grid { row-gap: 0.3em; }
@@ -516,13 +514,11 @@ Interactive Miller compensation of the stage of @fig-miller-comp-model in a unit
 ```
 
 ::: {.content-hidden when-format="revealjs"}
-::: {.mlr-legend}
 The first stage is a transconductance $\gm[1]$ that drives $I_\mathrm{in} = \gm[1] (V_\mathrm{out} - V_\mathrm{in})$ into the gate node, so the loop gain $T(s) = -\gm[1] V_\mathrm{out}/I_\mathrm{in}$ is positive at dc, since the stage inverts, and the feedback is negative. The figure solves the nodal equations of the model including $R_\mathrm{m}$ exactly, finds the roots numerically, and computes the step response from the poles and residues of $T/(1+T)$. The values $\gm[1] = 1\,\text{mS}$, $g_\mathrm{in} = 20\,\mu\text{S}$, $C_\mathrm{in} = 100\,\text{fF}$, $\gm = 5\,\text{mS}$, and $g_\mathrm{out} = 50\,\mu\text{S}$ keep $\gm \gg g_\mathrm{in}, g_\mathrm{out}$ as the derivation of @eq-miller-comp-pz assumes and give $T(0) = 74.0\,\text{dB}$. The sliders for $C_\mathrm{m}$ and $C_\mathrm{L}$ step through E12 values.
 
 In (a), the $s$-plane shows $s/2\pi$ with the real part to the right, the imaginary part upward, and the stable left half-plane hatched. Its linear scale follows the unity-gain frequency $f_\mathrm{u}$, which the dashed circle marks, so $s_\mathrm{p1}$ sits at the origin. Crosses mark the poles and circles the zero of the loop gain, blue for $s_\mathrm{p1}$ and $s_\mathrm{p2}$ of @eq-miller-comp-pz and $s_\mathrm{z}$ of @eq-miller-zero-comp, black for the exact result, and the black dots mark the poles of the closed loop, from which the step response in (c) follows. A triangle at the edge stands for a root outside the plot, an open one for the zero, and "at ∞" marks the zero for $\gm R_\mathrm{m} = 1$. The zero of @eq-miller-zero-comp is exact. The exact poles are numbered by magnitude. The poles of @eq-miller-comp-pz need $\gm C_\mathrm{m}$ well above $g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L}$. They drift away from the exact poles as $C_\mathrm{m}$ gets smaller, turn gray as not valid below $\gm C_\mathrm{m} = 3 (g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L})$, and for $C_\mathrm{m}$ of a few fF even trade places. They also leave out $R_\mathrm{m}$, which adds a third pole $s_\mathrm{p3}$, moves $s_\mathrm{p2}$, and can turn both into a complex pair.
 
 In (b), the row on top holds the exact poles and the zero at their magnitude $|s|/2\pi$, where the Bode plot bends, a complex pair with both names, and a triangle at its right end, open for the zero, stands for a value above 100 GHz. The gray crosses in the row mark the poles $-g_\mathrm{in}/C_\mathrm{in}$ and $-g_\mathrm{out}/C_\mathrm{L}$ of @eq-miller-comp-kcl5 without $C_\mathrm{m}$. The darker lines mark 0 dB and $-180^\circ$, the dashed line and the dot mark the unity-gain frequency $f_\mathrm{u}$ with $|T| = 1$, and the arrow shows the phase margin (PM), green when it reaches the $60^\circ$ the section strives for and red below. In (c), the dashed line is the input step and the black curve the output, on a time axis that scales with $f_\mathrm{u}$, with the overshoot above the plot. The table lists the poles and the zero as $s/2\pi$.
-:::
 :::
 :::
 
