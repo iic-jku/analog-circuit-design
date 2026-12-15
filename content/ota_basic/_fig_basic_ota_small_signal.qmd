@@ -17,7 +17,7 @@ limitations under the License.
 ```{python}
 #| label: fig-basic-ota-small-signal
 #| echo: false
-#| fig-cap: "5-transistor OTA open-loop small-signal model. For the closed-loop model, the input voltage $V_\\mathrm{in,n}$ is connected to the output voltage $V_\\mathrm{out}$. Note that the blue current source can be replaced by a conductance of $g_\\mathrm{m3,4}$."
+#| fig-cap: "5-transistor OTA open-loop small-signal model. Each MOSFET $M_{1-5}$ of @fig-basic-ota is represented by its small-signal equivalent, using the simplifications discussed in @sec-basic-ota-small-signal-transfer. For the closed-loop model, the input voltage $V_\\mathrm{in,n}$ is connected to the output voltage $V_\\mathrm{out}$. Note that the blue current source can be replaced by a conductance of $g_\\mathrm{m3,4}$, as is shown in @fig-basic-ota-small-signal-simplified."
 import schemdraw as sd
 import schemdraw.elements as elm
 sd.svgconfig.svg2 = False
@@ -27,7 +27,7 @@ with sd.Drawing(canvas='svg') as d:
     d.push()
     elm.Line().left().length(1).dot(open=True).label(r'$V_\mathrm{in,p}$', 'left')
     d.pop()
-    elm.Gap().down().label(['+', r'$V_\mathrm{gs1}$', '-'])
+    vgs1 = elm.Gap().down().label(['+', r'$V_\mathrm{gs1}$', '-'])
     elm.Line().right().length(3).dot()
     
     d.push()
@@ -37,28 +37,53 @@ with sd.Drawing(canvas='svg') as d:
     d.pop()
 
     Ids1 = elm.SourceI().label(r'$g_\mathrm{m1,2} V_\mathrm{gs1}$').reverse()
-    elm.Line().length(2).dot()
-    d.push()
-    Ids3 = elm.SourceI().up().label(r'$g_\mathrm{m3,4} V_\mathrm{gs3}$').color('blue')
-    elm.Vdd()
-    d.pop()
-    elm.Line().right().length(3)
-    Cgs34 = elm.Capacitor().up().label(r'$2 \cdot C_\mathrm{gs3,4}$')
-    elm.Vdd()
+    elm.Line().length(1).dot()
 
-    elm.Line().right().length(3).at(gds5.start).dot()
-    Ids2 = elm.SourceI().label(r'$g_\mathrm{m1,2} V_\mathrm{gs2}$').reverse()
-    elm.Line().up().length(1).dot()
-    out = d.here
-    elm.Line().up().length(1)
-    Ids4 = elm.SourceI().label(r'$g_\mathrm{m3,4} V_\mathrm{gs3}$')
-    elm.Vdd()
-    
-    elm.Line().right().at(Ids2.start)
+    # gate of M4 (branching off below the M3 box): Vgs4 port and Cgs4
+    d.push()
+    elm.Line().right().length(6)
+    elm.Line().up().length(1.5).dot()
+    Cgs4 = elm.Capacitor().up().label(r'$C_\mathrm{gs4}$')
+    elm.Line().left().length(2).at(Cgs4.start)
+    vgs4 = elm.Gap().up().label(['+', r'$V_\mathrm{gs4}$', '-'])
+    d.pop()
+
+    # gate/drain of the diode-connected M3
+    elm.Line().up().length(1.5).dot()
+    d.push()
+    Ids3 = elm.SourceI().up().label(r'$g_\mathrm{m3,4} V_\mathrm{gs3}$', loc='bottom').color('blue')
+    d.pop()
+
+    elm.Line().right().length(5).at(gds5.start).dot()
     gds2 = elm.Resistor().up().label(r'$g_\mathrm{ds2}$')
-    elm.Line().up().length(1).dot()
-    elm.Line().up().length(1)
+    # drain node of M2, joining gds2 and the current source
+    d2a = elm.Line().up().length(0.5)
+    d2b = elm.Line().right().length(1).dot()
+    d2 = d.here
+    d2c = elm.Line().right().length(1)
+    d2d = elm.Line().down().length(0.5)
+    Ids2 = elm.SourceI().down().label(r'$g_\mathrm{m1,2} V_\mathrm{gs2}$', loc='bottom')
+    elm.Line().left().to(gds2.start)
+
+    # single wire from the drain of M2 to the drain of M4, tapped for Vout
+    elm.Line().up().length(0.75).at(d2).dot()
+    out = d.here
+    elm.Line().up().length(0.75).dot()
+    d4 = d.here
+
+    # drain node of M4, joining the current source and gds4
+    d4a = elm.Line().left().length(1)
+    d4b = elm.Line().up().length(0.5)
+    Ids4 = elm.SourceI().up().label(r'$g_\mathrm{m3,4} V_\mathrm{gs4}$')
+    d4c = elm.Line().right().length(1).at(d4)
+    d4d = elm.Line().up().length(0.5)
     gds4 = elm.Resistor().up().label(r'$g_\mathrm{ds4}$')
+
+    # source node of M4 (VDD)
+    s4 = elm.Line().left().to(vgs4.end)
+    elm.Dot().at(Cgs4.end)
+    elm.Dot().at(Ids4.end)
+    elm.Line().up().length(0.8).at(Ids4.end)
     elm.Vdd()
 
     elm.Line().right().at(out).length(8).label(r'$V_\mathrm{out}$')
@@ -67,11 +92,29 @@ with sd.Drawing(canvas='svg') as d:
     elm.Line().down().toy(gds5.start)
     elm.Ground()
 
-    elm.Line().right().at(gds2.start).length(2).idot()
-    elm.Gap().up().label(['-', r'$V_\mathrm{gs2}$', '+'])
+    elm.Line().right().at(Ids2.end).length(3).idot()
+    vgs2 = elm.Gap().up().label(['-', r'$V_\mathrm{gs2}$', '+'])
     elm.Line().right().length(1).dot(open=True).label(r'$V_\mathrm{in,n}$', 'right')
 
-    elm.Line().left().length(3).at(Ids3.start)
-    elm.Gap().up().label(['+', r'$V_\mathrm{gs3}$', '-'])
+    elm.Line().left().length(2).at(Ids3.start).dot()
+    d.push()
+    Cgs3 = elm.Capacitor().up().label(r'$C_\mathrm{gs3}$')
+    d.pop()
+    elm.Line().left().length(2)
+    vgs3 = elm.Gap().up().label(['+', r'$V_\mathrm{gs3}$', '-'])
+
+    # source node of M3 (VDD)
+    s3 = elm.Line().right().to(Ids3.end)
+    elm.Dot().at(Cgs3.end)
+    elm.Line().up().length(0.8).at(Cgs3.end)
     elm.Vdd()
+
+    # dashed boxes marking the small-signal model of each transistor
+    box = dict(padx=0.3, pady=0.3)
+    elm.EncircleBox([vgs1, Ids1], **box).linestyle('--').linewidth(1).color('green').label(r'$M_1$', loc='bottom')
+    elm.EncircleBox([gds2, Ids2, vgs2, d2a, d2b, d2c, d2d], **box).linestyle('--').linewidth(1).color('green').label(r'$M_2$', loc='bottom')
+    elm.EncircleBox([vgs3, Cgs3, Ids3, s3], **box).linestyle('--').linewidth(1).color('green').label(r'$M_3$', loc='left')
+    elm.EncircleBox([vgs4, Cgs4, Ids4, gds4, d4a, d4b, d4c, d4d, s4], **box).linestyle('--').linewidth(1).color('green').label(r'$M_4$', loc='right')
+    top5 = elm.Line().up().at(gds5.start).length(0.2).color("#00000000")   # invisible, only raises the top edge of the M5 box
+    elm.EncircleBox([gds5, top5], padx=0.2, pady=0.1).linestyle('--').linewidth(1).color('green').label(r'$M_5$', loc='right')
 ```
