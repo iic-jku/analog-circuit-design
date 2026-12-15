@@ -156,7 +156,7 @@
 <img data-src="cascode_files/figure-revealjs/fig-cascode-transistor-output-1.svg" class="r-stretch quarto-figure-center" id="fig-cascode-transistor"><p class="caption">
 Figure&nbsp;47: A MOSFET cascode circuit.
 </p><aside class="notes">
-<p>As we have seen in <a href="../aicd.html#sec-basic-ota">Section&nbsp;8</a>, the performance of the OTA is generally quite acceptable (see <a href="../aicd.html#tbl-voltage-buffer-spec">Table&nbsp;2</a>), but we might want to aim for better output voltage accuracy. As our analysis has shown the output voltage tolerance is limited by the open-loop dc gain <span class="math inline">\(A_0\)</span> of the OTA (see <a href="../aicd.html#eq-voltage-buffer-tolerance">Equation&nbsp;14</a>), which in turn is limited by the output conductance of <span class="math inline">\(M_2\)</span> and <span class="math inline">\(M_4\)</span> in <a href="../aicd.html#fig-basic-ota">Figure&nbsp;35</a>, which is also confirmed by the analytical result in <a href="../aicd.html#eq-simple-ota-gain-dc">Equation&nbsp;18</a>.</p>
+<p>As we have seen in <a href="../aicd.html#sec-basic-ota">Section&nbsp;8</a>, the performance of the OTA is generally quite acceptable (see <a href="../aicd.html#tbl-voltage-buffer-spec">Table&nbsp;2</a>), but we might want to aim for better output voltage accuracy. As our analysis has shown the output voltage tolerance is limited by the open-loop dc gain <span class="math inline">\(A_0\)</span> of the OTA (see <a href="../aicd.html#eq-voltage-buffer-tolerance">Equation&nbsp;14</a>), which in turn is limited by the output conductance of <span class="math inline">\(M_2\)</span> and <span class="math inline">\(M_4\)</span> in <a href="../aicd.html#fig-basic-ota">Figure&nbsp;35</a>, which is also confirmed by the analytical result in <a href="../aicd.html#eq-simple-ota-gain-dc">Equation&nbsp;19</a>.</p>
 <p>During the sizing procedure, we have seen that the achievable <span class="math inline">\(g_\mathrm{m}/ g_\mathrm{ds}\)</span> ratio of a single MOSFET is limited, even if we increase <span class="math inline">\(L\)</span>. We are thus searching for a better option, and here (local) feedback in form of a <strong>cascode</strong> comes to help.</p>
 <p>For analysis of a cascode, we use the following single-transistor stage shown in <a href="#/fig-cascode-transistor" class="quarto-xref">Figure&nbsp;47</a>.</p>
 <style type="text/css">
@@ -258,10 +258,10 @@ I_\mathrm{out} - g_\mathrm{m}V_\mathrm{gs}- g_\mathrm{ds}V_\mathrm{ds}= 0.
 <h3>Cascode Output Impedance</h3>
 <p>Using the previously found identities, and after a bit of algebraic manipulations we arrive at <span id="eq-cascode-output"><span class="math display">\[
 g_\mathrm{out} = \frac{I_\mathrm{out}}{V_\mathrm{out}} = \frac{g_\mathrm{ds}}{1 + \frac{g_\mathrm{m}+ g_\mathrm{ds}}{G_\mathrm{S}}} = \frac{g_\mathrm{ds}\cdot G_\mathrm{S}}{G_\mathrm{S} + g_\mathrm{m}+ g_\mathrm{ds}}
-\tag{34}\]</span></span></p>
+\tag{35}\]</span></span></p>
 <p>We can further calculate the benefits of a cascode if we assume we put a cascode on top of a common-source transistor stage (thus <span class="math inline">\(G_\mathrm{S} = g_\mathrm{ds}'\)</span>) and get <span id="eq-cs-cascode-output-impedance"><span class="math display">\[
 g_\mathrm{out} = \frac{g_\mathrm{ds}\cdot g_\mathrm{ds}'}{g_\mathrm{ds}' + g_\mathrm{m}+ g_\mathrm{ds}} \approx g_\mathrm{ds}' \frac{g_\mathrm{ds}}{g_\mathrm{m}}
-\tag{35}\]</span></span></p>
+\tag{36}\]</span></span></p>
 <aside class="notes">
 <p>We find that if <span class="math inline">\(G_\mathrm{S} = 0\)</span> (<span class="math inline">\(R_\mathrm{S} \to \infty\)</span>) then <span class="math inline">\(g_\mathrm{out} = 0\)</span> (<span class="math inline">\(r_\mathrm{out} \to \infty\)</span>), and if <span class="math inline">\(G_\mathrm{S} \to \infty\)</span> (<span class="math inline">\(R_\mathrm{S} = 0\)</span>) then <span class="math inline">\(g_\mathrm{out} = g_\mathrm{ds}\)</span>.</p>
 <style type="text/css">
@@ -323,7 +323,7 @@ I_\mathrm{in} + g_\mathrm{ds}V_\mathrm{ds}+ g_\mathrm{m}V_\mathrm{gs}= 0.
 \]</span></p>
 <p>After some manipulation we find that <span id="eq-cascode-input"><span class="math display">\[
 g_\mathrm{in} = \frac{I_\mathrm{in}}{V_\mathrm{in}} = \frac{(g_\mathrm{m}+ g_\mathrm{ds}) \cdot G_\mathrm{D}}{g_\mathrm{ds}+ G_\mathrm{D}}.
-\tag{36}\]</span></span></p>
+\tag{37}\]</span></span></p>
 <aside class="notes">
 <p>We note that <span class="math inline">\(V_\mathrm{gs}= -V_\mathrm{in}\)</span> and that <span class="math inline">\(I_\mathrm{in}\)</span> flows through <span class="math inline">\(G_\mathrm{D}\)</span> (again, there is no other way to go), resulting in <span class="math inline">\(V_\mathrm{D} = I_\mathrm{in} / G_\mathrm{D}\)</span>.</p>
 <p>Note that <span class="math inline">\(V_\mathrm{ds}=  V_\mathrm{D} - V_\mathrm{in}\)</span>.</p>

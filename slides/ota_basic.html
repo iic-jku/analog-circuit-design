@@ -905,7 +905,7 @@ Figure&nbsp;38: Interactive step response of the voltage buffer of <a href="#/fi
 })();
 </script>
 <aside class="notes">
-<p>At <span class="math inline">\(t = 0\)</span>, the input steps to <span class="math inline">\(V_\mathrm{in} = 0.9\,\text{V}\)</span>, the top of the input range in <a href="#/tbl-voltage-buffer-spec" class="quarto-xref">Table&nbsp;2</a>, while <span class="math inline">\(C_\mathrm{load}\)</span> still holds <span class="math inline">\(0.9\,\text{V} - \Delta V\)</span>. Steps up to <span class="math inline">\(0.2\,\text{V}\)</span> start inside the input range, and <span class="math inline">\(\Delta V = 0.9\,\text{V}\)</span> is the turn-on of the <span class="math inline">\(T_\mathrm{slew}\)</span> estimate. With <span class="math inline">\(I_\mathrm{tail}\)</span> and <span class="math inline">\(C_\mathrm{load}\)</span> of that estimate and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 10\)</span>, the pair reaches <span class="math inline">\(f_\mathrm{c} = g_\mathrm{m}/(2 \pi C_\mathrm{load}) \approx 159\,\text{MHz}\)</span> (see <a href="#/eq-simple-ota-ug" class="quarto-xref">Equation&nbsp;20</a>, the unity-gain frequency of the OTA). <a href="#/tbl-voltage-buffer-spec" class="quarto-xref">Table&nbsp;2</a> asks for a bandwidth above <span class="math inline">\(10\,\text{MHz}\)</span>, and the <span class="math inline">\(T_\mathrm{settle}\)</span> estimate uses that minimum, so the exponential settling here is much shorter, while the slewing time is that of the text.</p>
+<p>At <span class="math inline">\(t = 0\)</span>, the input steps to <span class="math inline">\(V_\mathrm{in} = 0.9\,\text{V}\)</span>, the top of the input range in <a href="#/tbl-voltage-buffer-spec" class="quarto-xref">Table&nbsp;2</a>, while <span class="math inline">\(C_\mathrm{load}\)</span> still holds <span class="math inline">\(0.9\,\text{V} - \Delta V\)</span>. Steps up to <span class="math inline">\(0.2\,\text{V}\)</span> start inside the input range, and <span class="math inline">\(\Delta V = 0.9\,\text{V}\)</span> is the turn-on of the <span class="math inline">\(T_\mathrm{slew}\)</span> estimate. With <span class="math inline">\(I_\mathrm{tail}\)</span> and <span class="math inline">\(C_\mathrm{load}\)</span> of that estimate and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 10\)</span>, the pair reaches <span class="math inline">\(f_\mathrm{c} = g_\mathrm{m}/(2 \pi C_\mathrm{load}) \approx 159\,\text{MHz}\)</span> (see <a href="#/eq-simple-ota-ug" class="quarto-xref">Equation&nbsp;21</a>, the unity-gain frequency of the OTA). <a href="#/tbl-voltage-buffer-spec" class="quarto-xref">Table&nbsp;2</a> asks for a bandwidth above <span class="math inline">\(10\,\text{MHz}\)</span>, and the <span class="math inline">\(T_\mathrm{settle}\)</span> estimate uses that minimum, so the exponential settling here is much shorter, while the slewing time is that of the text.</p>
 <p>The red dot in panel (a), the arrows and labels in panel (b), and the cursor in panel (c) show the state at the present time. Panel (a) shows the output current <span class="math inline">\(I_\mathrm{out} = I_1 - I_2\)</span> of the differential pair with its mirror load (green) against <span class="math inline">\(V_\mathrm{id} = V_\mathrm{in} - V_\mathrm{out}\)</span>, with the tangent <span class="math inline">\(g_\mathrm{m}V_\mathrm{id}\)</span> (dashed). In the shaded regions, beyond <span class="math inline">\(|V_\mathrm{id}| = \sqrt{2}\, V_\mathrm{od}\)</span>, the transistor named there is off. The open circle marks the operating point right after the step. In panel (b), each arrow is as wide as its current: <span class="math inline">\(I_1\)</span> (blue) through <span class="math inline">\(M_3\)</span> and <span class="math inline">\(M_1\)</span> and its copy in <span class="math inline">\(M_4\)</span>, <span class="math inline">\(I_2\)</span> (orange) through <span class="math inline">\(M_2\)</span>, <span class="math inline">\(I_\mathrm{out}\)</span> (green) into <span class="math inline">\(C_\mathrm{load}\)</span>, and <span class="math inline">\(I_\mathrm{tail}\)</span> (gray). <span class="math inline">\(I_1\)</span> and <span class="math inline">\(I_2\)</span> follow from the rounded <span class="math inline">\(I_\mathrm{out}\)</span> as <span class="math inline">\((I_\mathrm{tail} \pm I_\mathrm{out})/2\)</span>. The bias circuit of <span class="math inline">\(M_5\)</span> is not drawn. To see why the whole bias current reaches the output during slewing, look at this panel for a large step. Panel (c) shows <span class="math inline">\(V_\mathrm{out}\)</span> (black) after the input step (gray) and the exponential <span class="math inline">\(V_\mathrm{in} - \Delta V e^{-t/\tau}\)</span> of linear settling (dashed), with triangles at the <span class="math inline">\(1\,\%\)</span> settling times of the table (black for this step, gray for linear settling). For linear settling, this time is <span class="math inline">\(\tau \ln 100 \approx 4.6\,\tau\)</span>, which the text rounds to <span class="math inline">\(5 \tau\)</span>. Only a step that slews, <span class="math inline">\(\Delta V \geq 0.29\,\text{V}\)</span>, gets the shading for the time in which the output slews, the dotted line that rises with <span class="math inline">\(I_\mathrm{tail}/C_\mathrm{load}\)</span> until <span class="math inline">\(C_\mathrm{load} \Delta V / I_\mathrm{tail}\)</span>, and the readout of this <span class="math inline">\(T_\mathrm{slew}\)</span> estimate.</p>
 <p>The figure integrates <span class="math inline">\(C_\mathrm{load}\, dV_\mathrm{out}/dt = I_\mathrm{out}(V_\mathrm{in} - V_\mathrm{out})\)</span> numerically for the square-law pair <span class="math inline">\(I_1 - I_2 = \frac{\beta}{2} V_\mathrm{id} \sqrt{4 I_\mathrm{tail}/\beta - V_\mathrm{id}^2}\)</span> with <span class="math inline">\(\beta = 2 I_\mathrm{D}/ V_\mathrm{od}^2\)</span>, whose slope at <span class="math inline">\(V_\mathrm{id} = 0\)</span> is <span class="math inline">\(g_\mathrm{m}\)</span>. Current sources and mirror are ideal, and output conductances, the body effect, and all capacitances but <span class="math inline">\(C_\mathrm{load}\)</span> are neglected, so <span class="math inline">\(V_\mathrm{out}\)</span> settles to <span class="math inline">\(V_\mathrm{in}\)</span> exactly. <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 10\)</span> at <span class="math inline">\(I_\mathrm{D}= I_\mathrm{tail}/2 = 5\,\mu\text{A}\)</span> gives <span class="math inline">\(g_\mathrm{m}= 50\,\mu\text{S}\)</span> and <span class="math inline">\(V_\mathrm{od} = 2/(g_\mathrm{m}/I_\mathrm{D}) = 0.2\,\text{V}\)</span> with <a href="../aicd.html#eq-mosfet-gmid-stronginversion">Equation&nbsp;4</a>. Since <span class="math inline">\(I_\mathrm{tail}/g_\mathrm{m}= V_\mathrm{od}\)</span> in the square law, the shape of the curves depends on <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> alone, and a smaller <span class="math inline">\(I_\mathrm{tail}\)</span> only stretches the time axis.</p>
 <style type="text/css">
@@ -948,7 +948,7 @@ Figure&nbsp;38: Interactive step response of the voltage buffer of <a href="#/fi
 </section>
 <section class="slide level3 unnumbered">
 <h3>Small-Signal Analysis of the OTA</h3>
-<p>For a voltage follower in the configuration shown in <a href="#/fig-voltage-buffer-ota" class="quarto-xref">Figure&nbsp;36</a> the voltage gain is given by (see <a href="#/fig-voltage-buffer-ota" class="quarto-xref">Figure&nbsp;36</a>) <span id="eq-voltage-buffer-tolerance"><span class="math display">\[
+<p>For a voltage follower in the configuration shown in <a href="#/fig-voltage-buffer-ota" class="quarto-xref">Figure&nbsp;36</a> the voltage gain is given by <span id="eq-voltage-buffer-tolerance"><span class="math display">\[
 (V_\mathrm{in} - V_\mathrm{out}) \cdot A_0 = V_\mathrm{out} \to \frac{V_\mathrm{out}}{V_\mathrm{in}} = \frac{A_0}{1 + A_0}.
 \tag{14}\]</span></span></p>
 <aside class="notes">
@@ -982,7 +982,7 @@ Figure&nbsp;38: Interactive step response of the voltage buffer of <a href="#/fi
 </div>
 </div>
 </section>
-<section id="ota-small-signal-transfer-function" class="slide level3" data-number="8.3.1">
+<section id="sec-basic-ota-small-signal-transfer" class="slide level3" data-number="8.3.1">
 <h3><span class="header-section-number">8.3.1</span> OTA Small-Signal Transfer Function</h3>
 <ul>
 <li>We assume that <span class="math inline">\(g_\mathrm{m1,2} = g_\mathrm{m1} = g_\mathrm{m2}\)</span>, <span class="math inline">\(g_\mathrm{m3,4} = g_\mathrm{m3} = g_\mathrm{m4}\)</span>, and <span class="math inline">\(C_\mathrm{gs3,4} = C_\mathrm{gs3} = C_\mathrm{gs4}\)</span> for symmetry reasons (as <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span> will have to be equally sized, as well as <span class="math inline">\(M_3\)</span> and <span class="math inline">\(M_4\)</span>).</li>
@@ -1005,7 +1005,7 @@ Figure&nbsp;38: Interactive step response of the voltage buffer of <a href="#/fi
 <section class="slide level3 unnumbered">
 <h3>OTA Small-Signal Transfer Function</h3>
 <ul>
-<li>We will further set <span class="math inline">\(C_\mathrm{gd}= 0\)</span> for all MOSFETs except for <span class="math inline">\(M_4\)</span> where we expect a Miller effect on this capacitor, and we could add its effect by increasing the capacitance at the gate node of <span class="math inline">\(M_{3,4}\)</span> (for background please see <a href="../aicd.html#sec-miller-theorem">Section&nbsp;17.1</a>). However, as this does not create a dominant pole in this circuit, we consider this a minor effect (see <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;17</a>). Thus, only <span class="math inline">\(2C_\mathrm{gs3,4}\)</span> is considered at the gate node of the current mirror load.</li>
+<li>We will further set <span class="math inline">\(C_\mathrm{gd}= 0\)</span> for all MOSFETs except for <span class="math inline">\(M_4\)</span> where we expect a Miller effect on this capacitor, and we could add its effect by increasing the capacitance at the gate node of <span class="math inline">\(M_{3,4}\)</span> (for background please see <a href="../aicd.html#sec-miller-theorem">Section&nbsp;17.1</a>). However, as this does not create a dominant pole in this circuit, we consider this a minor effect (see <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;18</a>). Thus, only <span class="math inline">\(2C_\mathrm{gs3,4}\)</span> is considered at the gate node of the current mirror load.</li>
 </ul>
 </section>
 <section class="slide level3 unnumbered">
@@ -1015,7 +1015,7 @@ Figure&nbsp;38: Interactive step response of the voltage buffer of <a href="#/fi
 <li>The drain capacitance of <span class="math inline">\(M_2\)</span> and <span class="math inline">\(M_4\)</span>, as well as the gate capacitance of <span class="math inline">\(M_2\)</span>, we could add to the load capacitance <span class="math inline">\(C_\mathrm{load}\)</span> (see <a href="#/fig-basic-ota-dcop" class="quarto-xref">Figure&nbsp;37</a>). Do not dismiss this as a second-order correction: with the small <span class="math inline">\(C_\mathrm{load} = 50\,\text{fF}\)</span> specified here, the sizing procedure will show that these device parasitics contribute roughly as much again as the specified load itself, so they effectively halve the achievable bandwidth if ignored.</li>
 </ul>
 <aside class="notes">
-<p>The resulting small-signal equivalent circuit is shown in <a href="#/fig-basic-ota-small-signal" class="quarto-xref">Figure&nbsp;39</a>.</p>
+<p>The resulting small-signal equivalent circuit is shown in <a href="#/fig-basic-ota-small-signal" class="quarto-xref">Figure&nbsp;39</a>. As <span class="math inline">\(M_3\)</span> and <span class="math inline">\(M_4\)</span> share both their gate and their source node, <span class="math inline">\(V_\mathrm{gs4} = V_\mathrm{gs3}\)</span>, so in the following we write the current of <span class="math inline">\(M_4\)</span> as <span class="math inline">\(g_\mathrm{m3,4} V_\mathrm{gs3}\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1050,7 +1050,7 @@ Figure&nbsp;38: Interactive step response of the voltage buffer of <a href="#/fi
 <img data-src="ota_basic_files/figure-revealjs/fig-basic-ota-small-signal-output-1.svg" class="r-stretch quarto-figure-center" id="fig-basic-ota-small-signal"><p class="caption">
 Figure&nbsp;39: 5-transistor OTA open-loop small-signal model.
 </p><aside class="notes">
-5-transistor OTA open-loop small-signal model. For the closed-loop model, the input voltage <span class="math inline">\(V_\mathrm{in,n}\)</span> is connected to the output voltage <span class="math inline">\(V_\mathrm{out}\)</span>. Note that the blue current source can be replaced by a conductance of <span class="math inline">\(g_\mathrm{m3,4}\)</span>.
+5-transistor OTA open-loop small-signal model. Each MOSFET <span class="math inline">\(M_{1-5}\)</span> of <a href="#/fig-basic-ota" class="quarto-xref">Figure&nbsp;35</a> is represented by its small-signal equivalent, using the simplifications discussed in <a href="#/sec-basic-ota-small-signal-transfer" class="quarto-xref">Section&nbsp;8.3.1</a>. For the closed-loop model, the input voltage <span class="math inline">\(V_\mathrm{in,n}\)</span> is connected to the output voltage <span class="math inline">\(V_\mathrm{out}\)</span>. Note that the blue current source can be replaced by a conductance of <span class="math inline">\(g_\mathrm{m3,4}\)</span>, as is shown in <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;40</a>.
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1069,7 +1069,7 @@ Figure&nbsp;39: 5-transistor OTA open-loop small-signal model.
 <img data-src="ota_basic_files/figure-revealjs/fig-basic-ota-small-signal-simplified-output-1.svg" class="r-stretch quarto-figure-center" id="fig-basic-ota-small-signal-simplified"><p class="caption">
 Figure&nbsp;40: 5-transistor OTA small-signal model with further simplifications.
 </p><aside class="notes">
-<p>We can further simplify <a href="#/fig-basic-ota-small-signal" class="quarto-xref">Figure&nbsp;39</a> by realizing that we operate the circuit purely differential and thus the tail point of <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span> can be treated like a virtual ground, we thus short <span class="math inline">\(g_\mathrm{ds5}\)</span>. Therefore, we can move <span class="math inline">\(g_\mathrm{ds2} + g_\mathrm{ds4}\)</span> in parallel to <span class="math inline">\(C_\mathrm{load}\)</span>. The current source <span class="math inline">\(g_\mathrm{m3,4} V_\mathrm{gs3}\)</span> is replaced with the equivalent conductance <span class="math inline">\(g_\mathrm{m3,4}\)</span>. All the previous steps result in the further simplified equivalent circuit shown in <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;40</a>.</p>
+<p>We can further simplify <a href="#/fig-basic-ota-small-signal" class="quarto-xref">Figure&nbsp;39</a> by realizing that we operate the circuit purely differential and thus the tail point of <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span> can be treated like a virtual ground, we thus short <span class="math inline">\(g_\mathrm{ds5}\)</span>. Therefore, we can move <span class="math inline">\(g_\mathrm{ds2} + g_\mathrm{ds4}\)</span> in parallel to <span class="math inline">\(C_\mathrm{load}\)</span>. The current source <span class="math inline">\(g_\mathrm{m3,4} V_\mathrm{gs3}\)</span> of the diode-connected <span class="math inline">\(M_3\)</span> is replaced with the equivalent conductance <span class="math inline">\(g_\mathrm{m3,4}\)</span>, and we combine <span class="math inline">\(C_\mathrm{gs3}\)</span> and <span class="math inline">\(C_\mathrm{gs4}\)</span> into <span class="math inline">\(2 C_\mathrm{gs3,4}\)</span>. All the previous steps result in the further simplified equivalent circuit shown in <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;40</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1087,13 +1087,13 @@ Figure&nbsp;40: 5-transistor OTA small-signal model with further simplifications
 <p>Realizing that <span class="math inline">\(V_\mathrm{gs1} = V_\mathrm{in,p} = V_\mathrm{in}/2\)</span> and <span class="math inline">\(V_\mathrm{gs2} = V_\mathrm{in,n} = - V_\mathrm{in}/2\)</span> we can formulate KCL at the output node to <span id="eq-simple-ota-eq1"><span class="math display">\[
 -g_\mathrm{m3,4} V_\mathrm{gs3} - g_\mathrm{m1,2} \left( - \frac{V_\mathrm{in}}{2} \right) - V_\mathrm{out} (g_\mathrm{ds2} + g_\mathrm{ds4} + s C_\mathrm{load}) = 0.
 \tag{15}\]</span></span></p>
-<p><span id="eq-simple-ota-eq2"><span class="math display">\[
-V_\mathrm{gs3} = -g_\mathrm{m1,2} \frac{V_\mathrm{in}}{2} \frac{1}{g_\mathrm{m3,4} + 2 \cdot s C_\mathrm{gs3,4}}.
-  \tag{16}\]</span></span></p>
+<p><span id="eq-simple-ota-kcl-gate"><span class="math display">\[
+-g_\mathrm{m1,2} \frac{V_\mathrm{in}}{2} - V_\mathrm{gs3} (g_\mathrm{m3,4} + 2 \cdot s C_\mathrm{gs3,4}) = 0.
+\tag{16}\]</span></span></p>
 <aside class="notes">
-<p>In the simplified circuit model in <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;40</a>, we can see that we have two poles in the circuit, one at the gate node of <span class="math inline">\(M_{3,4}\)</span> and one at the output.</p>
-<p>We further realize that</p>
-<p>By combining <a href="#/eq-simple-ota-eq1" class="quarto-xref">Equation&nbsp;15</a> and <a href="#/eq-simple-ota-eq2" class="quarto-xref">Equation&nbsp;16</a> and after a bit of algebraic manipulation we arrive at</p>
+<p>In the simplified circuit model in <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;40</a>, we can see that we have <em>two poles</em> in the circuit, one at the gate node of <span class="math inline">\(M_{3,4}\)</span> and one at the output.</p>
+<p>We can further formulate KCL at the left node, which is the drain of <span class="math inline">\(M_1\)</span> and the gate of <span class="math inline">\(M_{3,4}\)</span>. As the source of <span class="math inline">\(M_{3,4}\)</span> is at small-signal ground, the voltage at this node is <span class="math inline">\(V_\mathrm{gs3}\)</span>, and with <span class="math inline">\(V_\mathrm{gs1} = V_\mathrm{in}/2\)</span> we get</p>
+<p>Solving <a href="#/eq-simple-ota-kcl-gate" class="quarto-xref">Equation&nbsp;16</a> for <span class="math inline">\(V_\mathrm{gs3}\)</span> results in</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1108,16 +1108,35 @@ V_\mathrm{gs3} = -g_\mathrm{m1,2} \frac{V_\mathrm{in}}{2} \frac{1}{g_\mathrm{m3,
 </section>
 <section class="slide level3 unnumbered">
 <h3>OTA Small-Signal Transfer Function</h3>
+<p><span id="eq-simple-ota-eq2"><span class="math display">\[
+V_\mathrm{gs3} = -g_\mathrm{m1,2} \frac{V_\mathrm{in}}{2} \frac{1}{g_\mathrm{m3,4} + 2 \cdot s C_\mathrm{gs3,4}}.
+\tag{17}\]</span></span></p>
 <p><span id="eq-simple-ota-gain"><span class="math display">\[
 A(s) = \frac{V_\mathrm{out}(s)}{V_\mathrm{in}(s)} = \frac{g_\mathrm{m1,2}}{2} \frac{2 \cdot g_\mathrm{m3,4} + 2 \cdot s C_\mathrm{gs3,4}}{(g_\mathrm{m3,4} + 2 \cdot s C_\mathrm{gs3,4}) (g_\mathrm{ds2} + g_\mathrm{ds4} + s C_\mathrm{load})}.
-\tag{17}\]</span></span></p>
-<p><span id="eq-simple-ota-gain-dc"><span class="math display">\[
-A(s \to 0) = A_0 = \frac{g_\mathrm{m1,2}}{g_\mathrm{ds2} + g_\mathrm{ds4}}
 \tag{18}\]</span></span></p>
 <aside class="notes">
-<p>When we inspect <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;17</a> we can see that for low frequencies the (open-loop) gain is</p>
-<p>which is plausible, and confirms the requirement of a high impedance at the output node.</p>
-<p>Above the dominant pole, but still well below the current-mirror doublet, the numerator of <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;17</a> is still dominated by the term <span class="math inline">\(2 g_\mathrm{m3,4}\)</span>, and the gain becomes</p>
+<p>By combining <a href="#/eq-simple-ota-eq1" class="quarto-xref">Equation&nbsp;15</a> and <a href="#/eq-simple-ota-eq2" class="quarto-xref">Equation&nbsp;17</a> and after a bit of algebraic manipulation we arrive at</p>
+<p>When we inspect <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;18</a> we can see that for low frequencies the (open-loop) gain is</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>OTA Small-Signal Transfer Function</h3>
+<p><span id="eq-simple-ota-gain-dc"><span class="math display">\[
+A(s \to 0) = A_0 = \frac{g_\mathrm{m1,2}}{g_\mathrm{ds2} + g_\mathrm{ds4}}
+\tag{19}\]</span></span></p>
+<aside class="notes">
+<p>which is plausible, and confirms the <em>requirement of a high resistance at the output node</em> for large low-frequency open-loop gain.</p>
+<p>Around the dominant pole, but <em>still well below the current-mirror doublet</em>, the numerator of <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;18</a> is still dominated by the term <span class="math inline">\(2 g_\mathrm{m3,4}\)</span>, and the first factor of the denominator by <span class="math inline">\(g_\mathrm{m3,4}\)</span> (since <span class="math inline">\(g_\mathrm{m3,4} \gg sC_\mathrm{gs3,4}\)</span>), and the gain becomes</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1133,14 +1152,33 @@ A(s \to 0) = A_0 = \frac{g_\mathrm{m1,2}}{g_\mathrm{ds2} + g_\mathrm{ds4}}
 <section class="slide level3 unnumbered">
 <h3>OTA Small-Signal Transfer Function</h3>
 <p><span id="eq-simple-ota-midband"><span class="math display">\[
-A(s) \approx \frac{g_\mathrm{m1,2}}{2} \frac{2 g_\mathrm{m3,4}}{g_\mathrm{m3,4} \cdot s C_\mathrm{load}} = \frac{g_\mathrm{m1,2}}{s C_\mathrm{load}}
-\tag{19}\]</span></span></p>
-<p><span id="eq-simple-ota-ug"><span class="math display">\[
-f_\mathrm{ug} = \frac{g_\mathrm{m1,2}}{2 \pi C_\mathrm{load}}
+\begin{split}
+A(s) &amp;\approx \frac{g_\mathrm{m1,2}}{2} \frac{2 g_\mathrm{m3,4}}{g_\mathrm{m3,4} (g_\mathrm{ds2} + g_\mathrm{ds4} + s C_\mathrm{load})}\\
+&amp;= \frac{g_\mathrm{m1,2}}{g_\mathrm{ds2} + g_\mathrm{ds4}} \cdot \frac{1}{1 + \frac{s C_\mathrm{load}}{g_\mathrm{ds2} + g_\mathrm{ds4}}}\\
+&amp;= A_0 \cdot \frac{1}{1 - \frac{s}{s_\mathrm{p}}}
+\end{split}
 \tag{20}\]</span></span></p>
 <aside class="notes">
-<p>which is essentially the behavior of an integrator. This is the frequency range in which the amplifier is actually operated, so we use <a href="#/eq-simple-ota-midband" class="quarto-xref">Equation&nbsp;19</a> to calculate the frequency where the gain drops to <span class="math inline">\(|A(s_\mathrm{ug})| = 1 = g_\mathrm{m1,2} / | j \omega_\mathrm{ug} C_\mathrm{load}|\)</span>:</p>
-<p>Note that this is exactly the dc gain <a href="#/eq-simple-ota-gain-dc" class="quarto-xref">Equation&nbsp;18</a> multiplied by the dominant-pole frequency <a href="#/eq-basic-ota-dominant-pole" class="quarto-xref">Equation&nbsp;22</a>, i.e.&nbsp;the gain-bandwidth product, as it has to be for a system that behaves like a single-pole system up to <span class="math inline">\(f_\mathrm{ug}\)</span>. The output conductances cancel, so the achievable GBW is set by <span class="math inline">\(g_\mathrm{m1,2}\)</span> and <span class="math inline">\(C_\mathrm{load}\)</span> alone.</p>
+<p>which is essentially the behavior of an amplifier with a single dominant pole. This is the frequency range in which the amplifier is actually operated, so we use <a href="#/eq-simple-ota-midband" class="quarto-xref">Equation&nbsp;20</a> to calculate the frequency where the gain drops to <span class="math inline">\(|A(s_\mathrm{ug})| = 1\)</span> (for <span class="math inline">\(A_0 \gg 1\)</span>):</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section class="slide level3 unnumbered">
+<h3>OTA Small-Signal Transfer Function</h3>
+<p><span id="eq-simple-ota-ug"><span class="math display">\[
+f_\mathrm{ug} = \frac{g_\mathrm{m1,2}}{2 \pi C_\mathrm{load}}
+\tag{21}\]</span></span></p>
+<aside class="notes">
+<p>Note that this is exactly the dc gain <a href="#/eq-simple-ota-gain-dc" class="quarto-xref">Equation&nbsp;19</a> multiplied by the dominant-pole frequency <a href="#/eq-basic-ota-dominant-pole" class="quarto-xref">Equation&nbsp;23</a>, i.e.&nbsp;the gain-bandwidth product, as it has to be for a system that behaves like a single-pole system up to <span class="math inline">\(f_\mathrm{ug}\)</span>. The output conductances cancel, so the achievable GBW is set by <span class="math inline">\(g_\mathrm{m1,2}\)</span> and <span class="math inline">\(C_\mathrm{load}\)</span> alone.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1164,10 +1202,10 @@ f_\mathrm{ug} = \frac{g_\mathrm{m1,2}}{2 \pi C_\mathrm{load}}
 <p><strong>Watch the Asymptote You Use</strong></p>
 </div>
 <div class="callout-content">
-<p>It is tempting to obtain <span class="math inline">\(f_\mathrm{ug}\)</span> from the asymptote of <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;17</a> for <span class="math inline">\(s \to \infty\)</span>, where both numerator and denominator are dominated by their <span class="math inline">\(s C_\mathrm{gs3,4}\)</span> terms:</p>
+<p>It is tempting to obtain <span class="math inline">\(f_\mathrm{ug}\)</span> from the asymptote of <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;18</a> for <span class="math inline">\(s \to \infty\)</span>, where both numerator and denominator are dominated by their <span class="math inline">\(s C_\mathrm{gs3,4}\)</span> terms:</p>
 <p><span id="eq-simple-ota-highf"><span class="math display">\[
-A(s \to \infty) = \frac{g_\mathrm{m1,2}}{2 \cdot s C_\mathrm{load}}
-\tag{21}\]</span></span></p>
+A(s \to \infty) = \frac{g_\mathrm{m1,2}}{2} \cdot \frac{2 s C_\mathrm{gs3,4}}{2 s C_\mathrm{gs3,4} \cdot s C_\mathrm{load}} = \frac{g_\mathrm{m1,2}}{2 \cdot s C_\mathrm{load}}
+\tag{22}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1183,20 +1221,20 @@ A(s \to \infty) = \frac{g_\mathrm{m1,2}}{2 \cdot s C_\mathrm{load}}
 <p><strong>Watch the Asymptote You Use</strong></p>
 </div>
 <div class="callout-content">
-<p>This differs from <a href="#/eq-simple-ota-midband" class="quarto-xref">Equation&nbsp;19</a> by a factor of two, and would predict a unity-gain frequency only half as large. The reason for the discrepancy is physical: <a href="#/eq-simple-ota-highf" class="quarto-xref">Equation&nbsp;21</a> describes the behavior <em>above</em> the doublet, where <span class="math inline">\(C_\mathrm{gs3,4}\)</span> shorts out the current mirror so that the signal path through <span class="math inline">\(M_{3,4}\)</span> is lost and only the direct path through <span class="math inline">\(M_2\)</span> remains — hence half the transconductance. In a sensible design the doublet sits far above <span class="math inline">\(f_\mathrm{ug}\)</span>, so <a href="#/eq-simple-ota-midband" class="quarto-xref">Equation&nbsp;19</a> is the asymptote to use.</p>
+<p>This differs from <a href="#/eq-simple-ota-midband" class="quarto-xref">Equation&nbsp;20</a> by a factor of two, and would predict a unity-gain frequency only half as large. The reason for the discrepancy is physical: <a href="#/eq-simple-ota-highf" class="quarto-xref">Equation&nbsp;22</a> describes the behavior for frequencies <em>above</em> the doublet, where <span class="math inline">\(C_\mathrm{gs3,4}\)</span> shorts out the current mirror so that the signal path through <span class="math inline">\(M_{3,4}\)</span> is lost and only the direct path through <span class="math inline">\(M_2\)</span> remains — hence half the transconductance. In a sensible design the doublet sits far above <span class="math inline">\(f_\mathrm{ug}\)</span>, so <a href="#/eq-simple-ota-midband" class="quarto-xref">Equation&nbsp;20</a> is the asymptote to use.</p>
 </div>
 </div>
 </div>
 </section>
 <section class="slide level3 unnumbered">
 <h3>OTA Small-Signal Transfer Function</h3>
-<p>Looking at <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;17</a>, we see that we have a dominant pole at <span class="math inline">\(s_\mathrm{p}\)</span> and a pole-zero doublet with <span class="math inline">\(s_\mathrm{pd}\)</span>/<span class="math inline">\(s_\mathrm{zd}\)</span>: <span id="eq-basic-ota-dominant-pole"><span class="math display">\[
+<p>Looking at <a href="#/eq-simple-ota-gain" class="quarto-xref">Equation&nbsp;18</a>, we see that we have a dominant pole at <span class="math inline">\(s_\mathrm{p}\)</span> and a pole-zero doublet with <span class="math inline">\(s_\mathrm{pd}\)</span>/<span class="math inline">\(s_\mathrm{zd}\)</span>: <span id="eq-basic-ota-dominant-pole"><span class="math display">\[
 s_\mathrm{p} = -\frac{g_\mathrm{ds2} + g_\mathrm{ds4}}{C_\mathrm{load}}
-\tag{22}\]</span></span> <span id="eq-basic-ota-doublet-pole"><span class="math display">\[
+\tag{23}\]</span></span> <span id="eq-basic-ota-doublet-pole"><span class="math display">\[
 s_\mathrm{pd} = -\frac{g_\mathrm{m3,4}}{2 \cdot C_\mathrm{gs3,4}}
-\tag{23}\]</span></span> <span id="eq-basic-ota-doublet-zero"><span class="math display">\[
+\tag{24}\]</span></span> <span id="eq-basic-ota-doublet-zero"><span class="math display">\[
 s_\mathrm{zd} = -\frac{g_\mathrm{m3,4}}{C_\mathrm{gs3,4}}
-\tag{24}\]</span></span></p>
+\tag{25}\]</span></span></p>
 </section>
 <section class="slide level3 unnumbered">
 <h3>OTA Small-Signal Transfer Function</h3>
@@ -1209,7 +1247,7 @@ s_\mathrm{zd} = -\frac{g_\mathrm{m3,4}}{C_\mathrm{gs3,4}}
 <p><strong>Why a Pole-Zero Doublet?</strong></p>
 </div>
 <div class="callout-content">
-<p>Looking at <a href="#/eq-basic-ota-doublet-pole" class="quarto-xref">Equation&nbsp;23</a> and <a href="#/eq-basic-ota-doublet-zero" class="quarto-xref">Equation&nbsp;24</a> we see that this pair is intimately linked by the same parameters and can only move together. Hence we call it a “doublet”. The effects of pole-zero doublets on the frequency response and settling time of OTAs can be found in <span class="citation" data-cites="Kamath_1974">(<a href="#/references" role="doc-biblioref" onclick="">Kamath et al. 1974</a>)</span>. This paper shows that doublets may cause severe degradation of settling time while only causing minor changes in the frequency response of the amplifier.</p>
+<p>Looking at <a href="#/eq-basic-ota-doublet-pole" class="quarto-xref">Equation&nbsp;24</a> and <a href="#/eq-basic-ota-doublet-zero" class="quarto-xref">Equation&nbsp;25</a> we see that this pair is intimately linked by the same parameters and can only move together. Hence we call it a “doublet”. The effects of pole-zero doublets on the frequency response and settling time of OTAs can be found in <span class="citation" data-cites="Kamath_1974">(<a href="#/references" role="doc-biblioref" onclick="">Kamath et al. 1974</a>)</span>. This paper shows that doublets may cause severe degradation of settling time while only causing minor changes in the frequency response of the amplifier.</p>
 </div>
 </div>
 </div>
@@ -1217,7 +1255,7 @@ s_\mathrm{zd} = -\frac{g_\mathrm{m3,4}}{C_\mathrm{gs3,4}}
 <section id="ota-noise" class="slide level3" data-number="8.3.2">
 <h3><span class="header-section-number">8.3.2</span> OTA Noise</h3>
 <aside class="notes">
-<p>For the noise analysis we ignore the pole-zero doublet due to <span class="math inline">\(C_\mathrm{gs3,4}\)</span> (we assume minor impact due to this, hence we set <span class="math inline">\(C_\mathrm{gs3,4} = 0\)</span>) and just consider the dominant pole given by <a href="#/eq-basic-ota-dominant-pole" class="quarto-xref">Equation&nbsp;22</a> due to the load capacitance. For the noise analysis at the output we set the positive input signal to ground and connect the output to the negative input, and thus starting from <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;40</a> we arrive at the adapted small-signal circuit shown in <a href="#/fig-basic-ota-small-signal-noise" class="quarto-xref">Figure&nbsp;41</a>.</p>
+<p>For the noise analysis we ignore the pole-zero doublet due to <span class="math inline">\(C_\mathrm{gs3,4}\)</span> (we assume minor impact due to this, hence we set <span class="math inline">\(C_\mathrm{gs3,4} = 0\)</span>) and just consider the dominant pole given by <a href="#/eq-basic-ota-dominant-pole" class="quarto-xref">Equation&nbsp;23</a> due to the load capacitance. For the noise analysis at the output we set the positive input signal to ground and connect the output to the negative input, and thus starting from <a href="#/fig-basic-ota-small-signal-simplified" class="quarto-xref">Figure&nbsp;40</a> we arrive at the adapted small-signal circuit shown in <a href="#/fig-basic-ota-small-signal-noise" class="quarto-xref">Figure&nbsp;41</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1283,7 +1321,7 @@ Figure&nbsp;42: 5-transistor OTA simplified small-signal model for noise calcula
 \overline{I_\mathrm{n}^2} = \overline{I_\mathrm{n2}^2} + \overline{I_\mathrm{n4}^2} + g_\mathrm{m3,4}^2 \frac{1}{g_\mathrm{m3,4}^2} \left( \overline{I_\mathrm{n1}^2} + \overline{I_\mathrm{n3}^2} \right) = 2 \left( \overline{I_\mathrm{n1,2}^2} + \overline{I_\mathrm{n3,4}^2} \right).
 \]</span></p>
 <aside class="notes">
-<p>The output noise voltage is then (using <a href="../aicd.html#eq-mosfet-noise">Equation&nbsp;1</a>)</p>
+<p>The output noise voltage is then (using <a href="../aicd.html#eq-mosfet-noise">Equation&nbsp;1</a> with <span class="math inline">\(g_\mathrm{d0} \approx g_\mathrm{m}\)</span>)</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1322,9 +1360,9 @@ Figure&nbsp;42: 5-transistor OTA simplified small-signal model for noise calcula
 <h3>OTA Noise</h3>
 <p><span id="eq-basic-ota-output-noise"><span class="math display">\[
 V_\mathrm{n,out,rms}^2 = \int_0^\infty \overline{V_\mathrm{n,out}^2}(f) \cdot df = \frac{k T}{C_\mathrm{load}} \left( 2 \gamma_{1,2} + 2 \gamma_{3,4} \frac{g_\mathrm{m3,4}}{g_\mathrm{m1,2}} \right).
-\tag{25}\]</span></span></p>
+\tag{26}\]</span></span></p>
 <aside class="notes">
-<p>Inspecting <a href="#/eq-basic-ota-output-noise" class="quarto-xref">Equation&nbsp;25</a> we can see that the integrated output noise is the <span class="math inline">\(k T / C\)</span> noise of the output load capacitor, enhanced by the <span class="math inline">\(\gamma_{12}\)</span> of the input differential pair, plus a (smaller) contribution of the current mirror load <span class="math inline">\(M_{3,4}\)</span>. Intuitively, this result makes sense. We learn that to reduce the output noise we should set <span class="math inline">\(g_\mathrm{m3,4} &lt; g_\mathrm{m1,2}\)</span>.</p>
+<p>Inspecting <a href="#/eq-basic-ota-output-noise" class="quarto-xref">Equation&nbsp;26</a> we can see that the integrated output noise is the <span class="math inline">\(k T / C\)</span> noise of the output load capacitor, enhanced by the <span class="math inline">\(\gamma_{1,2}\)</span> of the input differential pair, plus a (smaller) contribution of the current mirror load <span class="math inline">\(M_{3,4}\)</span>. Intuitively, this result makes sense. We learn that to reduce the output noise we should set <span class="math inline">\(g_\mathrm{m3,4} &lt; g_\mathrm{m1,2}\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1362,10 +1400,10 @@ V_\mathrm{n,out,rms}^2 = \int_0^\infty \overline{V_\mathrm{n,out}^2}(f) \cdot df
 <h3>5T-OTA Sizing</h3>
 <p><span id="eq-gmid-saturation"><span class="math display">\[
 V_\mathrm{ds,sat} = \frac{2}{g_\mathrm{m}/I_\mathrm{D}}
-\tag{26}\]</span></span></p>
+\tag{27}\]</span></span></p>
 <aside class="notes">
 <p>Having the governing equations derived in <a href="#/sec-basic-ota-small-signal" class="quarto-xref">Section&nbsp;8.3</a> available, we can now size the MOSFETs in the OTA. We remember that we have to size <span class="math inline">\(M_{1,2}\)</span> and <span class="math inline">\(M_{3,4}\)</span> equally.</p>
-<p>First, we need to select a proper <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> for the MOSFET. Remembering <a href="../aicd.html#sec-gmid-method">Section&nbsp;3</a>, we see that for the input differential pair we should go for a large <span class="math inline">\(g_\mathrm{m}\)</span>, thus we select a <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 10\)</span>. As <span class="math inline">\(g_\mathrm{ds}\)</span> of <span class="math inline">\(M_2\)</span> could limit the dc gain (<a href="#/eq-simple-ota-gain-dc" class="quarto-xref">Equation&nbsp;18</a>), we go with a rather long <span class="math inline">\(L = 5\,\mu\text{m}\)</span>. For current sources, a small <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> is a good idea, so we start with <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}=5\)</span> (because we cannot go too low because of <span class="math inline">\(V_\mathrm{ds,sat}\)</span>) and also an <span class="math inline">\(L = 5\,\mu\text{m}\)</span>. The <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> is also useful to estimate the required drain-source voltage to keep a MOSFET in saturation (i.e., keep the <span class="math inline">\(g_\mathrm{ds}\)</span> small) with this approximate relationship:</p>
+<p>First, we need to select a proper <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> for the MOSFET. Remembering <a href="../aicd.html#sec-gmid-method">Section&nbsp;3</a>, we see that for the input differential pair we should go for a large <span class="math inline">\(g_\mathrm{m}\)</span>, thus we select a <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 10\)</span>. As <span class="math inline">\(g_\mathrm{ds}\)</span> of <span class="math inline">\(M_2\)</span> could limit the dc gain (<a href="#/eq-simple-ota-gain-dc" class="quarto-xref">Equation&nbsp;19</a>), we go with a rather long <span class="math inline">\(L = 5\,\mu\text{m}\)</span>. For current sources, a small <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> is a good idea, so we start with <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}=5\)</span> (because we cannot go too low because of <span class="math inline">\(V_\mathrm{ds,sat}\)</span>) and also an <span class="math inline">\(L = 5\,\mu\text{m}\)</span>. The <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> is also useful to estimate the required drain-source voltage to keep a MOSFET in saturation (i.e., keep the <span class="math inline">\(g_\mathrm{ds}\)</span> small) with this approximate relationship:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1725,7 +1763,7 @@ headroom M5 = 0.333 V</code></pre>
 <h3>MOSFET Mismatch</h3>
 <p><span id="eq-mosfet-mismatch"><span class="math display">\[
 \sigma\left\{\frac{\Delta I_\mathrm{D}}{I_\mathrm{D}}\right\} = \frac{A_\mathrm{mosfet}}{\sqrt{W L}}
-\tag{27}\]</span></span></p>
+\tag{28}\]</span></span></p>
 <aside class="notes">
 <p>with <span class="math inline">\(A_\mathrm{mosfet}\)</span> being a mismatch parameter for a given CMOS technology and <span class="math inline">\(\sigma\left\{\cdot\right\}\)</span> being the standard deviation of the parameter in parentheses.</p>
 <style type="text/css">
@@ -1757,7 +1795,7 @@ headroom M5 = 0.333 V</code></pre>
 </ul>
 <p><span id="eq-mosfet-mismatch-vth"><span class="math display">\[
 \sigma\left\{\Delta V_\mathrm{th}\right\} = \frac{A_\mathrm{vth}}{\sqrt{W L}}
-\tag{28}\]</span></span></p>
+\tag{29}\]</span></span></p>
 <div class="fragment">
 <ul>
 <li>and standard deviation of the size mismatch</li>
@@ -1766,12 +1804,12 @@ headroom M5 = 0.333 V</code></pre>
 <div class="fragment">
 <p><span id="eq-mosfet-mismatch-kp"><span class="math display">\[
 \sigma\left\{\frac{\Delta (W/L)}{(W/L)}\right\} = \frac{A_\mathrm{k}}{\sqrt{W L}}.
-\tag{29}\]</span></span></p>
+\tag{30}\]</span></span></p>
 </div>
 <div class="fragment">
 <p>The resulting standard deviation of the input offset voltage <span class="math inline">\(V_\mathrm{offs}\)</span> of a differential pair with small <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> is then given by <span class="citation" data-cites="Razavi_Analog_CMOS">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2017</a>)</span> <span id="eq-diffpair-offset"><span class="math display">\[
 \sigma\left\{V_\mathrm{offs}\right\} = \sqrt{\left( \frac{V_\mathrm{GS}- V_\mathrm{th}}{2} \right)^2 \cdot \sigma^2\left\{\frac{\Delta (W/L)}{{(W/L)}}\right\} + \sigma^2\left\{\Delta V_\mathrm{th}\right\}}.
-\tag{30}\]</span></span></p>
+\tag{31}\]</span></span></p>
 </div>
 <div class="fragment">
 <p>The mismatch in the drain current of two current-mirror transistors, characterized as the standard deviation and for small <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span>, is given by <span class="citation" data-cites="Razavi_Analog_CMOS">(<a href="#/references" role="doc-biblioref" onclick="">Razavi 2017</a>)</span></p>
@@ -1779,7 +1817,7 @@ headroom M5 = 0.333 V</code></pre>
 <div class="fragment">
 <p><span id="eq-currentmirror-offset"><span class="math display">\[
 \sigma^2\left\{\frac{\Delta I_\mathrm{D}}{I_\mathrm{D}}\right\} = \sigma^2\left\{\frac{\Delta (W/L)}{(W/L)}\right\} + 4 \cdot \sigma^2\left\{\frac{\Delta V_\mathrm{th}}{V_\mathrm{GS}- V_\mathrm{th}}\right\}.
-\tag{31}\]</span></span></p>
+\tag{32}\]</span></span></p>
 </div>
 </div>
 </div>
@@ -1796,7 +1834,7 @@ headroom M5 = 0.333 V</code></pre>
 <p><strong>MOSFET Mismatch</strong></p>
 </div>
 <div class="callout-content">
-<p>To minimize the input offset voltage in a differential pair we should strive to minimize the overdrive voltage <span class="math inline">\(V_\mathrm{GS}- V_\mathrm{th}\)</span> (i.e., to maximize <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span>, see <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;30</a>) and to minimize the mismatch in current mirrors we should target a large overdrive voltage (i.e., to minimize <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span>, see <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;31</a>). In both cases the MOSFET area <span class="math inline">\(W \cdot L\)</span> needs to be large enough (see <a href="#/eq-mosfet-mismatch-vth" class="quarto-xref">Equation&nbsp;28</a> and <a href="#/eq-mosfet-mismatch-kp" class="quarto-xref">Equation&nbsp;29</a>).</p>
+<p>To minimize the input offset voltage in a differential pair we should strive to minimize the overdrive voltage <span class="math inline">\(V_\mathrm{GS}- V_\mathrm{th}\)</span> (i.e., to maximize <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span>, see <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;31</a>) and to minimize the mismatch in current mirrors we should target a large overdrive voltage (i.e., to minimize <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span>, see <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;32</a>). In both cases the MOSFET area <span class="math inline">\(W \cdot L\)</span> needs to be large enough (see <a href="#/eq-mosfet-mismatch-vth" class="quarto-xref">Equation&nbsp;29</a> and <a href="#/eq-mosfet-mismatch-kp" class="quarto-xref">Equation&nbsp;30</a>).</p>
 </div>
 </div>
 </div>
@@ -1826,7 +1864,7 @@ headroom M5 = 0.333 V</code></pre>
 </div>
 </div>
 <aside class="notes">
-<p>How can we now cope with mismatch in design and simulation? We can account for the transistor mismatch according to <a href="#/eq-mosfet-mismatch-vth" class="quarto-xref">Equation&nbsp;28</a> and <a href="#/eq-mosfet-mismatch-kp" class="quarto-xref">Equation&nbsp;29</a> in circuit analysis and quantify its effect. We can then take this into account when performing the circuit sizing procedure.</p>
+<p>How can we now cope with mismatch in design and simulation? We can account for the transistor mismatch according to <a href="#/eq-mosfet-mismatch-vth" class="quarto-xref">Equation&nbsp;29</a> and <a href="#/eq-mosfet-mismatch-kp" class="quarto-xref">Equation&nbsp;30</a> in circuit analysis and quantify its effect. We can then take this into account when performing the circuit sizing procedure.</p>
 <p>We can also simulate the effects of MOSFET mismatch on circuit performance by doing a <a href="https://en.wikipedia.org/wiki/Monte_Carlo_method"><strong>Monte Carlo</strong></a> simulation. Here, a random realization of the variations of all circuit components (where mismatch is modelled) is taken and the circuit is simulated. Then, another random realization is simulated, and so on. In summary, we run the same simulation for different realizations <span class="math inline">\(N\)</span> times and evaluate the resulting variations of the circuit parameters. If <span class="math inline">\(N\)</span> is large enough, then the distributions should approach a <a href="https://en.wikipedia.org/wiki/Normal_distribution">Gaussian distribution</a>, and we can then estimate the variances of the circuit parameters. Using statistical analysis we can then assess the <a href="https://en.wikipedia.org/wiki/Semiconductor_device_fabrication#Device_yield"><strong>yield</strong></a> of a circuit, i.e., how many circuit realizations will meet the specification.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -2250,8 +2288,8 @@ Figure&nbsp;43: Interactive Monte Carlo analysis of the input offset voltage of 
 })();
 </script>
 <aside class="notes">
-<p><a href="#/fig-mismatch-mc" class="quarto-xref">Figure&nbsp;43</a> runs such a Monte Carlo analysis for a single pair of transistors with the mismatch constants of <a href="../aicd.html#tbl-sg13cmos5l-mismatch">Table&nbsp;4</a>. Its runs sample the linearized model of <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;30</a> and <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;31</a>. They show how the sample standard deviation converges with <span class="math inline">\(N\)</span> and how it scales with the gate area, but not how accurate the model is, which takes a circuit simulation such as the one of <a href="../aicd.html#fig-curmir-mc">Figure&nbsp;59</a>. Compare the sample standard deviation with the analytic one, quadruple the gate area, and change <span class="math inline">\(N\)</span> and the seed to see how much the estimated <span class="math inline">\(\sigma\)</span> wanders.</p>
-<p>The pair consists of two nominally identical <code>sg13_lv_nmos</code> or <code>sg13_lv_pmos</code> transistors. Each run draws a Gaussian <span class="math inline">\(\Delta V_\mathrm{th}\)</span> after <a href="#/eq-mosfet-mismatch-vth" class="quarto-xref">Equation&nbsp;28</a> and Gaussian relative differences of <span class="math inline">\(W\)</span>, <span class="math inline">\(L\)</span>, and mobility after <a href="../aicd.html#eq-mosfet-mismatch-kp-alt">Equation&nbsp;42</a>, which add up to <span class="math inline">\(\Delta K / K\)</span>, and evaluates <span class="math inline">\(V_\mathrm{offs} = \Delta V_\mathrm{th}- (V_\mathrm{GS}- V_\mathrm{th}) / 2 \cdot \Delta K / K\)</span> or <span class="math inline">\(\Delta I_\mathrm{D}/ I_\mathrm{D}= \Delta K / K - 2 \Delta V_\mathrm{th}/ (V_\mathrm{GS}- V_\mathrm{th})\)</span>. The analytic standard deviations are <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;30</a> and <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;31</a> with <span class="math inline">\(\sigma\left\{\Delta K / K\right\}\)</span> in place of <span class="math inline">\(\sigma\left\{\Delta (W/L) / (W/L)\right\}\)</span>, as in <a href="../aicd.html#sec-current-mirror-matching">Section&nbsp;10.3</a>, since <a href="../aicd.html#tbl-sg13cmos5l-mismatch">Table&nbsp;4</a> gives no <span class="math inline">\(A_\mathrm{k}\)</span>. These square-law results hold in strong inversion, and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 2 / (V_\mathrm{GS}- V_\mathrm{th})\)</span> (<a href="../aicd.html#eq-mosfet-gmid-stronginversion">Equation&nbsp;4</a>) is printed for orientation only. The <span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> terms of <a href="../aicd.html#eq-mosfet-mismatch-kp-alt">Equation&nbsp;42</a> scale with <span class="math inline">\(1/W\)</span> and <span class="math inline">\(1/L\)</span>, not with <span class="math inline">\(1/\sqrt{WL}\)</span>, so four times the gate area halves <span class="math inline">\(\sigma\)</span> exactly only when both <span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> double.</p>
+<p><a href="#/fig-mismatch-mc" class="quarto-xref">Figure&nbsp;43</a> runs such a Monte Carlo analysis for a single pair of transistors with the mismatch constants of <a href="../aicd.html#tbl-sg13cmos5l-mismatch">Table&nbsp;4</a>. Its runs sample the linearized model of <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;31</a> and <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;32</a>. They show how the sample standard deviation converges with <span class="math inline">\(N\)</span> and how it scales with the gate area, but not how accurate the model is, which takes a circuit simulation such as the one of <a href="../aicd.html#fig-curmir-mc">Figure&nbsp;59</a>. Compare the sample standard deviation with the analytic one, quadruple the gate area, and change <span class="math inline">\(N\)</span> and the seed to see how much the estimated <span class="math inline">\(\sigma\)</span> wanders.</p>
+<p>The pair consists of two nominally identical <code>sg13_lv_nmos</code> or <code>sg13_lv_pmos</code> transistors. Each run draws a Gaussian <span class="math inline">\(\Delta V_\mathrm{th}\)</span> after <a href="#/eq-mosfet-mismatch-vth" class="quarto-xref">Equation&nbsp;29</a> and Gaussian relative differences of <span class="math inline">\(W\)</span>, <span class="math inline">\(L\)</span>, and mobility after <a href="../aicd.html#eq-mosfet-mismatch-kp-alt">Equation&nbsp;43</a>, which add up to <span class="math inline">\(\Delta K / K\)</span>, and evaluates <span class="math inline">\(V_\mathrm{offs} = \Delta V_\mathrm{th}- (V_\mathrm{GS}- V_\mathrm{th}) / 2 \cdot \Delta K / K\)</span> or <span class="math inline">\(\Delta I_\mathrm{D}/ I_\mathrm{D}= \Delta K / K - 2 \Delta V_\mathrm{th}/ (V_\mathrm{GS}- V_\mathrm{th})\)</span>. The analytic standard deviations are <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;31</a> and <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;32</a> with <span class="math inline">\(\sigma\left\{\Delta K / K\right\}\)</span> in place of <span class="math inline">\(\sigma\left\{\Delta (W/L) / (W/L)\right\}\)</span>, as in <a href="../aicd.html#sec-current-mirror-matching">Section&nbsp;10.3</a>, since <a href="../aicd.html#tbl-sg13cmos5l-mismatch">Table&nbsp;4</a> gives no <span class="math inline">\(A_\mathrm{k}\)</span>. These square-law results hold in strong inversion, and <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}= 2 / (V_\mathrm{GS}- V_\mathrm{th})\)</span> (<a href="../aicd.html#eq-mosfet-gmid-stronginversion">Equation&nbsp;4</a>) is printed for orientation only. The <span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> terms of <a href="../aicd.html#eq-mosfet-mismatch-kp-alt">Equation&nbsp;43</a> scale with <span class="math inline">\(1/W\)</span> and <span class="math inline">\(1/L\)</span>, not with <span class="math inline">\(1/\sqrt{WL}\)</span>, so four times the gate area halves <span class="math inline">\(\sigma\)</span> exactly only when both <span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span> double.</p>
 <p>The top panel shows the histogram of the runs drawn so far (blue, hover for the count) and the analytic Gaussian scaled to their number and the bin width (black). Its axis keeps its range while the curve fits, so that a smaller <span class="math inline">\(\sigma\)</span> shows as a narrower curve. The bottom panel shows the sample <span class="math inline">\(\sigma\)</span> of the first <span class="math inline">\(n\)</span> runs divided by the analytic <span class="math inline">\(\sigma\)</span>, for this seed (blue) and for up to nine earlier seeds at the current settings (gray), with bands of about <span class="math inline">\(\pm 1\)</span> and <span class="math inline">\(\pm 2\)</span> standard errors <span class="math inline">\(1/\sqrt{2(n-1)}\)</span> (dark and light gray) and the selected <span class="math inline">\(N\)</span> (dashed).</p>
 <p>Run draws the runs one by one (orange triangle: latest run), New seed advances the seed by one and runs again, and any other change redraws all runs at once. The same seed always gives the same runs, and a larger <span class="math inline">\(N\)</span> adds runs at the end. The table computes each value from the printed digits above it, with four digits in the steps and three in the result, while the curve, the ratio, and the last row use the unrounded analytic <span class="math inline">\(\sigma\)</span>. The last row prints the sample <span class="math inline">\(\sigma\)</span> to the last digit of its standard error, the analytic <span class="math inline">\(\sigma\)</span> times <span class="math inline">\(1/\sqrt{2(N-1)}\)</span>, and counts the standard errors from these printed digits. Above a current mismatch of about <span class="math inline">\(10\,\%\)</span>, a note marks that the first-order model no longer holds.</p>
 <p>As you can see in the previous discussion, running Monte Carlo simulations is a tedious process due to the large number of involved simulations and the required data processing of the heaps of simulation data. Luckily, CACE supports this type of simulation, and we will use it in <a href="#/sec-basic-ota-simulation-pvt" class="quarto-xref">Section&nbsp;8.7</a>.</p>
@@ -2271,11 +2309,11 @@ Figure&nbsp;43: Interactive Monte Carlo analysis of the input offset voltage of 
 <h3><span class="header-section-number">8.6.2</span> Resistor Mismatch</h3>
 <p><span id="eq-resistor-mismatch"><span class="math display">\[
 \sigma\left\{\frac{\Delta R}{R}\right\} = \frac{A_\mathrm{res}}{\sqrt{W L}}
-\tag{32}\]</span></span></p>
+\tag{33}\]</span></span></p>
 <aside class="notes">
-<p>Similar to the MOSFET mismatch discussed in <a href="#/sec-mosfet-mismatch" class="quarto-xref">Section&nbsp;8.6.1</a>, resistors will also show mismatch. Equivalently to <a href="#/eq-mosfet-mismatch" class="quarto-xref">Equation&nbsp;27</a> the standard deviation of the resistor mismatch <span class="math inline">\(\sigma\left\{\Delta R / R\right\}\)</span> can be characterized by</p>
+<p>Similar to the MOSFET mismatch discussed in <a href="#/sec-mosfet-mismatch" class="quarto-xref">Section&nbsp;8.6.1</a>, resistors will also show mismatch. Equivalently to <a href="#/eq-mosfet-mismatch" class="quarto-xref">Equation&nbsp;28</a> the standard deviation of the resistor mismatch <span class="math inline">\(\sigma\left\{\Delta R / R\right\}\)</span> can be characterized by</p>
 <p>with <span class="math inline">\(A_\mathrm{res}\)</span> being a mismatch parameter for a given CMOS technology.</p>
-<p>With <a href="#/eq-resistor-mismatch" class="quarto-xref">Equation&nbsp;32</a> we now have two criteria for how to select the width <span class="math inline">\(W\)</span> of a specific resistor (the length <span class="math inline">\(L\)</span> is then derived from the required resistance value with <span class="math inline">\(R = R_\square \cdot L / W\)</span>):</p>
+<p>With <a href="#/eq-resistor-mismatch" class="quarto-xref">Equation&nbsp;33</a> we now have two criteria for how to select the width <span class="math inline">\(W\)</span> of a specific resistor (the length <span class="math inline">\(L\)</span> is then derived from the required resistance value with <span class="math inline">\(R = R_\square \cdot L / W\)</span>):</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2312,9 +2350,9 @@ Figure&nbsp;43: Interactive Monte Carlo analysis of the input offset voltage of 
 <h3><span class="header-section-number">8.6.3</span> Capacitor Mismatch</h3>
 <p><span id="eq-capacitor-mismatch"><span class="math display">\[
 \sigma\left\{\frac{\Delta C}{C}\right\} = \frac{A_\mathrm{cap}}{\sqrt{W L}}
-\tag{33}\]</span></span></p>
+\tag{34}\]</span></span></p>
 <aside class="notes">
-<p>Similar to the resistor matching discussed in <a href="#/sec-resistor-mismatch" class="quarto-xref">Section&nbsp;8.6.2</a>, capacitors will also show mismatch. Equivalently to <a href="#/eq-mosfet-mismatch" class="quarto-xref">Equation&nbsp;27</a> the standard deviation of the capacitor mismatch <span class="math inline">\(\sigma\left\{\Delta C / C\right\}\)</span> can be characterized by</p>
+<p>Similar to the resistor matching discussed in <a href="#/sec-resistor-mismatch" class="quarto-xref">Section&nbsp;8.6.2</a>, capacitors will also show mismatch. Equivalently to <a href="#/eq-mosfet-mismatch" class="quarto-xref">Equation&nbsp;28</a> the standard deviation of the capacitor mismatch <span class="math inline">\(\sigma\left\{\Delta C / C\right\}\)</span> can be characterized by</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2952,8 +2990,8 @@ Figure&nbsp;43: Interactive Monte Carlo analysis of the input offset voltage of 
 <h3><span class="header-section-number">8.7.2</span> Monte Carlo Simulation Analysis</h3>
 <aside class="notes">
 <p>The <strong>Monte Carlo</strong> run in the same CACE report in <a href="#/nte-basic-ota-cace-result" class="quarto-xref">Note&nbsp;2</a> adds the effect of MOSFET mismatch. In each of the 100 runs, every transistor receives its own random variation of threshold voltage and dimensions (using the mismatch models of SG13CMOS5L), so nominally identical devices like <span class="math inline">\(M_1\)</span> and <span class="math inline">\(M_2\)</span>, or <span class="math inline">\(M_3\)</span> and <span class="math inline">\(M_4\)</span>, now differ. Note that this is a fundamentally different variation than the PVT corners above: PVT corners shift all devices together, whereas mismatch makes nominally identical devices differ, and it is exactly this asymmetry that the voltage buffer is sensitive to, as it shows up as an input offset voltage.</p>
-<p>The output voltage ratio now spreads from 0.994 to 1.005 (compared to 0.987 to 1.007 across all PVT corners), so the output voltage specification of <span class="math inline">\(\pm 3\,\%\)</span> is met in the presence of mismatch as well, while the bandwidth hardly moves (26.6 MHz to 27.3 MHz). We are in the comfortable position that the rather long <span class="math inline">\(L = 5\,\mu\text{m}\)</span> chosen in <a href="#/sec-basic-ota-sizing" class="quarto-xref">Section&nbsp;8.4</a> (for dc gain reasons) results in large gate areas <span class="math inline">\(W \cdot L\)</span> and thus in small mismatch (see <a href="#/eq-mosfet-mismatch-vth" class="quarto-xref">Equation&nbsp;28</a>). Still, the worst-case ratio of 0.994 corresponds to an input offset voltage of about <span class="math inline">\(5\,\text{mV}\)</span> at <span class="math inline">\(V_\mathrm{in} = 0.8\,\text{V}\)</span>, so mismatch uses up a noticeable part of the error budget. Also keep in mind that 100 runs are a rather small sample (see the callout on the number of Monte Carlo runs above), so the extreme values of a larger run would be somewhat wider.</p>
-<p>Had the Monte Carlo analysis shown a violation of the specification, we would have to go back and increase the transistor sizes (increasing <span class="math inline">\(L\)</span> significantly while keeping the <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> values), focusing first on the differential pair (see <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;30</a>) and then on the current mirror (see <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;31</a>). Likely we would find that some performance parameters deteriorate due to the increased MOSFET dimensions, and we would need to iterate until all performance metrics are met in the presence of transistor mismatch. It is not unusual that the power consumption increases in this process, as the larger MOSFETs required for matching increase the parasitic capacitances, which in turn lead to larger power consumption to keep the required bandwidth by increasing the <span class="math inline">\(g_\mathrm{m}\)</span>.</p>
+<p>The output voltage ratio now spreads from 0.994 to 1.005 (compared to 0.987 to 1.007 across all PVT corners), so the output voltage specification of <span class="math inline">\(\pm 3\,\%\)</span> is met in the presence of mismatch as well, while the bandwidth hardly moves (26.6 MHz to 27.3 MHz). We are in the comfortable position that the rather long <span class="math inline">\(L = 5\,\mu\text{m}\)</span> chosen in <a href="#/sec-basic-ota-sizing" class="quarto-xref">Section&nbsp;8.4</a> (for dc gain reasons) results in large gate areas <span class="math inline">\(W \cdot L\)</span> and thus in small mismatch (see <a href="#/eq-mosfet-mismatch-vth" class="quarto-xref">Equation&nbsp;29</a>). Still, the worst-case ratio of 0.994 corresponds to an input offset voltage of about <span class="math inline">\(5\,\text{mV}\)</span> at <span class="math inline">\(V_\mathrm{in} = 0.8\,\text{V}\)</span>, so mismatch uses up a noticeable part of the error budget. Also keep in mind that 100 runs are a rather small sample (see the callout on the number of Monte Carlo runs above), so the extreme values of a larger run would be somewhat wider.</p>
+<p>Had the Monte Carlo analysis shown a violation of the specification, we would have to go back and increase the transistor sizes (increasing <span class="math inline">\(L\)</span> significantly while keeping the <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> values), focusing first on the differential pair (see <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;31</a>) and then on the current mirror (see <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;32</a>). Likely we would find that some performance parameters deteriorate due to the increased MOSFET dimensions, and we would need to iterate until all performance metrics are met in the presence of transistor mismatch. It is not unusual that the power consumption increases in this process, as the larger MOSFETs required for matching increase the parasitic capacitances, which in turn lead to larger power consumption to keep the required bandwidth by increasing the <span class="math inline">\(g_\mathrm{m}\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -2977,7 +3015,7 @@ Figure&nbsp;43: Interactive Monte Carlo analysis of the input offset voltage of 
 <p><strong>Exercise: Mismatch Sensitivity of the 5T-OTA</strong></p>
 </div>
 <div class="callout-content">
-<p>Go back to <a href="#/sec-basic-ota-sizing" class="quarto-xref">Section&nbsp;8.4</a> and repeat the sizing procedure of the 5T-OTA with a significantly shorter <span class="math inline">\(L\)</span> of the differential pair <span class="math inline">\(M_{1,2}\)</span> and the current mirror <span class="math inline">\(M_{3,4}\)</span>, while keeping the <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> values. Estimate the expected input offset voltage with <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;30</a> and <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;31</a> first.</p>
+<p>Go back to <a href="#/sec-basic-ota-sizing" class="quarto-xref">Section&nbsp;8.4</a> and repeat the sizing procedure of the 5T-OTA with a significantly shorter <span class="math inline">\(L\)</span> of the differential pair <span class="math inline">\(M_{1,2}\)</span> and the current mirror <span class="math inline">\(M_{3,4}\)</span>, while keeping the <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> values. Estimate the expected input offset voltage with <a href="#/eq-diffpair-offset" class="quarto-xref">Equation&nbsp;31</a> and <a href="#/eq-currentmirror-offset" class="quarto-xref">Equation&nbsp;32</a> first.</p>
 </div>
 </div>
 </div>

@@ -192,7 +192,7 @@ Figure&nbsp;52: A cascoded current mirror using a biasing voltage to set the cas
 <section class="slide level3 unnumbered scrollable">
 <h3>Improved Current Mirrors</h3>
 <ol type="1">
-<li>Increased output resistance, as we have seen in <a href="../aicd.html#eq-cascode-output">Equation&nbsp;34</a>.</li>
+<li>Increased output resistance, as we have seen in <a href="../aicd.html#eq-cascode-output">Equation&nbsp;35</a>.</li>
 <li>Improved current mirroring accuracy, since the cascode transistors help to keep the drain-source voltage of the output transistor nearly constant and equal to that of the reference transistor.</li>
 </ol>
 <aside class="notes">
@@ -233,9 +233,9 @@ A high-swing cascoded current mirror. The voltage drop across the resistor <span
 <h3>Improved Current Mirrors</h3>
 <p><span id="eq-curmir-cascoded-rout"><span class="math display">\[
 r_\mathrm{out} = r_\mathrm{ds,casc} + r_\mathrm{ds} \cdot (1 + g_\mathrm{m,casc} \cdot r_\mathrm{ds,casc}).
-\tag{37}\]</span></span></p>
+\tag{38}\]</span></span></p>
 <aside class="notes">
-<p>The output impedance according to <a href="../aicd.html#eq-cs-cascode-output-impedance">Equation&nbsp;35</a> of the improved current mirror is approximately given by (<span class="math inline">\(r_\mathrm{ds,casc} = g_\mathrm{ds,casc}^{-1}\)</span> and <span class="math inline">\(g_\mathrm{m,casc}\)</span> are the parameters of the cascode transistor, and <span class="math inline">\(r_\mathrm{ds} = g_\mathrm{ds}^{-1}\)</span> is the parameter of the bottom transistor):</p>
+<p>The output impedance according to <a href="../aicd.html#eq-cs-cascode-output-impedance">Equation&nbsp;36</a> of the improved current mirror is approximately given by (<span class="math inline">\(r_\mathrm{ds,casc} = g_\mathrm{ds,casc}^{-1}\)</span> and <span class="math inline">\(g_\mathrm{m,casc}\)</span> are the parameters of the cascode transistor, and <span class="math inline">\(r_\mathrm{ds} = g_\mathrm{ds}^{-1}\)</span> is the parameter of the bottom transistor):</p>
 <p>We can bias the gate voltages of the cascode transistors with any suitable bias circuit, but a simple way is to use a resistor <span class="math inline">\(R_\mathrm{bias}\)</span> as shown in the figure. The voltage drop across this resistor sets the drain-source voltage of the lower transistors (together with the sizing of the MOSFETs). By choosing a sufficiently large value for <span class="math inline">\(R_\mathrm{bias}\)</span>, we can ensure that both transistors remain in saturation for the desired range of output currents. The cascode transistors make sure that the drain-source voltage of the output transistor remains nearly constant and equal to the drain-source voltage of the reference transistor, thus improving the current mirroring accuracy.</p>
 <p>Another option for an improved current mirror is to use source degeneration with a resistor. This configuration is shown in <a href="#/fig-current-mirror-degeneration" class="quarto-xref">Figure&nbsp;54</a>. Here, the source degeneration resistors <span class="math inline">\(R_\mathrm{deg}\)</span> help to stabilize the operating point of the current mirror using series feedback.</p>
 <style type="text/css">
@@ -260,9 +260,9 @@ Figure&nbsp;54: A current mirror with resistive degeneration.
 <h3>Improved Current Mirrors</h3>
 <p><span id="eq-curmir-degeneration-rout"><span class="math display">\[
 r_\mathrm{out} = r_\mathrm{ds} + R_\mathrm{deg} \cdot (1 + g_\mathrm{m}\cdot r_\mathrm{ds}).
-\tag{38}\]</span></span></p>
+\tag{39}\]</span></span></p>
 <aside class="notes">
-<p>Here, similar to <a href="#/eq-curmir-cascoded-rout" class="quarto-xref">Equation&nbsp;37</a>, the output resistance can be approximated by</p>
+<p>Here, similar to <a href="#/eq-curmir-cascoded-rout" class="quarto-xref">Equation&nbsp;38</a>, the output resistance can be approximated by</p>
 <p>A third popular option to implement an improved current mirror is to use the so-called regulated current mirror, which uses an additional amplifier to sense the drain potential of the bottom transistor and keep it constant <span class="citation" data-cites="Hosticka_1979">(<a href="#/references" role="doc-biblioref" onclick="">Hosticka 1979</a>)</span>. Note that the output current will not change if the <span class="math inline">\(V_\mathrm{DS}\)</span> of the bottom transistor is kept constant. We can use any suitable amplifier for this purpose, e.g., a simple OTA as introduced in <a href="../aicd.html#sec-basic-ota">Section&nbsp;8</a>. In the most basic form, we use a common-source stage with a current mirror load as shown in blue in <a href="#/fig-current-mirror-reg-casc" class="quarto-xref">Figure&nbsp;55</a>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -302,10 +302,10 @@ A regulated-cascode current mirror. The simple common-source amplifier is used t
 r_\mathrm{out} &amp;= r_\mathrm{ds,casc} + r_\mathrm{ds} \cdot [1 + g_\mathrm{m,casc} \cdot r_\mathrm{ds,casc} \cdot (1 + g_\mathrm{maux} / g_\mathrm{dsaux})] \\
 &amp; \approx r_\mathrm{ds} \cdot g_\mathrm{m,casc} \cdot r_\mathrm{ds,casc} \cdot g_\mathrm{m,aux} \cdot r_\mathrm{ds,aux}
 \end{split}
-\tag{39}\]</span></span></p>
+\tag{40}\]</span></span></p>
 <aside class="notes">
 <p>We assume the voltage gain of the auxiliary amplifier to be <span class="math inline">\(A_\mathrm{v} = g_\mathrm{maux} / g_\mathrm{dsaux}\)</span>, where <span class="math inline">\(g_\mathrm{maux}\)</span> and <span class="math inline">\(g_\mathrm{dsaux}\)</span> are the transconductance and output conductance of the auxiliary amplifier, respectively. The output resistance of the regulated cascode current mirror can then be approximated by</p>
-<p>which, compared to <a href="#/eq-curmir-cascoded-rout" class="quarto-xref">Equation&nbsp;37</a>, is further improved by the gain of the auxiliary amplifier.</p>
+<p>which, compared to <a href="#/eq-curmir-cascoded-rout" class="quarto-xref">Equation&nbsp;38</a>, is further improved by the gain of the auxiliary amplifier.</p>
 <p>We now want to size all these current mirror structures and simulate their performance. We assume a reference current of <span class="math inline">\(I_\mathrm{bias} = 50\,\mu\text{A}\)</span> and a mirror ratio of 1:1. We size for a minimum voltage headroom for the current sources of <span class="math inline">\(V_\mathrm{DS,min} = 0.4\,\text{V}\)</span>. The calculations are summarized in this <a href="../gmid/sizing_improved_current_mirror.html">sizing notebook</a>. Note that the structures are sized from this common specification (together with the chosen <span class="math inline">\(g_\mathrm{m}/I_\mathrm{D}\)</span> and <span class="math inline">\(L\)</span> of each), not for equal area: the total gate area comes out as about <span class="math inline">\(100\,\mu\text{m}^2\)</span> for the basic mirror (<span class="math inline">\(2 \times 10\,\mu\text{m} \times 5\,\mu\text{m}\)</span>), <span class="math inline">\(150\,\mu\text{m}^2\)</span> for the high-swing cascode (<span class="math inline">\(4 \times 19\,\mu\text{m} \times 2\,\mu\text{m}\)</span>), <span class="math inline">\(170\,\mu\text{m}^2\)</span> for the source-degenerated mirror (<span class="math inline">\(2 \times 28\,\mu\text{m} \times 3\,\mu\text{m}\)</span>, plus <span class="math inline">\(2 \times 135\,\mu\text{m}^2\)</span> for the degeneration resistors), and only about <span class="math inline">\(40\,\mu\text{m}^2\)</span> for the regulated cascode (<span class="math inline">\(4 \times 10\,\mu\text{m} \times 1\,\mu\text{m}\)</span> plus the small auxiliary amplifier transistor). Keep this in mind when comparing the mismatch results below, since mismatch improves with device area.</p>
 <p>One structure cannot honor that number, and it is worth seeing why before we look at the simulation results. In the regulated cascode the auxiliary amplifier holds the drain of the bottom device at its own gate-source voltage, so <span class="math inline">\(V_\mathrm{DS1} = V_\mathrm{GSaux} \approx 0.37\,\text{V}\)</span>, and the cascode transistor stacked on top still needs its own <span class="math inline">\(V_\mathrm{ds,sat} \approx 0.2\,\text{V}\)</span>. Its compliance voltage is therefore about <span class="math inline">\(0.57\,\text{V}\)</span>, not <span class="math inline">\(0.4\,\text{V}\)</span> — forcing it to <span class="math inline">\(0.4\,\text{V}\)</span> would simply leave the cascode device in triode, where it does no cascoding at all. This is the drawback we will address in <a href="#/sec-low-voltage-regulated-curmir" class="quarto-xref">Section&nbsp;10.1</a>, and it is clearly visible in the simulated output resistance below.</p>
 <p>The resulting circuits are drawn in <a href="#/fig-curmir-variations-tb" class="quarto-xref">Figure&nbsp;56</a>. The testbench simulates the dc output characteristics of all four current mirror variations (the three improved ones and the basic one for reference). The testbench also runs a Monte-Carlo simulation to evaluate the current mirroring accuracy under device mismatch (see <a href="../aicd.html#sec-mosfet-mismatch">Section&nbsp;8.6.1</a>).</p>
@@ -383,7 +383,7 @@ Table&nbsp;3: Simulated small-signal output resistance versus output voltage
 <aside class="notes">
 <p>The output characteristics from the dc sweep simulation are shown in <a href="#/fig-curmir-output" class="quarto-xref">Figure&nbsp;57</a>, and a zoom-in in <a href="#/fig-curmir-output-zoom" class="quarto-xref">Figure&nbsp;58</a>. Since the output resistance is nothing but the reciprocal slope of these curves, <span class="math inline">\(r_\mathrm{out} = \mathrm{d}V_\mathrm{out}/\mathrm{d}I_\mathrm{out}\)</span>, the lower panel of <a href="#/fig-curmir-output-zoom" class="quarto-xref">Figure&nbsp;58</a> plots it directly: a flat output characteristic and a high output resistance are two views of the same data.</p>
 <p>The first thing to take away from that panel is that <span class="math inline">\(r_\mathrm{out}\)</span> is <strong>not a single number</strong>: it collapses steeply below the compliance voltage, where the output devices enter triode, and it keeps growing with <span class="math inline">\(V_\mathrm{out}\)</span> throughout the useful range. Any value we quote is therefore only meaningful together with the bias point at which it was taken:</p>
-<p>The ordering is what the theory predicts: the two cascoded structures gain a factor of between about 5 and 12 over the basic mirror, and the regulated cascode ends up highest, as <a href="#/eq-curmir-regcasc-rout" class="quarto-xref">Equation&nbsp;39</a> suggests. Note, though, that the regulated cascode only pulls ahead of the high-swing cascode once its auxiliary amplifier has enough headroom to gain; at <span class="math inline">\(0.5\,\text{V}\)</span>, which is still below its compliance voltage of about <span class="math inline">\(0.57\,\text{V}\)</span>, the high-swing cascode is actually ahead. The source-degenerated mirror, in contrast, improves the output resistance only mildly (by about a factor of <span class="math inline">\(1.3\)</span>), since the degeneration factor <span class="math inline">\(1 + g_\mathrm{m}R_\mathrm{deg}\)</span> of <a href="#/eq-curmir-degeneration-rout" class="quarto-xref">Equation&nbsp;38</a> stays modest for a practical voltage drop across <span class="math inline">\(R_\mathrm{deg}\)</span>. Its strength lies elsewhere, as we will see next.</p>
+<p>The ordering is what the theory predicts: the two cascoded structures gain a factor of between about 5 and 12 over the basic mirror, and the regulated cascode ends up highest, as <a href="#/eq-curmir-regcasc-rout" class="quarto-xref">Equation&nbsp;40</a> suggests. Note, though, that the regulated cascode only pulls ahead of the high-swing cascode once its auxiliary amplifier has enough headroom to gain; at <span class="math inline">\(0.5\,\text{V}\)</span>, which is still below its compliance voltage of about <span class="math inline">\(0.57\,\text{V}\)</span>, the high-swing cascode is actually ahead. The source-degenerated mirror, in contrast, improves the output resistance only mildly (by about a factor of <span class="math inline">\(1.3\)</span>), since the degeneration factor <span class="math inline">\(1 + g_\mathrm{m}R_\mathrm{deg}\)</span> of <a href="#/eq-curmir-degeneration-rout" class="quarto-xref">Equation&nbsp;39</a> stays modest for a practical voltage drop across <span class="math inline">\(R_\mathrm{deg}\)</span>. Its strength lies elsewhere, as we will see next.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -612,12 +612,12 @@ Figure&nbsp;62: A current mirror pair with resistive degeneration.
 + \left( \frac{V_\mathrm{drv}}{V_\mathrm{drv} + V_\mathrm{deg}} \right)^2 \cdot \sigma^2\left\{\frac{\Delta K}{K}\right\} \\
 &amp; + \left( \frac{V_\mathrm{deg}}{V_\mathrm{drv} + V_\mathrm{deg}} \right)^2 \cdot \sigma^2\left\{\frac{\Delta R}{R}\right\}.
 \end{split}
-\tag{40}\]</span></span></p>
+\tag{41}\]</span></span></p>
 <aside class="notes">
 <p>The variance <span class="math inline">\(\sigma^2\)</span> of the output current difference, normalized to the current, is given by <span class="citation" data-cites="Gray_Meyer_2009">(<a href="#/references" role="doc-biblioref" onclick="">Gray et al. 2009</a>)</span></p>
 <p>The definition of <span class="math inline">\(V_\mathrm{drv}\)</span> is adapted here and understood as half of the <span class="math inline">\(V_\mathrm{DS}\)</span> saturation voltage, i.e., <span class="math inline">\(V_\mathrm{drv} = V_\mathrm{DS,sat} / 2 \approx I_\mathrm{D}/ g_\mathrm{m}\)</span>. The degeneration voltage is the voltage drop across the degeneration resistors and given by <span class="math inline">\(V_\mathrm{deg} = I_\mathrm{D}\cdot R\)</span>.</p>
-<p>The standard deviation of the resistor <span class="math inline">\(\sigma\left\{\Delta R / R\right\}\)</span> can be calculated using <a href="../aicd.html#eq-resistor-mismatch">Equation&nbsp;32</a>. Further, the threshold voltage mismatch <span class="math inline">\(\sigma\left\{\Delta V_\mathrm{th}\right\}\)</span> can be calculated using <a href="../aicd.html#eq-mosfet-mismatch-vth">Equation&nbsp;28</a>.</p>
-<p>By using the approximation of <a href="../aicd.html#eq-mosfet-gmid-stronginversion">Equation&nbsp;4</a>, we can express <a href="#/eq-curmir-matching" class="quarto-xref">Equation&nbsp;40</a> in terms of our preferred sizing parameter <span class="math inline">\(g_\mathrm{m}/ I_\mathrm{D}\)</span>:</p>
+<p>The standard deviation of the resistor <span class="math inline">\(\sigma\left\{\Delta R / R\right\}\)</span> can be calculated using <a href="../aicd.html#eq-resistor-mismatch">Equation&nbsp;33</a>. Further, the threshold voltage mismatch <span class="math inline">\(\sigma\left\{\Delta V_\mathrm{th}\right\}\)</span> can be calculated using <a href="../aicd.html#eq-mosfet-mismatch-vth">Equation&nbsp;29</a>.</p>
+<p>By using the approximation of <a href="../aicd.html#eq-mosfet-gmid-stronginversion">Equation&nbsp;4</a>, we can express <a href="#/eq-curmir-matching" class="quarto-xref">Equation&nbsp;41</a> in terms of our preferred sizing parameter <span class="math inline">\(g_\mathrm{m}/ I_\mathrm{D}\)</span>:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -638,9 +638,9 @@ Figure&nbsp;62: A current mirror pair with resistive degeneration.
 + \left( \frac{1}{1 + V_\mathrm{deg}\cdot g_\mathrm{m}/I_\mathrm{D}} \right)^2 \cdot \sigma^2\left\{\frac{\Delta K}{K}\right\} \\
 &amp; + \left( \frac{V_\mathrm{deg} \cdot g_\mathrm{m}/I_\mathrm{D}}{1 + V_\mathrm{deg} \cdot g_\mathrm{m}/I_\mathrm{D}} \right)^2 \cdot \sigma^2\left\{\frac{\Delta R}{R}\right\}.
 \end{split}
-\tag{41}\]</span></span></p>
+\tag{42}\]</span></span></p>
 <aside class="notes">
-<p>The standard deviation of the transconductance parameter mismatch <span class="math inline">\(\sigma\left\{\Delta K / K\right\}\)</span> can be calculated similarly as (which is an alternative form to <a href="../aicd.html#eq-mosfet-mismatch-kp">Equation&nbsp;29</a>)</p>
+<p>The standard deviation of the transconductance parameter mismatch <span class="math inline">\(\sigma\left\{\Delta K / K\right\}\)</span> can be calculated similarly as (which is an alternative form to <a href="../aicd.html#eq-mosfet-mismatch-kp">Equation&nbsp;30</a>)</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -657,7 +657,7 @@ Figure&nbsp;62: A current mirror pair with resistive degeneration.
 <h3>Current Mirror Matching</h3>
 <p><span id="eq-mosfet-mismatch-kp-alt"><span class="math display">\[
 \sigma^2\left\{\frac{\Delta K}{K}\right\} = \sigma^2\left\{\Delta W\right\} \cdot \frac{1}{W^2} + \sigma^2\left\{\Delta L\right\} \cdot \frac{1}{L^2} + A_\mu^2 \cdot \frac{1}{W L},
-\tag{42}\]</span></span></p>
+\tag{43}\]</span></span></p>
 <aside class="notes">
 <p>where <span class="math inline">\(\sigma\left\{\Delta W\right\}\)</span> and <span class="math inline">\(\sigma\left\{\Delta L\right\}\)</span> are the process-dependent absolute mismatch parameters for the width <span class="math inline">\(W\)</span> and length <span class="math inline">\(L\)</span>, respectively. The mobility mismatch follows Pelgrom’s law like the threshold voltage, so it is described by an area-scaled constant <span class="math inline">\(A_\mu = \sigma\left\{\Delta \mu / \mu\right\} \cdot \sqrt{W L}\)</span>, which is the quantity listed in <a href="#/tbl-sg13cmos5l-mismatch" class="quarto-xref">Table&nbsp;4</a>.</p>
 <p>The standard deviations of the components of the SG13CMOS5L process are summarized in <a href="#/tbl-sg13cmos5l-mismatch" class="quarto-xref">Table&nbsp;4</a>. For mismatch calculations we can assume them to be uncorrelated.</p>
@@ -761,7 +761,7 @@ Table&nbsp;4: IHP SG13CMOS5L device mismatch
 </figure>
 </div>
 <aside class="notes">
-<p>Inspecting <a href="#/eq-curmir-matching" class="quarto-xref">Equation&nbsp;40</a> we can see that by implementing a common-source transistor without source degeneration (i.e., <span class="math inline">\(V_\mathrm{deg} = 0\)</span>), the current mirror matching is dominated by the threshold voltage mismatch and the transconductance parameter mismatch of the MOSFETs:</p>
+<p>Inspecting <a href="#/eq-curmir-matching" class="quarto-xref">Equation&nbsp;41</a> we can see that by implementing a common-source transistor without source degeneration (i.e., <span class="math inline">\(V_\mathrm{deg} = 0\)</span>), the current mirror matching is dominated by the threshold voltage mismatch and the transconductance parameter mismatch of the MOSFETs:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -778,13 +778,13 @@ Table&nbsp;4: IHP SG13CMOS5L device mismatch
 <h3>Current Mirror Matching</h3>
 <p><span id="eq-curmir-matching-nodeg"><span class="math display">\[
 \sigma^2\left\{\frac{\Delta I_\mathrm{D}}{I_\mathrm{D}}\right\} = \sigma^2\left\{\Delta V_\mathrm{th}\right\} \left( \frac{g_\mathrm{m}}{I_\mathrm{D}} \right)^2 + \sigma^2\left\{\frac{\Delta K}{K}\right\}
-\tag{43}\]</span></span></p>
+\tag{44}\]</span></span></p>
 <p><span id="eq-curmir-matching-strongdeg"><span class="math display">\[
 \sigma^2\left\{\frac{\Delta I_\mathrm{D}}{I_\mathrm{D}}\right\} = \sigma^2\left\{\frac{\Delta R}{R}\right\}
-\tag{44}\]</span></span></p>
+\tag{45}\]</span></span></p>
 <aside class="notes">
-<p>The first term in <a href="#/eq-curmir-matching-nodeg" class="quarto-xref">Equation&nbsp;43</a> can be minimized by choosing a low <span class="math inline">\(g_\mathrm{m}/ I_\mathrm{D}\)</span> ratio, while the latter term is minimized by increasing the device area (i.e., increasing <span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span>).</p>
-<p>Looking at the resistively-degenerated current mirror, and using a large degeneration voltage <span class="math inline">\(V_\mathrm{deg}\)</span>, we can simplify <a href="#/eq-curmir-matching-alt" class="quarto-xref">Equation&nbsp;41</a> to</p>
+<p>The first term in <a href="#/eq-curmir-matching-nodeg" class="quarto-xref">Equation&nbsp;44</a> can be minimized by choosing a low <span class="math inline">\(g_\mathrm{m}/ I_\mathrm{D}\)</span> ratio, while the latter term is minimized by increasing the device area (i.e., increasing <span class="math inline">\(W\)</span> and <span class="math inline">\(L\)</span>).</p>
+<p>Looking at the resistively-degenerated current mirror, and using a large degeneration voltage <span class="math inline">\(V_\mathrm{deg}\)</span>, we can simplify <a href="#/eq-curmir-matching-alt" class="quarto-xref">Equation&nbsp;42</a> to</p>
 <p>indicating that now the current matching of the degenerated current mirror is defined by the resistor matching only. Since resistors can be matched considerably better than MOSFETs, this can lead to a significant improvement in current mirror accuracy, but only if the resistor is given enough area, as the worked example below will show.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
@@ -809,11 +809,11 @@ Table&nbsp;4: IHP SG13CMOS5L device mismatch
 <p><strong>Current Mirror Matching Calculation</strong></p>
 </div>
 <div class="callout-content">
-<p>Let us now calculate the current mirror matching of the simple current mirror. Using <a href="#/eq-curmir-matching-nodeg" class="quarto-xref">Equation&nbsp;43</a>, and using the sizing values of <span class="math inline">\(g_\mathrm{m}/ I_\mathrm{D}= 5\,\text{V}^{-1}\)</span>, <span class="math inline">\(W = 10\,\mu\text{m}\)</span>, and <span class="math inline">\(L = 5\,\mu\text{m}\)</span>, we can calculate the standard deviation of the transconductance parameter mismatch using <a href="#/eq-mosfet-mismatch-kp-alt" class="quarto-xref">Equation&nbsp;42</a> and <a href="#/tbl-sg13cmos5l-mismatch" class="quarto-xref">Table&nbsp;4</a>: <span class="math display">\[
+<p>Let us now calculate the current mirror matching of the simple current mirror. Using <a href="#/eq-curmir-matching-nodeg" class="quarto-xref">Equation&nbsp;44</a>, and using the sizing values of <span class="math inline">\(g_\mathrm{m}/ I_\mathrm{D}= 5\,\text{V}^{-1}\)</span>, <span class="math inline">\(W = 10\,\mu\text{m}\)</span>, and <span class="math inline">\(L = 5\,\mu\text{m}\)</span>, we can calculate the standard deviation of the transconductance parameter mismatch using <a href="#/eq-mosfet-mismatch-kp-alt" class="quarto-xref">Equation&nbsp;43</a> and <a href="#/tbl-sg13cmos5l-mismatch" class="quarto-xref">Table&nbsp;4</a>: <span class="math display">\[
 \sigma\left\{\frac{\Delta K}{K}\right\} = \sqrt{ \left( \frac{4\,\text{nm}}{10\,\mu\text{m}} \right)^2 + \left( \frac{2\,\text{nm}}{5\,\mu\text{m}} \right)^2 + \left( \frac{0.5\,\%\mu\text{m}}{\sqrt{10\,\mu\text{m} \cdot 5\,\mu\text{m}}} \right)^2 } = 0.09\,\%.
 \]</span></p>
 <div class="fragment">
-<p>The standard deviation of the threshold voltage mismatch can be calculated using <a href="../aicd.html#eq-mosfet-mismatch-vth">Equation&nbsp;28</a> and <a href="#/tbl-sg13cmos5l-mismatch" class="quarto-xref">Table&nbsp;4</a>: <span class="math display">\[
+<p>The standard deviation of the threshold voltage mismatch can be calculated using <a href="../aicd.html#eq-mosfet-mismatch-vth">Equation&nbsp;29</a> and <a href="#/tbl-sg13cmos5l-mismatch" class="quarto-xref">Table&nbsp;4</a>: <span class="math display">\[
 \sigma\left\{\Delta V_\mathrm{th}\right\} = \frac{3.9\,\text{mV}\mu\text{m}}{\sqrt{10\,\mu\text{m} \cdot 5\,\mu\text{m}}} = 0.55\,\text{mV}.
 \]</span></p>
 </div>
@@ -832,7 +832,7 @@ Table&nbsp;4: IHP SG13CMOS5L device mismatch
 <p><strong>Current Mirror Matching Calculation</strong></p>
 </div>
 <div class="callout-content">
-<p>Bringing both results into <a href="#/eq-curmir-matching-nodeg" class="quarto-xref">Equation&nbsp;43</a>, we get <span class="math display">\[
+<p>Bringing both results into <a href="#/eq-curmir-matching-nodeg" class="quarto-xref">Equation&nbsp;44</a>, we get <span class="math display">\[
 \sigma\left\{\frac{\Delta I_\mathrm{D}}{I_\mathrm{D}}\right\} = \sqrt{ (0.55\,\text{mV} \cdot 5\,\text{V}^{-1})^2 + (0.09\,\%)^2} \approx 0.29\,\%.
 \]</span> Comparing with the simulation results in <a href="#/fig-curmir-mc" class="quarto-xref">Figure&nbsp;59</a> for the basic current mirror, we can see that this gives a reasonable estimate compared to the standard deviation of about <span class="math inline">\(0.213\,\mu\text{A}/48.9\,\mu\text{A} = 0.44\,\%\)</span> obtained from the Monte-Carlo simulation. The remaining discrepancy is due to simplifications in the analytical model (e.g., the square-law approximation).</p>
 </div>
@@ -850,7 +850,7 @@ Table&nbsp;4: IHP SG13CMOS5L device mismatch
 <p><strong>Current Mirror Matching Calculation</strong></p>
 </div>
 <div class="callout-content">
-<p>Let us now calculate the current mirror matching of the resistively-degenerated current mirror. We can use <a href="#/eq-curmir-matching-alt" class="quarto-xref">Equation&nbsp;41</a> to analyze this configuration. We use the sizing values of <span class="math inline">\(g_\mathrm{m}/ I_\mathrm{D}= 10\,\text{V}^{-1}\)</span>, <span class="math inline">\(W = 28\,\mu\text{m}\)</span>, and <span class="math inline">\(L = 3\,\mu\text{m}\)</span>, for the MOSFET, and <span class="math inline">\(V_\mathrm{deg} = 0.2\,\text{V}\)</span>, and <span class="math inline">\(W = 3\,\mu\text{m}\)</span> / <span class="math inline">\(L = 45\,\mu\text{m}\)</span> for the used <code>rppd</code> resistor (which at <span class="math inline">\(R_\square = 260\,\Omega\)</span> gives the required <span class="math inline">\(R_\mathrm{deg} \approx 3.9\,\text{k}\Omega\)</span>).</p>
+<p>Let us now calculate the current mirror matching of the resistively-degenerated current mirror. We can use <a href="#/eq-curmir-matching-alt" class="quarto-xref">Equation&nbsp;42</a> to analyze this configuration. We use the sizing values of <span class="math inline">\(g_\mathrm{m}/ I_\mathrm{D}= 10\,\text{V}^{-1}\)</span>, <span class="math inline">\(W = 28\,\mu\text{m}\)</span>, and <span class="math inline">\(L = 3\,\mu\text{m}\)</span>, for the MOSFET, and <span class="math inline">\(V_\mathrm{deg} = 0.2\,\text{V}\)</span>, and <span class="math inline">\(W = 3\,\mu\text{m}\)</span> / <span class="math inline">\(L = 45\,\mu\text{m}\)</span> for the used <code>rppd</code> resistor (which at <span class="math inline">\(R_\square = 260\,\Omega\)</span> gives the required <span class="math inline">\(R_\mathrm{deg} \approx 3.9\,\text{k}\Omega\)</span>).</p>
 <p>The standard deviation of the transconductance parameter mismatch can be calculated as <span class="math display">\[
 \sigma\left\{\frac{\Delta K}{K}\right\} = \sqrt{ \left( \frac{4\,\text{nm}}{28\,\mu\text{m}} \right)^2 + \left( \frac{2\,\text{nm}}{3\,\mu\text{m}} \right)^2 + \left( \frac{0.5\,\%\mu\text{m}}{\sqrt{28\,\mu\text{m} \cdot 3\,\mu\text{m}}} \right)^2 } = 0.09\,\%.
 \]</span></p>
@@ -874,11 +874,11 @@ Table&nbsp;4: IHP SG13CMOS5L device mismatch
 <p><strong>Current Mirror Matching Calculation</strong></p>
 </div>
 <div class="callout-content">
-<p>The standard deviation of the resistor mismatch can be calculated using <a href="../aicd.html#eq-resistor-mismatch">Equation&nbsp;32</a> and <a href="#/tbl-sg13cmos5l-mismatch" class="quarto-xref">Table&nbsp;4</a>: <span class="math display">\[
+<p>The standard deviation of the resistor mismatch can be calculated using <a href="../aicd.html#eq-resistor-mismatch">Equation&nbsp;33</a> and <a href="#/tbl-sg13cmos5l-mismatch" class="quarto-xref">Table&nbsp;4</a>: <span class="math display">\[
 \sigma\left\{\frac{\Delta R}{R}\right\} = \frac{1.5\,\%\mu\text{m}}{\sqrt{3\,\mu\text{m} \cdot 45\,\mu\text{m}}} = 0.13\,\%.
 \]</span></p>
 <div class="fragment">
-<p>Plugging these results into <a href="#/eq-curmir-matching-alt" class="quarto-xref">Equation&nbsp;41</a>, we get <span class="math display">\[
+<p>Plugging these results into <a href="#/eq-curmir-matching-alt" class="quarto-xref">Equation&nbsp;42</a>, we get <span class="math display">\[
 \begin{split}
 \sigma^2\left\{\frac{\Delta I_\mathrm{D}}{I_\mathrm{D}}\right\} =&amp;
 \underbrace{\left( \frac{0.43\,\text{mV}}{0.1\,\text{V} + 0.2\,\text{V}} \right)^2}_{(0.14\,\%)^2} +

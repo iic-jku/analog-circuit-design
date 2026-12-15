@@ -256,10 +256,10 @@ Figure&nbsp;79: Small-signal model of common-source stage with Miller compensati
 <h3>Miller Compensation</h3>
 <p><span id="eq-miller-comp-kcl1"><span class="math display">\[
 I_\mathrm{in} + I_\mathrm{m} - V_\mathrm{gs} (s C_\mathrm{in} + g_\mathrm{in}) = 0
-\tag{52}\]</span></span></p>
+\tag{53}\]</span></span></p>
 <p><span id="eq-miller-comp-kcl2"><span class="math display">\[
 -I_\mathrm{m} - g_\mathrm{m}V_\mathrm{gs} - V_\mathrm{out} (s C_\mathrm{L} + g_\mathrm{out}) = 0
-\tag{53}\]</span></span></p>
+\tag{54}\]</span></span></p>
 <aside class="notes">
 <p>In order to analyze the transfer function and thus the poles and zeros of this configuration we formulate KCL at the input and output node and the current through <span class="math inline">\(C_\mathrm{m}\)</span> (we set <span class="math inline">\(R_\mathrm{m}=0\)</span> for now):</p>
 <style type="text/css">
@@ -278,13 +278,13 @@ I_\mathrm{in} + I_\mathrm{m} - V_\mathrm{gs} (s C_\mathrm{in} + g_\mathrm{in}) =
 <h3>Miller Compensation</h3>
 <p><span id="eq-miller-comp-kcl3"><span class="math display">\[
 I_\mathrm{m} = s C_\mathrm{m} (V_\mathrm{out} - V_\mathrm{gs})
-\tag{54}\]</span></span></p>
+\tag{55}\]</span></span></p>
 <p><span id="eq-miller-comp-kcl4"><span class="math display">\[
 \frac{V_\mathrm{out}}{I_\mathrm{in}} = \frac{s C_\mathrm{m} - g_\mathrm{m}}{(s C_\mathrm{m} + s C_\mathrm{L} + g_\mathrm{out})(s C_\mathrm{m} + s C_\mathrm{in} + g_\mathrm{in}) - (s C_\mathrm{m} - g_\mathrm{m}) s C_\mathrm{m}}.
-\tag{55}\]</span></span></p>
+\tag{56}\]</span></span></p>
 <aside class="notes">
-<p>Using <a href="#/eq-miller-comp-kcl3" class="quarto-xref">Equation&nbsp;54</a> in <a href="#/eq-miller-comp-kcl1" class="quarto-xref">Equation&nbsp;52</a> and <a href="#/eq-miller-comp-kcl2" class="quarto-xref">Equation&nbsp;53</a> and then calculating the transfer function we arrive at</p>
-<p>In order to check <a href="#/eq-miller-comp-kcl4" class="quarto-xref">Equation&nbsp;55</a> we can set <span class="math inline">\(s C_\mathrm{m} = 0\)</span> and see whether we can interpret the result:</p>
+<p>Using <a href="#/eq-miller-comp-kcl3" class="quarto-xref">Equation&nbsp;55</a> in <a href="#/eq-miller-comp-kcl1" class="quarto-xref">Equation&nbsp;53</a> and <a href="#/eq-miller-comp-kcl2" class="quarto-xref">Equation&nbsp;54</a> and then calculating the transfer function we arrive at</p>
+<p>In order to check <a href="#/eq-miller-comp-kcl4" class="quarto-xref">Equation&nbsp;56</a> we can set <span class="math inline">\(s C_\mathrm{m} = 0\)</span> and see whether we can interpret the result:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -303,7 +303,7 @@ I_\mathrm{m} = s C_\mathrm{m} (V_\mathrm{out} - V_\mathrm{gs})
 \frac{V_\mathrm{out}}{I_\mathrm{in}} = -\frac{g_\mathrm{m}}{(s C_\mathrm{L} + g_\mathrm{out})(s C_\mathrm{in} + g_\mathrm{in})} = -\frac{g_\mathrm{m}}{g_\mathrm{out} g_\mathrm{in}}
 \frac{1}{\left( 1 + \frac{s C_\mathrm{L}}{g_\mathrm{out}} \right)}
 \frac{1}{\left( 1 + \frac{s C_\mathrm{in}}{g_\mathrm{in}} \right)}
-\tag{56}\]</span></span></p>
+\tag{57}\]</span></span></p>
 <p><span id="eq-miller-comp-pz"><span class="math display">\[
 \frac{V_\mathrm{out}}{I_\mathrm{in}} = -\frac{g_\mathrm{m}}{g_\mathrm{out} g_\mathrm{in}}
 \frac{\left( 1 - \frac{s C_\mathrm{m}}{g_\mathrm{m}} \right)}
@@ -311,11 +311,11 @@ I_\mathrm{m} = s C_\mathrm{m} (V_\mathrm{out} - V_\mathrm{gs})
 \left( 1 + s \frac{C_\mathrm{L} + C_\mathrm{in} + \frac{C_\mathrm{in} C_\mathrm{L}}{C_\mathrm{m}}}{g_\mathrm{m}} \right)
 \left( 1 + s \frac{C_\mathrm{m} \frac{g_\mathrm{m}}{g_\mathrm{out}}}{g_\mathrm{in}} \right)
 }.
-\tag{57}\]</span></span></p>
+\tag{58}\]</span></span></p>
 <aside class="notes">
-<p>We find that <a href="#/eq-miller-comp-kcl5" class="quarto-xref">Equation&nbsp;56</a> looks reasonable, as we have the correct dc gain of <span class="math inline">\(-g_\mathrm{m}/(g_\mathrm{out} g_\mathrm{in})\)</span> and two poles, one at the input and one at the output.</p>
+<p>We find that <a href="#/eq-miller-comp-kcl5" class="quarto-xref">Equation&nbsp;57</a> looks reasonable, as we have the correct dc gain of <span class="math inline">\(-g_\mathrm{m}/(g_\mathrm{out} g_\mathrm{in})\)</span> and two poles, one at the input and one at the output.</p>
 <p>We now return to the more interesting case of <span class="math inline">\(s C_\mathrm{m} \neq 0\)</span>. We use the reasonable assumption that <span class="math inline">\(g_\mathrm{m}\gg g_\mathrm{in,out}\)</span> to simplify the algebra and result in an interpretable result. After quite a few pages of algebraic manipulations (please try for yourself!) we arrive at</p>
-<p>Looking at <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;57</a> we can identify important changes compared to <a href="#/eq-miller-comp-kcl5" class="quarto-xref">Equation&nbsp;56</a>. We have the intended low-frequency pole <span class="math inline">\(s_\mathrm{p1}\)</span> at the input where the capacitor <span class="math inline">\(C_\mathrm{m}\)</span> is increased by the dc gain of the common-source stage <span class="math inline">\(g_\mathrm{m}/ g_\mathrm{out}\)</span>:</p>
+<p>Looking at <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;58</a> we can identify important changes compared to <a href="#/eq-miller-comp-kcl5" class="quarto-xref">Equation&nbsp;57</a>. We have the intended low-frequency pole <span class="math inline">\(s_\mathrm{p1}\)</span> at the input where the capacitor <span class="math inline">\(C_\mathrm{m}\)</span> is increased by the dc gain of the common-source stage <span class="math inline">\(g_\mathrm{m}/ g_\mathrm{out}\)</span>:</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -338,7 +338,7 @@ s_\mathrm{p2} = -\frac{g_\mathrm{m}}{C_\mathrm{L} + C_\mathrm{in} + \frac{C_\mat
 \]</span></p>
 <aside class="notes">
 <p>We further have a high frequency pole <span class="math inline">\(s_\mathrm{p2}\)</span> where the pole at the output has been shifted to higher frequencies! This is a very welcome effect called <em>pole splitting</em>, and it helps to stabilize the feedback system, as the nondominant (output) pole is shifted out in frequency while the dominant (input) pole is pulled in.</p>
-<p>Together, the movement of poles <span class="math inline">\(s_\mathrm{p1}\)</span> and <span class="math inline">\(s_\mathrm{p2}\)</span> is a great deal in terms of stability. However, not all is rosy, as we have to also look at the numerator of <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;57</a>. Here we see that a zero <span class="math inline">\(s_\mathrm{z}\)</span> has been formed, unfortunately a quite bad one. Calculating its location as</p>
+<p>Together, the movement of poles <span class="math inline">\(s_\mathrm{p1}\)</span> and <span class="math inline">\(s_\mathrm{p2}\)</span> is a great deal in terms of stability. However, not all is rosy, as we have to also look at the numerator of <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;58</a>. Here we see that a zero <span class="math inline">\(s_\mathrm{z}\)</span> has been formed, unfortunately a quite bad one. Calculating its location as</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -355,16 +355,16 @@ s_\mathrm{p2} = -\frac{g_\mathrm{m}}{C_\mathrm{L} + C_\mathrm{in} + \frac{C_\mat
 <h3>Miller Compensation</h3>
 <p><span id="eq-miller-zero"><span class="math display">\[
 s_\mathrm{z} = +\frac{g_\mathrm{m}}{C_\mathrm{m}}
-\tag{58}\]</span></span></p>
+\tag{59}\]</span></span></p>
 <p><span id="eq-miller-zero-comp"><span class="math display">\[
 s_\mathrm{z} = \frac{g_\mathrm{m}}{C_\mathrm{m} (1 - g_\mathrm{m}R_\mathrm{m})}
-\tag{59}\]</span></span></p>
+\tag{60}\]</span></span></p>
 <aside class="notes">
 <p>we see that it is located in the <em>right half-plane</em> of the s-domain. Such a zero, abbreviated as RHPZ, leads to a rise of the magnitude of the transfer function (this is generally not a bad thing), but the phase contribution of this zero is negative. This means that we are losing phase margin, yet we push available gain to higher frequencies; in other words, we are degrading phase- and gain-margin!</p>
 <p>A circuit-level interpretation of this effect is that while the Miller capacitor is wanted at the input of the amplifier (i.e., the feedback path), it also allows the input signal to pass to the output (i.e., the forward path). Since in normal operation the signal is inverted and in feed-forward mode it is not we have this unwanted effect of phase shift. A more detailed analysis of this RHPZ can be found in <span class="citation" data-cites="Mangelsdorf_2025_RHPZ">(<a href="#/references" role="doc-biblioref" onclick="">Mangelsdorf 2025b</a>)</span>.</p>
 <p>Luckily, there are several techniques to break the feed-forward path while keeping the feedback path (e.g., using a source follower to drive the output side of the Miller capacitor). For our purposes, we use a slightly simpler technique of adding a resistor in series to the Miller capacitor (see <a href="#/fig-diff-ota-resload-miller" class="quarto-xref">Figure&nbsp;78</a> and <a href="#/fig-miller-comp-model" class="quarto-xref">Figure&nbsp;79</a>). By doing this, we can modify the location of this zero, and even push it into the left-half-plane. This is excellent news for stability, as now this zero helps to improve gain- and phase-margin!</p>
 <p>Repeating the calculation of the transfer function <span class="math inline">\(V_\mathrm{out} / I_\mathrm{in}\)</span> including <span class="math inline">\(R_\mathrm{m}\)</span> we see that the zero location is changed and can be calculated as (the pole locations are also slightly changed due to the addition of <span class="math inline">\(R_\mathrm{m}\)</span>, but we will not discuss the resulting equations here)</p>
-<p>If we do not use the resistor (i.e., <span class="math inline">\(R_\mathrm{m}=0\)</span>) then <a href="#/eq-miller-zero-comp" class="quarto-xref">Equation&nbsp;59</a> collapses to <a href="#/eq-miller-zero" class="quarto-xref">Equation&nbsp;58</a>. If <span class="math inline">\(g_\mathrm{m}R_\mathrm{m} &lt; 1\)</span> then the zero stays in the right half-plane; if <span class="math inline">\(g_\mathrm{m}R_\mathrm{m} &gt; 1\)</span> then the zero moves into the left half-plane (this is what we want). If <span class="math inline">\(g_\mathrm{m}R_\mathrm{m} = 1\)</span> then we have compensated (i.e., removed) the zero; however, in practice exact compensation is not easy to establish across conditions, so we want to move the zero into the left half-plane. Adding a bit of margin, we want to size</p>
+<p>If we do not use the resistor (i.e., <span class="math inline">\(R_\mathrm{m}=0\)</span>) then <a href="#/eq-miller-zero-comp" class="quarto-xref">Equation&nbsp;60</a> collapses to <a href="#/eq-miller-zero" class="quarto-xref">Equation&nbsp;59</a>. If <span class="math inline">\(g_\mathrm{m}R_\mathrm{m} &lt; 1\)</span> then the zero stays in the right half-plane; if <span class="math inline">\(g_\mathrm{m}R_\mathrm{m} &gt; 1\)</span> then the zero moves into the left half-plane (this is what we want). If <span class="math inline">\(g_\mathrm{m}R_\mathrm{m} = 1\)</span> then we have compensated (i.e., removed) the zero; however, in practice exact compensation is not easy to establish across conditions, so we want to move the zero into the left half-plane. Adding a bit of margin, we want to size</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -892,9 +892,9 @@ Figure&nbsp;80: Interactive Miller compensation of the stage of <a href="#/fig-m
 })();
 </script>
 <aside class="notes">
-<p>The first stage is a transconductance <span class="math inline">\(g_\mathrm{m1}\)</span> that drives <span class="math inline">\(I_\mathrm{in} = g_\mathrm{m1} (V_\mathrm{out} - V_\mathrm{in})\)</span> into the gate node, so the loop gain <span class="math inline">\(T(s) = -g_\mathrm{m1} V_\mathrm{out}/I_\mathrm{in}\)</span> is positive at dc, since the stage inverts, and the feedback is negative. The figure solves the nodal equations of the model including <span class="math inline">\(R_\mathrm{m}\)</span> exactly, finds the roots numerically, and computes the step response from the poles and residues of <span class="math inline">\(T/(1+T)\)</span>. The values <span class="math inline">\(g_\mathrm{m1} = 1\,\text{mS}\)</span>, <span class="math inline">\(g_\mathrm{in} = 20\,\mu\text{S}\)</span>, <span class="math inline">\(C_\mathrm{in} = 100\,\text{fF}\)</span>, <span class="math inline">\(g_\mathrm{m}= 5\,\text{mS}\)</span>, and <span class="math inline">\(g_\mathrm{out} = 50\,\mu\text{S}\)</span> keep <span class="math inline">\(g_\mathrm{m}\gg g_\mathrm{in}, g_\mathrm{out}\)</span> as the derivation of <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;57</a> assumes and give <span class="math inline">\(T(0) = 74.0\,\text{dB}\)</span>. The sliders for <span class="math inline">\(C_\mathrm{m}\)</span> and <span class="math inline">\(C_\mathrm{L}\)</span> step through E12 values.</p>
-<p>In (a), the <span class="math inline">\(s\)</span>-plane shows <span class="math inline">\(s/2\pi\)</span> with the real part to the right, the imaginary part upward, and the stable left half-plane hatched. Its linear scale follows the unity-gain frequency <span class="math inline">\(f_\mathrm{u}\)</span>, which the dashed circle marks, so <span class="math inline">\(s_\mathrm{p1}\)</span> sits at the origin. Crosses mark the poles and circles the zero of the loop gain, blue for <span class="math inline">\(s_\mathrm{p1}\)</span> and <span class="math inline">\(s_\mathrm{p2}\)</span> of <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;57</a> and <span class="math inline">\(s_\mathrm{z}\)</span> of <a href="#/eq-miller-zero-comp" class="quarto-xref">Equation&nbsp;59</a>, black for the exact result, and the black dots mark the poles of the closed loop, from which the step response in (c) follows. A triangle at the edge stands for a root outside the plot, an open one for the zero, and “at ∞” marks the zero for <span class="math inline">\(g_\mathrm{m}R_\mathrm{m} = 1\)</span>. The zero of <a href="#/eq-miller-zero-comp" class="quarto-xref">Equation&nbsp;59</a> is exact. The exact poles are numbered by magnitude. The poles of <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;57</a> need <span class="math inline">\(g_\mathrm{m}C_\mathrm{m}\)</span> well above <span class="math inline">\(g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L}\)</span>. They drift away from the exact poles as <span class="math inline">\(C_\mathrm{m}\)</span> gets smaller, turn gray as not valid below <span class="math inline">\(g_\mathrm{m}C_\mathrm{m} = 3 (g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L})\)</span>, and for <span class="math inline">\(C_\mathrm{m}\)</span> of a few fF even trade places. They also leave out <span class="math inline">\(R_\mathrm{m}\)</span>, which adds a third pole <span class="math inline">\(s_\mathrm{p3}\)</span>, moves <span class="math inline">\(s_\mathrm{p2}\)</span>, and can turn both into a complex pair.</p>
-<p>In (b), the row on top holds the exact poles and the zero at their magnitude <span class="math inline">\(|s|/2\pi\)</span>, where the Bode plot bends, a complex pair with both names, and a triangle at its right end, open for the zero, stands for a value above 100 GHz. The gray crosses in the row mark the poles <span class="math inline">\(-g_\mathrm{in}/C_\mathrm{in}\)</span> and <span class="math inline">\(-g_\mathrm{out}/C_\mathrm{L}\)</span> of <a href="#/eq-miller-comp-kcl5" class="quarto-xref">Equation&nbsp;56</a> without <span class="math inline">\(C_\mathrm{m}\)</span>. The darker lines mark 0 dB and <span class="math inline">\(-180^\circ\)</span>, the dashed line and the dot mark the unity-gain frequency <span class="math inline">\(f_\mathrm{u}\)</span> with <span class="math inline">\(|T| = 1\)</span>, and the arrow shows the phase margin (PM), green when it reaches the <span class="math inline">\(60^\circ\)</span> the section strives for and red below. In (c), the dashed line is the input step and the black curve the output, on a time axis that scales with <span class="math inline">\(f_\mathrm{u}\)</span>, with the overshoot above the plot. The table lists the poles and the zero as <span class="math inline">\(s/2\pi\)</span>.</p>
+<p>The first stage is a transconductance <span class="math inline">\(g_\mathrm{m1}\)</span> that drives <span class="math inline">\(I_\mathrm{in} = g_\mathrm{m1} (V_\mathrm{out} - V_\mathrm{in})\)</span> into the gate node, so the loop gain <span class="math inline">\(T(s) = -g_\mathrm{m1} V_\mathrm{out}/I_\mathrm{in}\)</span> is positive at dc, since the stage inverts, and the feedback is negative. The figure solves the nodal equations of the model including <span class="math inline">\(R_\mathrm{m}\)</span> exactly, finds the roots numerically, and computes the step response from the poles and residues of <span class="math inline">\(T/(1+T)\)</span>. The values <span class="math inline">\(g_\mathrm{m1} = 1\,\text{mS}\)</span>, <span class="math inline">\(g_\mathrm{in} = 20\,\mu\text{S}\)</span>, <span class="math inline">\(C_\mathrm{in} = 100\,\text{fF}\)</span>, <span class="math inline">\(g_\mathrm{m}= 5\,\text{mS}\)</span>, and <span class="math inline">\(g_\mathrm{out} = 50\,\mu\text{S}\)</span> keep <span class="math inline">\(g_\mathrm{m}\gg g_\mathrm{in}, g_\mathrm{out}\)</span> as the derivation of <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;58</a> assumes and give <span class="math inline">\(T(0) = 74.0\,\text{dB}\)</span>. The sliders for <span class="math inline">\(C_\mathrm{m}\)</span> and <span class="math inline">\(C_\mathrm{L}\)</span> step through E12 values.</p>
+<p>In (a), the <span class="math inline">\(s\)</span>-plane shows <span class="math inline">\(s/2\pi\)</span> with the real part to the right, the imaginary part upward, and the stable left half-plane hatched. Its linear scale follows the unity-gain frequency <span class="math inline">\(f_\mathrm{u}\)</span>, which the dashed circle marks, so <span class="math inline">\(s_\mathrm{p1}\)</span> sits at the origin. Crosses mark the poles and circles the zero of the loop gain, blue for <span class="math inline">\(s_\mathrm{p1}\)</span> and <span class="math inline">\(s_\mathrm{p2}\)</span> of <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;58</a> and <span class="math inline">\(s_\mathrm{z}\)</span> of <a href="#/eq-miller-zero-comp" class="quarto-xref">Equation&nbsp;60</a>, black for the exact result, and the black dots mark the poles of the closed loop, from which the step response in (c) follows. A triangle at the edge stands for a root outside the plot, an open one for the zero, and “at ∞” marks the zero for <span class="math inline">\(g_\mathrm{m}R_\mathrm{m} = 1\)</span>. The zero of <a href="#/eq-miller-zero-comp" class="quarto-xref">Equation&nbsp;60</a> is exact. The exact poles are numbered by magnitude. The poles of <a href="#/eq-miller-comp-pz" class="quarto-xref">Equation&nbsp;58</a> need <span class="math inline">\(g_\mathrm{m}C_\mathrm{m}\)</span> well above <span class="math inline">\(g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L}\)</span>. They drift away from the exact poles as <span class="math inline">\(C_\mathrm{m}\)</span> gets smaller, turn gray as not valid below <span class="math inline">\(g_\mathrm{m}C_\mathrm{m} = 3 (g_\mathrm{out} C_\mathrm{in} + g_\mathrm{in} C_\mathrm{L})\)</span>, and for <span class="math inline">\(C_\mathrm{m}\)</span> of a few fF even trade places. They also leave out <span class="math inline">\(R_\mathrm{m}\)</span>, which adds a third pole <span class="math inline">\(s_\mathrm{p3}\)</span>, moves <span class="math inline">\(s_\mathrm{p2}\)</span>, and can turn both into a complex pair.</p>
+<p>In (b), the row on top holds the exact poles and the zero at their magnitude <span class="math inline">\(|s|/2\pi\)</span>, where the Bode plot bends, a complex pair with both names, and a triangle at its right end, open for the zero, stands for a value above 100 GHz. The gray crosses in the row mark the poles <span class="math inline">\(-g_\mathrm{in}/C_\mathrm{in}\)</span> and <span class="math inline">\(-g_\mathrm{out}/C_\mathrm{L}\)</span> of <a href="#/eq-miller-comp-kcl5" class="quarto-xref">Equation&nbsp;57</a> without <span class="math inline">\(C_\mathrm{m}\)</span>. The darker lines mark 0 dB and <span class="math inline">\(-180^\circ\)</span>, the dashed line and the dot mark the unity-gain frequency <span class="math inline">\(f_\mathrm{u}\)</span> with <span class="math inline">\(|T| = 1\)</span>, and the arrow shows the phase margin (PM), green when it reaches the <span class="math inline">\(60^\circ\)</span> the section strives for and red below. In (c), the dashed line is the input step and the black curve the output, on a time axis that scales with <span class="math inline">\(f_\mathrm{u}\)</span>, with the overshoot above the plot. The table lists the poles and the zero as <span class="math inline">\(s/2\pi\)</span>.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -986,7 +986,7 @@ V_\mathrm{out,cm} = V_\mathrm{GS7,8} + \frac{R_{3,4} I_\mathrm{D11}}{2}.
 \]</span></p>
 <p><span id="eq-diff-ota-cmgain1"><span class="math display">\[
 A_\mathrm{cm,1} \approx -\frac{1}{g_\mathrm{m3,5}} \cdot \frac{g_\mathrm{m1,2} g_\mathrm{ds10}}{2g_\mathrm{m1,2} + g_\mathrm{ds10}} \approx -\frac{g_\mathrm{ds10}}{2g_\mathrm{m3,5}}.
-\tag{60}\]</span></span></p>
+\tag{61}\]</span></span></p>
 <aside class="notes">
 <p>Resistors <span class="math inline">\(R_{3,4}\)</span> sense the output voltages and create a replica of the common-mode point (assuming <span class="math inline">\(R_3 = R_4\)</span>). This common-mode point is connected to the gates of <span class="math inline">\(M_{7,8}\)</span> to essentially connect <span class="math inline">\(M_{7,8}\)</span> like a diode (only for common-mode operation); in differential mode, <span class="math inline">\(M_7\)</span> and <span class="math inline">\(M_8\)</span> act as current source, like the load of the differential pair <span class="math inline">\(M_{3,5}\)</span>. However, since we want to set the common-mode voltage at the output independently from <span class="math inline">\(V_\mathrm{GS7,8}\)</span> we also pull a current through <span class="math inline">\(R_{3,4}\)</span> to cause <span class="math inline">\(V_\mathrm{DS7,8} \neq V_\mathrm{GS7,8}\)</span>; essentially, this is a diode connection including a voltage shift! The output common-mode voltage is then given by</p>
 <p>We can realize the advantage of using the resistor/MOSFET load in the input as well as the output stage when we calculate the common-mode gain of the OTA. We realize that we can use half-circuits due to the inherent symmetry of the circuit in <a href="#/fig-diff-ota-resload" class="quarto-xref">Figure&nbsp;77</a>. The gain of the first stage (the MOSFET-diode loaded differential pair <span class="math inline">\(M_{1,2}\)</span>) is given by (using <a href="../aicd.html#eq-differential-pair-cm">Equation&nbsp;13</a>)</p>
@@ -1007,12 +1007,12 @@ A_\mathrm{cm,1} \approx -\frac{1}{g_\mathrm{m3,5}} \cdot \frac{g_\mathrm{m1,2} g
 <h3>Common-Mode Regulation</h3>
 <p><span id="eq-diff-ota-cmgain2"><span class="math display">\[
 A_\mathrm{cm,2} \approx -\frac{g_\mathrm{m4,6}}{g_\mathrm{m7,8}}.
-\tag{61}\]</span></span></p>
+\tag{62}\]</span></span></p>
 <p><span id="eq-diff-ota-cmgain"><span class="math display">\[
 A_\mathrm{cm} = A_\mathrm{cm,1} \cdot A_\mathrm{cm,2} \approx \frac{g_\mathrm{ds10}}{2g_\mathrm{m7,8}}
-\tag{62}\]</span></span></p>
+\tag{63}\]</span></span></p>
 <aside class="notes">
-<p>Combining <a href="#/eq-diff-ota-cmgain1" class="quarto-xref">Equation&nbsp;60</a> and <a href="#/eq-diff-ota-cmgain2" class="quarto-xref">Equation&nbsp;61</a> we arrive at (assuming that <span class="math inline">\(g_\mathrm{m3,5} \approx g_\mathrm{m4,6}\)</span>)</p>
+<p>Combining <a href="#/eq-diff-ota-cmgain1" class="quarto-xref">Equation&nbsp;61</a> and <a href="#/eq-diff-ota-cmgain2" class="quarto-xref">Equation&nbsp;62</a> we arrive at (assuming that <span class="math inline">\(g_\mathrm{m3,5} \approx g_\mathrm{m4,6}\)</span>)</p>
 <p>which is a low common-mode gain with very likely <span class="math inline">\(A_\mathrm{cm} &lt; 1\)</span>, which is very good news for the common-mode stability!</p>
 <p>Likewise, we can compute the differential gain of the OTA by formulating the voltage gain of the first stage as</p>
 <style type="text/css">
@@ -1031,13 +1031,13 @@ A_\mathrm{cm} = A_\mathrm{cm,1} \cdot A_\mathrm{cm,2} \approx \frac{g_\mathrm{ds
 <h3>Common-Mode Regulation</h3>
 <p><span id="eq-diff-ota-dmgain1"><span class="math display">\[
 A_\mathrm{d,1} \approx \frac{g_\mathrm{m1,2}}{R_{1,2}^{-1} + g_\mathrm{ds3,5} + g_\mathrm{ds1,2}}
-\tag{63}\]</span></span></p>
+\tag{64}\]</span></span></p>
 <p><span id="eq-diff-ota-dmgain2"><span class="math display">\[
 A_\mathrm{d,2} = \frac{g_\mathrm{m4,6}}{R_{3,4}^{-1} + g_\mathrm{ds7,8} + g_\mathrm{ds4,6}}.
-\tag{64}\]</span></span></p>
+\tag{65}\]</span></span></p>
 <aside class="notes">
 <p>and the differential voltage gain of the second stage as</p>
-<p>Combining <a href="#/eq-diff-ota-dmgain1" class="quarto-xref">Equation&nbsp;63</a> and <a href="#/eq-diff-ota-dmgain2" class="quarto-xref">Equation&nbsp;64</a>, we arrive at the total differential voltage gain (of an <strong>unloaded</strong> OTA) of</p>
+<p>Combining <a href="#/eq-diff-ota-dmgain1" class="quarto-xref">Equation&nbsp;64</a> and <a href="#/eq-diff-ota-dmgain2" class="quarto-xref">Equation&nbsp;65</a>, we arrive at the total differential voltage gain (of an <strong>unloaded</strong> OTA) of</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
@@ -1054,7 +1054,7 @@ A_\mathrm{d,2} = \frac{g_\mathrm{m4,6}}{R_{3,4}^{-1} + g_\mathrm{ds7,8} + g_\mat
 <h3>Common-Mode Regulation</h3>
 <p><span id="eq-diff-ota-dmgain"><span class="math display">\[
 A_\mathrm{d} = A_\mathrm{d,1} A_\mathrm{d,2} = \frac{g_\mathrm{m1,2} g_\mathrm{m4,6}}{(R_{1,2}^{-1} + g_\mathrm{ds3,5} + g_\mathrm{ds1,2})(R_{3,4}^{-1} + g_\mathrm{ds7,8} + g_\mathrm{ds4,6})}
-\tag{65}\]</span></span></p>
+\tag{66}\]</span></span></p>
 <aside class="notes">
 <p>which can lead to significant differential voltage gain, ultimately limited by the <span class="math inline">\(g_\mathrm{ds}\)</span> of the MOSFETs <span class="math inline">\(M_{1-8}\)</span>.</p>
 <style type="text/css">
@@ -1097,7 +1097,7 @@ A_\mathrm{d} = A_\mathrm{d,1} A_\mathrm{d,2} = \frac{g_\mathrm{m1,2} g_\mathrm{m
 Figure&nbsp;82: Differential two-stage OTA with adapted MOSFET-R load of first stage and output common-mode control by MOSFET-R load in second stage.
 </p><aside class="notes">
 <p>When designing the OTA with the above-mentioned techniques like Miller compensation and the common-mode setting, we find that we have issues with common-mode stability. There is one issue not obvious at first sight with the MOSFET-R load of the first stage: At the node <span class="math inline">\(X\)</span> there is significant capacitance due to the gates of <span class="math inline">\(M_{3,5}\)</span>. This capacitance forms a low-pass response with the resistance of <span class="math inline">\(R_{1,2}\)</span> and thus creates a low-frequency pole. This pole is in the common-mode path, and leads to a zero for the common-mode gain.</p>
-<p>In other words: At low frequencies, the common-mode gain is given by <a href="#/eq-diff-ota-cmgain" class="quarto-xref">Equation&nbsp;62</a>, but at higher frequencies (above the pole at node <span class="math inline">\(X\)</span>) the gates of <span class="math inline">\(M_{3,5}\)</span> can no longer follow the drains, so these transistors stop acting as diodes and behave as current sources instead. The common-mode load of a half circuit consequently increases from <span class="math inline">\(g_\mathrm{m3,5}^{-1}\)</span> to <span class="math inline">\(R_{1,2} \parallel g_\mathrm{ds3,5}^{-1}\)</span>, and the common-mode gain increases significantly. We need to counteract this effect by adding a capacitor in parallel to <span class="math inline">\(R_{1,2}\)</span>, as shown in <a href="#/fig-diff-ota-final" class="quarto-xref">Figure&nbsp;82</a>. We use the opportunity to also add a series resistor to this capacitor to introduce an additional zero to improve phase margin.</p>
+<p>In other words: At low frequencies, the common-mode gain is given by <a href="#/eq-diff-ota-cmgain" class="quarto-xref">Equation&nbsp;63</a>, but at higher frequencies (above the pole at node <span class="math inline">\(X\)</span>) the gates of <span class="math inline">\(M_{3,5}\)</span> can no longer follow the drains, so these transistors stop acting as diodes and behave as current sources instead. The common-mode load of a half circuit consequently increases from <span class="math inline">\(g_\mathrm{m3,5}^{-1}\)</span> to <span class="math inline">\(R_{1,2} \parallel g_\mathrm{ds3,5}^{-1}\)</span>, and the common-mode gain increases significantly. We need to counteract this effect by adding a capacitor in parallel to <span class="math inline">\(R_{1,2}\)</span>, as shown in <a href="#/fig-diff-ota-final" class="quarto-xref">Figure&nbsp;82</a>. We use the opportunity to also add a series resistor to this capacitor to introduce an additional zero to improve phase margin.</p>
 <style type="text/css">
         span.MJX_Assistive_MathML {
           position:absolute!important;
