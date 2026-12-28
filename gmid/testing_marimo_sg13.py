@@ -45,9 +45,9 @@ def _():
 
 
 @app.cell(hide_code=True)
-def _(choice, devices, pd):
+def _(choice, devices, mo, pd):
     # read ngspice data
-    df_raw = pd.read_csv('sizing/techsweep_'+devices[choice]+'.txt.gz', sep=r'\s+')
+    df_raw = pd.read_csv(str(mo.notebook_dir())+'/techsweep_'+devices[choice]+'.txt.gz', sep=r'\s+')
     par_names = df_raw.columns.to_list()
     par_prefix = par_names[1].split('[')[0]
 
@@ -84,11 +84,11 @@ def _(df, np):
 
 
 @app.cell(hide_code=True)
-def _():
+def _(mo):
     # Import techsweep data
     from pygmid import Lookup as lk
-    lv_nmos = lk('sizing/sg13_lv_nmos.mat')
-    lv_pmos = lk('sizing/sg13_lv_pmos.mat')
+    lv_nmos = lk(str(mo.notebook_dir())+'/sg13_lv_nmos.mat')
+    lv_pmos = lk(str(mo.notebook_dir())+'/sg13_lv_pmos.mat')
     return lk, lv_nmos, lv_pmos
 
 
